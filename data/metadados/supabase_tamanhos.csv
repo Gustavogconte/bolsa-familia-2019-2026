@@ -1,0 +1,17 @@
+tabela,tipo,linhas_estimadas,bytes_dados,bytes_indices,bytes_total
+agg_municipio_mes,tabela,518022,98631680,22618112,121257984
+fato_pagamento,tabela,550294,46858240,25133056,71991296
+agg_municipio_ano,tabela,44562,5308416,1556480,6873088
+agg_saidas_perfil,tabela,32166,2818048,1908736,4734976
+dim_municipio,tabela,5571,1114112,294912,1417216
+agg_uf_mes,tabela,2511,589824,131072,729088
+agg_dinamica_mes,tabela,2511,360448,73728,442368
+mv_fase_uf_situacao,visão materializada,825,65536,0,81920
+dim_tempo,tabela,105,16384,49152,73728
+agg_brasil_mes,tabela,93,24576,32768,65536
+agg_uf_ano,tabela,216,32768,16384,57344
+dim_programa,tabela,3,8192,16384,32768
+dim_situacao,tabela,32,8192,16384,32768
+dim_faixa_valor,tabela,9,8192,16384,32768
+(esquema dw),soma,,,,207822848
+(banco inteiro),pg_database_size,,,,219256499

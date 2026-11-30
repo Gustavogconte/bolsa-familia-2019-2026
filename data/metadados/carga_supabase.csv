@@ -1,0 +1,14 @@
+data_hora,tabela,metodo,linhas,bytes_csv,segundos_leitura,segundos_carga
+2026-11-30T07:38:04,dim_tempo,COPY,105,9460,5.3,0.24
+2026-11-30T07:38:07,dim_municipio,COPY,5571,959752,2.16,0.31
+2026-11-30T07:38:09,dim_programa,COPY,3,411,2.07,0.14
+2026-11-30T07:38:09,dim_situacao,COPY,32,2112,0.24,0.14
+2026-11-30T07:38:10,dim_faixa_valor,COPY,9,249,0.22,0.14
+2026-11-30T07:38:12,fato_pagamento,COPY,550294,33252666,1.12,1.2
+2026-11-30T07:38:17,agg_brasil_mes,COPY,93,16238,4.6,0.17
+2026-11-30T07:38:20,agg_uf_mes,COPY,2511,411709,2.17,0.19
+2026-11-30T07:38:32,agg_municipio_mes,COPY,518022,86748311,7.06,4.8
+2026-11-30T07:38:32,agg_dinamica_mes,COPY,2511,115617,0.23,0.18
+2026-11-30T07:38:33,agg_saidas_perfil,COPY,32166,1732489,0.26,0.38
+2026-11-30T07:38:34,agg_uf_ano,COPY,216,28236,0.17,0.15
+2026-11-30T07:38:34,agg_municipio_ano,COPY,44562,4568982,0.23,0.35

@@ -143,12 +143,18 @@ FROM uf_e_regiao
 ORDER BY regiao, total_da_regiao, cobertura DESC;
 
 -- C09 | Auxílio Brasil: total na base do Portal × piso legal e totais oficiais, por mês
--- Totais oficiais: só os dois meses citados no docs/plano_parte2.md (Agência Gov); os demais ficam nulos até a tabela
--- com a fonte de cada mês ser completada. Abaixo do piso: famílias cujo valor do mês corrente ficou abaixo do piso.
+-- Totais oficiais: docs/totais_oficiais_auxilio_brasil.csv, com a fonte e o trecho de cada número (7 dos 16 meses; os
+-- demais ficam nulos). Os números divulgados são arredondados e quase sempre "mais de", então o percentual fora da base
+-- é aproximado. Abaixo do piso: famílias cujo valor do mês corrente ficou abaixo do piso.
 WITH oficiais AS (
     SELECT * FROM (VALUES
-        (2022, 2, 7.2e9, 18.0e6, 'Agência Gov, fev/2022'),
-        (2022, 8, 12.1e9, 20.2e6, 'Agência Gov, ago/2022')
+        (2021, 11,  3.25e9, 14.5e6, 'Ministério da Cidadania (Correio Braziliense)'),
+        (2022,  1,  7.1e9,  17.5e6, 'Ministério da Cidadania (Brasil 61)'),
+        (2022,  2,  7.2e9,  18.0e6, 'Ministério da Cidadania (BP Money)'),
+        (2022,  8, 12.1e9,  20.2e6, 'Ministério da Cidadania (Agência Brasil)'),
+        (2022,  9, 12.4e9,  20.6e6, 'ABC do ABC'),
+        (2022, 12, 13.0e9,  21.6e6, 'Ministério da Cidadania (Brasil 61)'),
+        (2023,  1, 13.0e9,  21.9e6, 'MDS (Brasil de Fato)')
     ) AS o(ano, mes, valor_oficial, familias_oficial, fonte)
 ), por_familia AS (
     SELECT ano, mes, id_familia, SUM(valor) AS valor_corrente
@@ -158,6 +164,7 @@ WITH oficiais AS (
     GROUP BY ano, mes, id_familia
 ), abaixo AS (
     SELECT p.ano, p.mes,
+           COUNT(*) AS familias_na_fato,
            -- sem piso no mês (nov/2021), fica nulo em vez de zero
            SUM(CASE WHEN t.piso_auxilio_brasil IS NULL THEN NULL
                     WHEN p.valor_corrente < t.piso_auxilio_brasil THEN 1 ELSE 0 END) AS familias_abaixo_do_piso
@@ -165,13 +172,15 @@ WITH oficiais AS (
     JOIN dw.dim_tempo t ON t.ano = p.ano AND t.mes = p.mes
     GROUP BY p.ano, p.mes
 )
+-- As colunas de famílias e valores vêm do agregado (base inteira); o percentual abaixo do piso usa as famílias da
+-- própria fato, para valer também no recorte da camada de serviço.
 SELECT b.ano * 100 + b.mes AS periodo,
        t.piso_auxilio_brasil AS piso,
        b.familias_mes_corrente AS familias,
        ROUND(b.valor_total / 1e9, 3) AS valor_base_bi,
        ROUND(b.valor_por_familia, 2) AS valor_por_familia,
        a.familias_abaixo_do_piso,
-       ROUND(100.0 * a.familias_abaixo_do_piso / b.familias_mes_corrente, 1) AS pct_abaixo_do_piso,
+       ROUND(100.0 * a.familias_abaixo_do_piso / a.familias_na_fato, 1) AS pct_abaixo_do_piso,
        ROUND(o.valor_oficial / 1e9, 1) AS valor_oficial_bi,
        o.familias_oficial,
        ROUND(100 * (o.valor_oficial - b.valor_total) / o.valor_oficial, 1) AS pct_fora_da_base,

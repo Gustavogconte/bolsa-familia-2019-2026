@@ -156,8 +156,8 @@ de `benchmarks/resultados.csv`); tempo de cada consulta e fonte na tela; `st.cac
 - [x] bronze no HDFS e `hdfs fsck` registrado
 - [ ] silver em Parquet particionado, validada contra a Parte 1, com `explain()` e Spark UI analisados
 - [x] gold: diagrama, dicionário, catálogo, 3 ou mais agregados e 10 consultas
-- [ ] `supabase/schema.sql`, `supabase/consultas.sql`, EXPLAIN ANALYZE em 3 consultas, usuário só leitura, tamanhos
-- [ ] `mongodb/pipelines.py` com 6 ou mais pipelines, índices verificados com `explain()`, `db.stats()`
+- [x] `supabase/schema.sql`, `supabase/consultas.sql`, EXPLAIN ANALYZE em 3 consultas, usuário só leitura, tamanhos
+- [x] `mongodb/pipelines.py` com 6 ou mais pipelines, índices verificados com `explain()`, `db.stats()`
 - [ ] tabela comparando Spark SQL, Supabase e MongoDB
 - [ ] `benchmarks/resultados.csv` e gráficos
 - [ ] 6 ou mais visualizações analíticas (com mapa e uma interativa) e 4 ou mais de desempenho
@@ -238,10 +238,35 @@ tem R$ 3,76 bilhões contra os R$ 7,2 bilhões divulgados: 48% do valor fora da 
 18 milhões. Em 2024, Sul e Nordeste têm a mesma cobertura por pobre (36,4 e 36,5 famílias para cada 100 pessoas abaixo
 da linha nacional da PNAD), e o Norte fica abaixo (33,8).
 
-Pendências: completar a tabela de totais oficiais do Auxílio Brasil, com a fonte de cada mês (a C09 só tem fev e
-ago/2022); o ref do projeto Supabase (big-data-auxilio) para montar as URLs do `.env`; e o disco virtual do Docker, que
-cresceu ~180 GB durante a rodada (o C: foi de 395 a 216 GB livres, contra ~65 GB de dados no HDFS) por causa dos
-arquivos temporários do shuffle e não devolve o espaço sozinho.
+Pendência que fica: o disco virtual do Docker cresceu ~180 GB durante a rodada (o C: foi de 395 a 216 GB livres,
+contra ~65 GB de dados no HDFS) por causa dos arquivos temporários do shuffle e não devolve o espaço sozinho.
+
+**30/11, camada de serviço.** Supabase (PostgreSQL 17, projeto big-data-auxilio, Session pooler de São Paulo):
+`supabase/carga.py` cria o esquema `dw` (`supabase/schema.sql`), copia as 13 tabelas da gold com `COPY ... FROM STDIN`
+(o `agg_municipio_mes`, 518 mil linhas e 83 MB em CSV, em 4,8 s; o recorte da fato, 550 mil linhas, em 1,2 s) e só
+depois cria as chaves estrangeiras, os índices e a visão materializada (`supabase/indices.sql`). As chaves
+estrangeiras validaram na criação: nenhuma parcela aponta para mês, município, programa, situação ou faixa
+inexistente. O usuário `painel` só lê o esquema `dw` (transações só leitura e 30 s por consulta); o banco ficou com
+209 MB dos 500 MB do plano grátis. MongoDB Atlas (M0, São Paulo, MongoDB 8.0): `mongodb/carga.py` carrega 12 coleções,
+com a UF e a região dentro do documento da fato (quase toda consulta agrupa por elas), valores em `Decimal128` e
+validação de esquema (`$jsonSchema`) na fato. O `agg_municipio_mes` ficou só no Supabase: no MongoDB ocuparia mais da
+metade dos 512 MB e nenhuma consulta precisa dele. A fato levou 337 s no `insert_many` (o M0 limita a vazão), contra
+1,2 s do COPY no Supabase; o banco ficou com 167 MB de dados e 31 MB de índices.
+
+As 10 consultas existem nas três tecnologias (`warehouse/consultas.sql`, `supabase/consultas.sql` e os pipelines de
+`mongodb/pipelines.py`) e dão o mesmo resultado no recorte (`warehouse/comparar_resultados.py`, relatório em
+`reports/comparacao_resultados.md`): Spark com `--recorte`, Supabase e MongoDB batem célula a célula nas 10. Nos
+bancos, cada consulta leva de 0,03 a 1,5 s pelo cliente. Os planos: `reports/explain_supabase.md` (C04, C07, C09 e
+C10) e `reports/explain_mongodb.md` (a C09 usa o índice `ix_fato_ano_mes` dentro do `$lookup`, a C07 usa o
+`ix_fato_familia`, a C10 lê a coleção inteira, como esperado).
+
+Totais oficiais do Auxílio Brasil: `docs/totais_oficiais_auxilio_brasil.csv` tem 7 dos 16 meses com total e famílias
+divulgados, cada um com a fonte e o trecho (as notas do MDS em PDF pedem login no gov.br, e para os outros meses só
+havia o valor médio ou nenhuma fonte legível). A C09 ficou mais clara: em nov/2021 a base do Portal tem R$ 3,26 bi
+contra R$ 3,25 bi divulgados (bate); de dez/2021 a jun/2022 falta ~48% (o Benefício Extraordinário que completava os
+R$ 400 não está na base, e 89% a 90% das famílias aparecem abaixo do piso); em jul/2022 o extraordinário aparece (R$ 409
+por família); e de ago/2022 a jan/2023 faltam 34% a 38% (os R$ 200 a mais do piso de R$ 600, com 99% das famílias
+abaixo do piso na base).
 
 ## Para continuar no PC
 

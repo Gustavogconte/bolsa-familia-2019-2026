@@ -1,0 +1,26 @@
+regiao,porte,municipios,cobertura_p25,cobertura_mediana,cobertura_p75
+Centro-Oeste,até 10 mil,242,7110,8749,11619
+Centro-Oeste,10 mil a 50 mil,181,5029,6848,9050
+Centro-Oeste,50 mil a 100 mil,19,4267,6249,8325
+Centro-Oeste,100 mil a 500 mil,20,4205,4835,7721
+Centro-Oeste,mais de 500 mil,5,4500,4977,5285
+Nordeste,até 10 mil,620,18199,20726,23823
+Nordeste,10 mil a 50 mil,999,17166,19342,22126
+Nordeste,50 mil a 100 mil,111,14266,16707,19047
+Nordeste,100 mil a 500 mil,53,11144,12106,14745
+Nordeste,mais de 500 mil,11,9177,10141,11197
+Norte,até 10 mil,158,10103,12848,15931
+Norte,10 mil a 50 mil,221,13451,17558,20520
+Norte,50 mil a 100 mil,45,9853,15171,18309
+Norte,100 mil a 500 mil,24,9574,11149,15075
+Norte,mais de 500 mil,2,10863,11004,11144
+Sudeste,até 10 mil,771,5568,8396,12263
+Sudeste,10 mil a 50 mil,640,4807,6729,9442
+Sudeste,50 mil a 100 mil,108,3915,4842,7063
+Sudeste,100 mil a 500 mil,131,3461,4841,6967
+Sudeste,mais de 500 mil,18,4359,5014,6950
+Sul,até 10 mil,703,2114,4380,6971
+Sul,10 mil a 50 mil,378,2499,4515,6634
+Sul,50 mil a 100 mil,55,2391,3534,5000
+Sul,100 mil a 500 mil,50,2442,4337,5403
+Sul,mais de 500 mil,5,2141,3068,4550

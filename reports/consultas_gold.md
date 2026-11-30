@@ -1,23 +1,23 @@
 # Consultas do data warehouse (Spark SQL na gold)
 
-Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0008, com 4 executores de 2 núcleos e 1g. O SQL está em `warehouse/consultas.sql` e os resultados em `warehouse/resultados/`. Tempos de uma execução só, sem cache (os tempos do protocolo, com 5 execuções, ficam no experimento E7).
+Executadas em 2026-11-30T08:12:58-03:00, aplicação application_1796004219161_0016, com 4 executores de 2 núcleos e 1g. O SQL está em `warehouse/consultas.sql` e os resultados em `warehouse/resultados/`. Tempos de uma execução só, sem cache (os tempos do protocolo, com 5 execuções, ficam no experimento E7).
 
 | consulta | título | linhas | segundos |
 |---|---|---:|---:|
-| C01 | Famílias por 100 mil habitantes por ano e fase | 10 | 8.4 |
-| C02 | Valor médio por família no mês, nominal e real, por fase | 3 | 1.2 |
-| C03 | Ranking das UFs por cobertura em 2025 e posição em 2019 | 27 | 1.3 |
-| C04 | Cobertura mediana por porte do município e região em 2025 | 25 | 2.0 |
-| C05 | Variação da cobertura por região em 2019, 2022 e 2025 | 6 | 0.7 |
-| C06 | Entradas, saídas e retornos de famílias por mês | 92 | 2.7 |
-| C07 | Perfil das famílias que saíram em jul/2025 | 9 | 45.7 |
-| C08 | Cobertura × pobreza por UF em 2024, com o total de cada região (Sul × Nordeste) | 32 | 1.4 |
-| C09 | Auxílio Brasil: total na base do Portal × piso legal e totais oficiais, por mês | 16 | 239.2 |
-| C10 | Peso dos pagamentos retroativos e dos valores extremos por fase e UF | 81 | 178.1 |
+| C01 | Famílias por 100 mil habitantes por ano e fase | 10 | 8.6 |
+| C02 | Valor médio por família no mês, nominal e real, por fase | 3 | 1.4 |
+| C03 | Ranking das UFs por cobertura em 2025 e posição em 2019 | 27 | 1.0 |
+| C04 | Cobertura mediana por porte do município e região em 2025 | 25 | 1.9 |
+| C05 | Variação da cobertura por região em 2019, 2022 e 2025 | 6 | 0.8 |
+| C06 | Entradas, saídas e retornos de famílias por mês | 92 | 2.3 |
+| C07 | Perfil das famílias que saíram em jul/2025 | 9 | 46.4 |
+| C08 | Cobertura × pobreza por UF em 2024, com o total de cada região (Sul × Nordeste) | 32 | 0.5 |
+| C09 | Auxílio Brasil: total na base do Portal × piso legal e totais oficiais, por mês | 16 | 265.9 |
+| C10 | Peso dos pagamentos retroativos e dos valores extremos por fase e UF | 81 | 185.1 |
 
 ## C01. Famílias por 100 mil habitantes por ano e fase
 
-10 linhas, 8.4 s.
+10 linhas, 8.6 s.
 
 |   ano | fase               |   meses |   familias_media_mensal |   familias_100mil_hab |
 |------:|:-------------------|--------:|------------------------:|----------------------:|
@@ -34,7 +34,7 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C02. Valor médio por família no mês, nominal e real, por fase
 
-3 linhas, 1.2 s.
+3 linhas, 1.4 s.
 
 | fase               |     de |    ate |   meses |   valor_por_familia |   valor_real_por_familia |
 |:-------------------|-------:|-------:|--------:|--------------------:|-------------------------:|
@@ -44,7 +44,7 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C03. Ranking das UFs por cobertura em 2025 e posição em 2019
 
-27 linhas, 1.3 s.
+27 linhas, 1.0 s.
 
 | uf   |   cobertura_2025 |   posicao_2025 |   cobertura_2019 |   posicao_2019 |   posicoes_ganhas |
 |:-----|-----------------:|---------------:|-----------------:|---------------:|------------------:|
@@ -78,7 +78,7 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C04. Cobertura mediana por porte do município e região em 2025
 
-25 linhas, 2.0 s.
+25 linhas, 1.9 s.
 
 | regiao       | porte             |   municipios |   cobertura_p25 |   cobertura_mediana |   cobertura_p75 |
 |:-------------|:------------------|-------------:|----------------:|--------------------:|----------------:|
@@ -110,7 +110,7 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C05. Variação da cobertura por região em 2019, 2022 e 2025
 
-6 linhas, 0.7 s.
+6 linhas, 0.8 s.
 
 | regiao       |   cobertura_2019 |   cobertura_2022 |   cobertura_2025 |   variacao_2019_2025_pct |
 |:-------------|-----------------:|-----------------:|-----------------:|-------------------------:|
@@ -123,7 +123,7 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C06. Entradas, saídas e retornos de famílias por mês
 
-92 linhas, 2.7 s.
+92 linhas, 2.3 s.
 
 |   periodo |   familias |   novas |   retornos |   permanecem |   saidas |   saldo |
 |----------:|-----------:|--------:|-----------:|-------------:|---------:|--------:|
@@ -222,7 +222,7 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C07. Perfil das famílias que saíram em jul/2025
 
-9 linhas, 45.7 s.
+9 linhas, 46.4 s.
 
 |   sk_faixa_valor | valor_em_junho      |   familias_em_junho |   sairam_em_julho |   pct_da_faixa_que_saiu |   pct_das_saidas |
 |-----------------:|:--------------------|--------------------:|------------------:|------------------------:|-----------------:|
@@ -238,7 +238,7 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C08. Cobertura × pobreza por UF em 2024, com o total de cada região (Sul × Nordeste)
 
-32 linhas, 1.4 s.
+32 linhas, 0.5 s.
 
 | regiao       | uf_ou_total   |   cobertura |   pct_pobres |   familias_por_100_pobres |
 |:-------------|:--------------|------------:|-------------:|--------------------------:|
@@ -277,30 +277,30 @@ Executadas em 2026-11-30T05:40:43-03:00, aplicação application_1796004219161_0
 
 ## C09. Auxílio Brasil: total na base do Portal × piso legal e totais oficiais, por mês
 
-16 linhas, 239.2 s.
+16 linhas, 265.9 s.
 
-|   periodo |   piso |   familias |   valor_base_bi |   valor_por_familia |   familias_abaixo_do_piso |   pct_abaixo_do_piso |   valor_oficial_bi |   familias_oficial |   pct_fora_da_base | fonte                 |
-|----------:|-------:|-----------:|----------------:|--------------------:|--------------------------:|---------------------:|-------------------:|-------------------:|-------------------:|:----------------------|
-|    202111 |    nan |   14506301 |           3.255 |              224.38 |             nan           |                      |              nan   |         nan        |              nan   |                       |
-|    202112 |    400 |   14184631 |           3.191 |              224.98 |               1.2693e+07  |                 89.5 |              nan   |         nan        |              nan   |                       |
-|    202201 |    400 |   17361835 |           3.673 |              211.55 |               1.57603e+07 |                 90.8 |              nan   |         nan        |              nan   |                       |
-|    202202 |    400 |   17268903 |           3.759 |              217.65 |               1.55356e+07 |                 90   |                7.2 |           1.8e+07  |               47.8 | Agência Gov, fev/2022 |
-|    202203 |    400 |   17773178 |           3.868 |              217.59 |               1.59595e+07 |                 89.8 |              nan   |         nan        |              nan   |                       |
-|    202204 |    400 |   17313170 |           3.763 |              217.19 |               1.55458e+07 |                 89.8 |              nan   |         nan        |              nan   |                       |
-|    202205 |    400 |   17226342 |           3.706 |              214.91 |               1.55331e+07 |                 90.2 |              nan   |         nan        |              nan   |                       |
-|    202206 |    400 |   17406602 |           3.68  |              211.02 |               1.57612e+07 |                 90.5 |              nan   |         nan        |              nan   |                       |
-|    202207 |    400 |   17186323 |           7.03  |              409.04 |           13968           |                  0.1 |              nan   |         nan        |              nan   |                       |
-|    202208 |    600 |   19356449 |           7.898 |              408.01 |               1.91172e+07 |                 98.8 |               12.1 |           2.02e+07 |               34.7 | Agência Gov, ago/2022 |
-|    202209 |    600 |   20065772 |           8.18  |              407.64 |               1.98312e+07 |                 98.8 |              nan   |         nan        |              nan   |                       |
-|    202210 |    600 |   20025596 |           8.21  |              407.48 |               1.97961e+07 |                 98.9 |              nan   |         nan        |              nan   |                       |
-|    202211 |    600 |   20497354 |           7.805 |              380.27 |               2.03323e+07 |                 99.2 |              nan   |         nan        |              nan   |                       |
-|    202212 |    600 |   20980302 |           7.99  |              380.53 |               2.08203e+07 |                 99.2 |              nan   |         nan        |              nan   |                       |
-|    202301 |    600 |   21307527 |           8.251 |              380.38 |               2.1149e+07  |                 99.3 |              nan   |         nan        |              nan   |                       |
-|    202302 |    600 |   20967483 |           7.977 |              380.13 |               2.08145e+07 |                 99.3 |              nan   |         nan        |              nan   |                       |
+|   periodo |   piso |   familias |   valor_base_bi |   valor_por_familia |   familias_abaixo_do_piso |   pct_abaixo_do_piso |   valor_oficial_bi |   familias_oficial |   pct_fora_da_base | fonte                                         |
+|----------:|-------:|-----------:|----------------:|--------------------:|--------------------------:|---------------------:|-------------------:|-------------------:|-------------------:|:----------------------------------------------|
+|    202111 |    nan |   14506301 |           3.255 |              224.38 |             nan           |                      |                3.3 |           1.45e+07 |               -0.2 | Ministério da Cidadania (Correio Braziliense) |
+|    202112 |    400 |   14184631 |           3.191 |              224.98 |               1.2693e+07  |                 89.5 |              nan   |         nan        |              nan   |                                               |
+|    202201 |    400 |   17361835 |           3.673 |              211.55 |               1.57603e+07 |                 90.8 |                7.1 |           1.75e+07 |               48.3 | Ministério da Cidadania (Brasil 61)           |
+|    202202 |    400 |   17268903 |           3.759 |              217.65 |               1.55356e+07 |                 90   |                7.2 |           1.8e+07  |               47.8 | Ministério da Cidadania (BP Money)            |
+|    202203 |    400 |   17773178 |           3.868 |              217.59 |               1.59595e+07 |                 89.8 |              nan   |         nan        |              nan   |                                               |
+|    202204 |    400 |   17313170 |           3.763 |              217.19 |               1.55458e+07 |                 89.8 |              nan   |         nan        |              nan   |                                               |
+|    202205 |    400 |   17226342 |           3.706 |              214.91 |               1.55331e+07 |                 90.2 |              nan   |         nan        |              nan   |                                               |
+|    202206 |    400 |   17406602 |           3.68  |              211.02 |               1.57612e+07 |                 90.5 |              nan   |         nan        |              nan   |                                               |
+|    202207 |    400 |   17186323 |           7.03  |              409.04 |           13968           |                  0.1 |              nan   |         nan        |              nan   |                                               |
+|    202208 |    600 |   19356449 |           7.898 |              408.01 |               1.91172e+07 |                 98.8 |               12.1 |           2.02e+07 |               34.7 | Ministério da Cidadania (Agência Brasil)      |
+|    202209 |    600 |   20065772 |           8.18  |              407.64 |               1.98312e+07 |                 98.8 |               12.4 |           2.06e+07 |               34   | ABC do ABC                                    |
+|    202210 |    600 |   20025596 |           8.21  |              407.48 |               1.97961e+07 |                 98.9 |              nan   |         nan        |              nan   |                                               |
+|    202211 |    600 |   20497354 |           7.805 |              380.27 |               2.03323e+07 |                 99.2 |              nan   |         nan        |              nan   |                                               |
+|    202212 |    600 |   20980302 |           7.99  |              380.53 |               2.08203e+07 |                 99.2 |               13   |           2.16e+07 |               38.5 | Ministério da Cidadania (Brasil 61)           |
+|    202301 |    600 |   21307527 |           8.251 |              380.38 |               2.1149e+07  |                 99.3 |               13   |           2.19e+07 |               36.5 | MDS (Brasil de Fato)                          |
+|    202302 |    600 |   20967483 |           7.977 |              380.13 |               2.08145e+07 |                 99.3 |              nan   |         nan        |              nan   |                                               |
 
 ## C10. Peso dos pagamentos retroativos e dos valores extremos por fase e UF
 
-81 linhas, 178.1 s.
+81 linhas, 185.1 s.
 
 | fase               | uf   |   parcelas |   valor_total_mi |   pct_parcelas_retroativas |   pct_valor_retroativo |   pct_parcelas_valor_extremo |   pct_valor_extremo |
 |:-------------------|:-----|-----------:|-----------------:|---------------------------:|-----------------------:|-----------------------------:|--------------------:|

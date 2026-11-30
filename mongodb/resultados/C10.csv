@@ -1,0 +1,82 @@
+fase,uf,parcelas,valor_total_mi,pct_parcelas_retroativas,pct_valor_retroativo,pct_parcelas_valor_extremo,pct_valor_extremo
+Bolsa Família,AC,1248,0.4,0.0,0.00,0.0,0.000
+Bolsa Família,AL,5282,1.0,0.4,0.27,0.0,0.000
+Bolsa Família,AM,4633,1.0,0.19,0.14,0.0,0.000
+Bolsa Família,AP,527,0.1,0.76,0.63,0.0,0.000
+Bolsa Família,BA,20561,3.8,0.2,0.16,0.0,0.000
+Bolsa Família,CE,12443,2.3,0.06,0.05,0.0,0.000
+Bolsa Família,DF,992,0.2,0.0,0.00,0.0,0.000
+Bolsa Família,ES,1595,0.3,0.44,0.28,0.0,0.000
+Bolsa Família,GO,3217,0.5,0.09,0.11,0.0,0.000
+Bolsa Família,MA,10847,2.5,0.2,0.13,0.0,0.000
+Bolsa Família,MG,12843,2.3,0.3,0.19,0.0,0.000
+Bolsa Família,MS,1579,0.3,0.06,0.03,0.0,0.000
+Bolsa Família,MT,1696,0.3,0.12,0.16,0.0,0.000
+Bolsa Família,PA,10926,2.3,0.25,0.21,0.0,0.000
+Bolsa Família,PB,5577,1.1,0.07,0.07,0.0,0.000
+Bolsa Família,PE,13655,2.5,0.13,0.08,0.0,0.000
+Bolsa Família,PI,5543,1.2,0.11,0.06,0.0,0.000
+Bolsa Família,PR,4968,0.8,0.18,0.23,0.0,0.000
+Bolsa Família,RJ,11016,2.1,0.19,0.15,0.0,0.000
+Bolsa Família,RN,4871,0.9,0.33,0.30,0.0,0.000
+Bolsa Família,RO,715,0.1,0.0,0.00,0.0,0.000
+Bolsa Família,RR,528,0.1,0.0,0.00,0.0,0.000
+Bolsa Família,RS,3640,0.7,0.05,0.03,0.0,0.000
+Bolsa Família,SC,1624,0.3,0.0,0.00,0.0,0.000
+Bolsa Família,SE,3448,0.6,0.2,0.21,0.0,0.000
+Bolsa Família,SP,17298,3.1,0.2,0.20,0.0,0.000
+Bolsa Família,TO,1345,0.3,0.0,0.00,0.0,0.000
+Auxílio Brasil,AC,656,0.3,0.46,0.65,0.0,0.000
+Auxílio Brasil,AL,3050,1.0,0.16,0.21,0.0,0.000
+Auxílio Brasil,AM,2805,0.9,0.11,0.13,0.0,0.000
+Auxílio Brasil,AP,379,0.1,0.0,0.00,0.0,0.000
+Auxílio Brasil,BA,11773,3.7,0.23,0.27,0.0,0.000
+Auxílio Brasil,CE,7250,2.2,0.11,0.13,0.0,0.000
+Auxílio Brasil,DF,794,0.3,0.5,0.64,0.0,0.000
+Auxílio Brasil,ES,1176,0.4,0.17,0.22,0.0,0.000
+Auxílio Brasil,GO,2124,0.6,0.42,0.56,0.0,0.000
+Auxílio Brasil,MA,5695,1.9,0.14,0.17,0.0,0.000
+Auxílio Brasil,MG,7992,2.5,0.11,0.14,0.0,0.000
+Auxílio Brasil,MS,1009,0.3,0.0,0.00,0.0,0.000
+Auxílio Brasil,MT,1136,0.3,0.09,0.12,0.0,0.000
+Auxílio Brasil,PA,6158,2.0,0.39,0.54,0.0,0.000
+Auxílio Brasil,PB,3229,1.0,0.15,0.20,0.0,0.000
+Auxílio Brasil,PE,8028,2.5,0.26,0.32,0.0,0.000
+Auxílio Brasil,PI,2986,1.0,0.17,0.21,0.0,0.000
+Auxílio Brasil,PR,3008,0.9,0.17,0.21,0.0,0.000
+Auxílio Brasil,RJ,8430,2.7,0.12,0.15,0.036,0.002
+Auxílio Brasil,RN,2802,0.8,0.07,0.10,0.0,0.000
+Auxílio Brasil,RO,512,0.2,0.0,0.00,0.0,0.000
+Auxílio Brasil,RR,308,0.1,0.32,0.40,0.0,0.000
+Auxílio Brasil,RS,2668,0.8,0.34,0.34,0.0,0.000
+Auxílio Brasil,SC,1154,0.4,0.26,0.26,0.0,0.000
+Auxílio Brasil,SE,2010,0.6,0.15,0.03,0.0,0.000
+Auxílio Brasil,SP,12159,3.8,0.24,0.28,0.0,0.000
+Auxílio Brasil,TO,664,0.2,0.0,0.00,0.0,0.000
+Novo Bolsa Família,AC,1862,1.2,0.64,0.55,0.0,0.000
+Novo Bolsa Família,AL,8193,5.8,0.68,0.68,0.0,0.000
+Novo Bolsa Família,AM,8737,6.3,0.43,0.38,0.0,0.000
+Novo Bolsa Família,AP,1026,0.7,0.88,1.01,0.0,0.000
+Novo Bolsa Família,BA,32865,21.5,0.71,0.66,0.0,0.000
+Novo Bolsa Família,CE,20510,13.2,0.64,0.56,0.0,0.000
+Novo Bolsa Família,DF,2356,1.6,1.1,1.01,0.0,0.000
+Novo Bolsa Família,ES,3744,2.4,2.06,1.68,0.0,0.000
+Novo Bolsa Família,GO,6563,4.3,0.62,0.62,0.0,0.000
+Novo Bolsa Família,MA,16552,11.4,0.63,0.63,0.0,0.000
+Novo Bolsa Família,MG,22018,14.6,0.7,0.65,0.0,0.000
+Novo Bolsa Família,MS,2834,2.0,0.81,0.72,0.0,0.000
+Novo Bolsa Família,MT,3455,2.3,0.75,0.61,0.0,0.000
+Novo Bolsa Família,PA,18674,12.8,0.76,0.68,0.016,0.071
+Novo Bolsa Família,PB,9409,6.1,0.69,0.70,0.0,0.000
+Novo Bolsa Família,PE,22551,14.8,0.6,0.52,0.0,0.000
+Novo Bolsa Família,PI,8329,5.6,0.88,0.78,0.0,0.000
+Novo Bolsa Família,PR,8778,5.9,0.64,0.60,0.0,0.000
+Novo Bolsa Família,RJ,24360,15.9,0.91,0.84,0.0,0.000
+Novo Bolsa Família,RN,7786,5.0,1.21,1.22,0.0,0.000
+Novo Bolsa Família,RO,1784,1.2,0.0,0.00,0.0,0.000
+Novo Bolsa Família,RR,1127,0.8,1.42,1.43,0.0,0.000
+Novo Bolsa Família,RS,8595,5.6,0.7,0.71,0.0,0.000
+Novo Bolsa Família,SC,3268,2.1,0.55,0.49,0.0,0.000
+Novo Bolsa Família,SE,5508,3.5,0.18,0.15,0.0,0.000
+Novo Bolsa Família,SP,34806,22.6,1.03,0.92,0.0,0.000
+Novo Bolsa Família,TO,2032,1.4,0.59,0.84,0.0,0.000

@@ -125,6 +125,20 @@ def cronometro():
     fim[0] = time.perf_counter()
 
 
+def variavel_env(nome: str, obrigatoria: bool = True) -> str:
+    """Valor de uma variável do .env, lido do próprio arquivo: o contêiner só relê o env_file quando é recriado, e o
+    Compose guarda o comentário da linha quando o valor está vazio. Sem o arquivo, vale o ambiente."""
+    from dotenv import dotenv_values
+
+    arquivo = RAIZ / ".env"
+    valor = ((dotenv_values(arquivo).get(nome) if arquivo.exists() else None) or os.environ.get(nome, "")).strip()
+    if valor.startswith("#"):
+        valor = ""
+    if not valor and obrigatoria:
+        raise SystemExit(f"Defina {nome} no .env.")
+    return valor
+
+
 def anexar_csv(caminho: Path, linha: dict) -> None:
     """Acrescenta uma linha num CSV (cria com cabeçalho se ainda não existe)."""
     caminho.parent.mkdir(parents=True, exist_ok=True)
