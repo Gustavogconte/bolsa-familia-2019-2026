@@ -161,9 +161,9 @@ de `benchmarks/resultados.csv`); tempo de cada consulta e fonte na tela; `st.cac
 - [ ] tabela comparando Spark SQL, Supabase e MongoDB
 - [ ] `benchmarks/resultados.csv` e gráficos
 - [ ] 6 ou mais visualizações analíticas (com mapa e uma interativa) e 4 ou mais de desempenho
-- [ ] painel publicado e `app/requirements.txt`
+- [x] painel publicado e `app/requirements.txt`
 - [ ] notebooks 01–06 executados e Parte 1 revisada
-- [ ] `.env.example` e README com o passo a passo
+- [x] `.env.example` e README com o passo a passo
 - [ ] relatório integrado (até 20 páginas) e slides de 15 minutos
 
 ## Andamento
@@ -267,6 +267,17 @@ contra R$ 3,25 bi divulgados (bate); de dez/2021 a jun/2022 falta ~48% (o Benef�
 R$ 400 não está na base, e 89% a 90% das famílias aparecem abaixo do piso); em jul/2022 o extraordinário aparece (R$ 409
 por família); e de ago/2022 a jan/2023 faltam 34% a 38% (os R$ 200 a mais do piso de R$ 600, com 99% das famílias
 abaixo do piso na base).
+
+**30/11, painel, figuras e experimentos da camada de serviço.** O painel (`app/streamlit_app.py`) está publicado em
+<https://bolsa-familia-2019-2026.streamlit.app> (Streamlit Community Cloud, branch `parte2`, Python 3.12, credenciais
+dos usuários só leitura nos secrets do app) e foi conferido nas duas fontes. `src/figuras_parte2.py` gera as figuras
+analíticas (10 a 15), a da arquitetura (22) e as de desempenho (16 a 21, a partir de `benchmarks/resultados.csv`).
+E10: a ida e volta até São Paulo leva ~28 ms; as consultas leves respondem nesse tempo no Supabase e no MongoDB, as
+que leem o recorte da fato em 0,06 a 0,4 s (Supabase) e 0,5 a 1 s (MongoDB), e o Spark, sem rede, leva 0,3 a 1,3 s por
+consulta por causa do agendamento dos jobs. E9 no Supabase: recarregar a fato com as 6 chaves estrangeiras e os 3
+índices leva ~55 s no COPY, contra 1,2 s na carga inicial sem eles (o complemento `carga.py e9b` mede os dois). Os
+scripts E1–E8 passam por um teste rápido (1 execução, dados pequenos, `BENCHMARKS_CSV` desviado para
+`benchmarks/_tmp/`) antes da rodada noturna.
 
 ## Para continuar no PC
 
