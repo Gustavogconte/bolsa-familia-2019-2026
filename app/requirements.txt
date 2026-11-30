@@ -1,0 +1,6 @@
+# Painel (Streamlit Community Cloud): só o que o app usa
+streamlit>=1.50
+pandas>=2.2
+plotly>=5.24
+psycopg[binary]>=3.2
+pymongo>=4.8
