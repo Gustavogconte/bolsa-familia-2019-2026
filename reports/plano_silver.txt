@@ -1,0 +1,126 @@
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- Project (20)
+   +- BroadcastHashJoin LeftOuter BuildRight (19)
+      :- Project (8)
+      :  +- Window (7)
+      :     +- Sort (6)
+      :        +- HashAggregate (5)
+      :           +- HashAggregate (4)
+      :              +- Exchange (3)
+      :                 +- Project (2)
+      :                    +- Scan parquet  (1)
+      +- BroadcastExchange (18)
+         +- Project (17)
+            +- BroadcastHashJoin LeftOuter BuildRight (16)
+               :- Project (11)
+               :  +- Filter (10)
+               :     +- Scan parquet  (9)
+               +- BroadcastExchange (15)
+                  +- Project (14)
+                     +- Filter (13)
+                        +- Scan parquet  (12)
+
+
+(1) Scan parquet 
+Output [11]: [MÊS COMPETÊNCIA#0, MÊS REFERÊNCIA#1, UF#2, CÓDIGO MUNICÍPIO SIAFI#3, NOME MUNICÍPIO#4, CPF FAVORECIDO#5, NIS FAVORECIDO#6, VALOR PARCELA#7, ano#11, base#12, periodo#13]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/datalake/bronze/bolsa_familia]
+PartitionFilters: [periodo#13 IN (201901,201902,201903)]
+ReadSchema: struct<MÊS COMPETÊNCIA:string,MÊS REFERÊNCIA:string,UF:string,CÓDIGO MUNICÍPIO SIAFI:string,NOME MUNICÍPIO:string,CPF FAVORECIDO:string,NIS FAVORECIDO:string,VALOR PARCELA:string>
+
+(2) Project
+Output [11]: [base#12, periodo#13, MÊS COMPETÊNCIA#0 AS mes_competencia#50, MÊS REFERÊNCIA#1 AS mes_referencia#51, UF#2 AS uf_portal#52, CÓDIGO MUNICÍPIO SIAFI#3 AS cod_siafi#53, NOME MUNICÍPIO#4 AS nome_municipio#54, CPF FAVORECIDO#5 AS cpf#55, NIS FAVORECIDO#6 AS nis#56, VALOR PARCELA#7 AS valor_txt#57, CASE WHEN isnull(NIS FAVORECIDO#6) THEN monotonically_increasing_id() END AS _unico#72L]
+Input [11]: [MÊS COMPETÊNCIA#0, MÊS REFERÊNCIA#1, UF#2, CÓDIGO MUNICÍPIO SIAFI#3, NOME MUNICÍPIO#4, CPF FAVORECIDO#5, NIS FAVORECIDO#6, VALOR PARCELA#7, ano#11, base#12, periodo#13]
+
+(3) Exchange
+Input [11]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, uf_portal#52, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, valor_txt#57, _unico#72L]
+Arguments: hashpartitioning(periodo#13, nis#56, 48), REPARTITION_BY_COL, [plan_id=147]
+
+(4) HashAggregate
+Input [11]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, uf_portal#52, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, valor_txt#57, _unico#72L]
+Keys [11]: [base#12, nome_municipio#54, cpf#55, _unico#72L, mes_referencia#51, mes_competencia#50, periodo#13, valor_txt#57, nis#56, uf_portal#52, cod_siafi#53]
+Functions: []
+Aggregate Attributes: []
+Results [11]: [base#12, nome_municipio#54, cpf#55, _unico#72L, mes_referencia#51, mes_competencia#50, periodo#13, valor_txt#57, nis#56, uf_portal#52, cod_siafi#53]
+
+(5) HashAggregate
+Input [11]: [base#12, nome_municipio#54, cpf#55, _unico#72L, mes_referencia#51, mes_competencia#50, periodo#13, valor_txt#57, nis#56, uf_portal#52, cod_siafi#53]
+Keys [11]: [base#12, nome_municipio#54, cpf#55, _unico#72L, mes_referencia#51, mes_competencia#50, periodo#13, valor_txt#57, nis#56, uf_portal#52, cod_siafi#53]
+Functions: []
+Aggregate Attributes: []
+Results [9]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, valor_txt#57]
+
+(6) Sort
+Input [9]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, valor_txt#57]
+Arguments: [periodo#13 ASC NULLS FIRST, nis#56 ASC NULLS FIRST, mes_referencia#51 ASC NULLS FIRST], false, 0
+
+(7) Window
+Input [9]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, valor_txt#57]
+Arguments: [count(1) windowspecdefinition(periodo#13, nis#56, mes_referencia#51, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS n_chave#73L], [periodo#13, nis#56, mes_referencia#51]
+
+(8) Project
+Output [12]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, n_chave#73L, CASE WHEN RLIKE(trim(valor_txt#57, None), ^-?[0-9]{1,3}([.]?[0-9]{3})*,[0-9]{2}$) THEN cast(replace(replace(trim(valor_txt#57, None), ., ), ,, .) as decimal(14,2)) END AS valor#107, ((try_cast(substr(mes_competencia#50, 1, 4) as int) * 12) + try_cast(substr(mes_competencia#50, 5, 2) as int)) AS m_comp#108, ((try_cast(substr(mes_referencia#51, 1, 4) as int) * 12) + try_cast(substr(mes_referencia#51, 5, 2) as int)) AS m_ref#109]
+Input [10]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, valor_txt#57, n_chave#73L]
+
+(9) Scan parquet 
+Output [2]: [codigo_ibge#75, siafi_id#81]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/datalake/bronze/referencias/municipios_siafi_ibge/municipios.parquet]
+ReadSchema: struct<codigo_ibge:string,siafi_id:string>
+
+(10) Filter
+Input [2]: [codigo_ibge#75, siafi_id#81]
+Condition : isnotnull(lpad(siafi_id#81, 4, 0))
+
+(11) Project
+Output [2]: [lpad(siafi_id#81, 4, 0) AS cod_siafi#100, cast(codigo_ibge#75 as int) AS cod_municipio#101]
+Input [2]: [codigo_ibge#75, siafi_id#81]
+
+(12) Scan parquet 
+Output [4]: [id_municipio#84, nome#85, sigla_uf#95, regiao#99]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/datalake/bronze/referencias/ibge_localidades_municipios/municipios.parquet]
+ReadSchema: struct<id_municipio:string,nome:string,sigla_uf:string,regiao:string>
+
+(13) Filter
+Input [4]: [id_municipio#84, nome#85, sigla_uf#95, regiao#99]
+Condition : isnotnull(cast(id_municipio#84 as int))
+
+(14) Project
+Output [4]: [cast(id_municipio#84 as int) AS cod_municipio#103, nome#85 AS municipio#104, sigla_uf#95 AS uf#105, regiao#99]
+Input [4]: [id_municipio#84, nome#85, sigla_uf#95, regiao#99]
+
+(15) BroadcastExchange
+Input [4]: [cod_municipio#103, municipio#104, uf#105, regiao#99]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=166]
+
+(16) BroadcastHashJoin
+Left keys [1]: [cod_municipio#101]
+Right keys [1]: [cod_municipio#103]
+Join type: LeftOuter
+Join condition: None
+
+(17) Project
+Output [5]: [cod_municipio#101, cod_siafi#100, municipio#104, uf#105, regiao#99]
+Input [6]: [cod_siafi#100, cod_municipio#101, cod_municipio#103, municipio#104, uf#105, regiao#99]
+
+(18) BroadcastExchange
+Input [5]: [cod_municipio#101, cod_siafi#100, municipio#104, uf#105, regiao#99]
+Arguments: HashedRelationBroadcastMode(List(input[1, string, true]),false), [plan_id=170]
+
+(19) BroadcastHashJoin
+Left keys [1]: [cod_siafi#53]
+Right keys [1]: [cod_siafi#100]
+Join type: LeftOuter
+Join condition: None
+
+(20) Project
+Output [17]: [CASE WHEN (base#12 = bolsa_familia_pagamentos) THEN Bolsa Família WHEN (base#12 = auxilio_brasil) THEN Auxílio Brasil WHEN (base#12 = novo_bolsa_familia) THEN Novo Bolsa Família END AS fase#110, cast(gettimestamp(mes_competencia#50, yyyyMM, TimestampType, try_to_timestamp, Some(America/Sao_Paulo), true) as date) AS mes_pagamento#111, cast(gettimestamp(mes_referencia#51, yyyyMM, TimestampType, try_to_timestamp, Some(America/Sao_Paulo), true) as date) AS mes_referencia#112, cast((m_comp#108 - m_ref#109) as smallint) AS meses_atraso#113, uf#105, regiao#99, cod_municipio#101, municipio#104, try_cast(nis#56 as bigint) AS nis#114L, cast(valor#107 as decimal(10,2)) AS valor#115, (m_ref#109 < m_comp#108) AS retroativo#116, (isnull(cpf#55) OR (trim(cpf#55, None) = )) AS cpf_ausente#117, (isnotnull(nis#56) AND (n_chave#73L > 1)) AS chave_repetida#118, ((valor#107 < 20.00) OR (valor#107 >= 3000.00)) AS valor_extremo#119, nome_municipio#54 AS nome_portal#120, cast(substr(periodo#13, 1, 4) as int) AS ano#121, substr(periodo#13, 5, 2) AS mes#122]
+Input [17]: [base#12, periodo#13, mes_competencia#50, mes_referencia#51, cod_siafi#53, nome_municipio#54, cpf#55, nis#56, n_chave#73L, valor#107, m_comp#108, m_ref#109, cod_municipio#101, cod_siafi#100, municipio#104, uf#105, regiao#99]
+
+(21) AdaptiveSparkPlan
+Output [17]: [fase#110, mes_pagamento#111, mes_referencia#112, meses_atraso#113, uf#105, regiao#99, cod_municipio#101, municipio#104, nis#114L, valor#115, retroativo#116, cpf_ausente#117, chave_repetida#118, valor_extremo#119, nome_portal#120, ano#121, mes#122]
+Arguments: isFinalPlan=false
+
+

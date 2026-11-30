@@ -1,0 +1,2 @@
+caminho,data,datanodes,bytes_total,arquivos,blocos,blocos_min_replicados,blocos_sub_replicados,fator_padrao,replicacao_media,blocos_faltando,blocos_corrompidos,saudavel,replicas_por_datanode
+/datalake/bronze,2026-11-29T23:30:30-03:00,2,21385911658,227,263,263,0,1,1.7110267,0,0,True,172.18.0.6=221; 172.18.0.7=229

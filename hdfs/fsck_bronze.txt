@@ -1,0 +1,912 @@
+FSCK started by root (auth:SIMPLE) from /172.18.0.8 for path /datalake/bronze at Sun Nov 29 23:30:27 BRT 2026
+
+/datalake/bronze <dir>
+/datalake/bronze/bolsa_familia <dir>
+/datalake/bronze/bolsa_familia/ano=2019 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201901 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201901/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201901/part-00000-a3b5ce71-79c1-4429-9cb0-197c6e39f097-c000.zstd.parquet 140656716 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741836_1012 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741838_1014 len=6438988 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201902 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201902/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201902/part-00000-f0fae2ce-c80f-44b7-bbcf-99ca32027d4c-c000.zstd.parquet 142678440 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741833_1009 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741837_1013 len=8460712 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201903 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201903/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201903/part-00000-035d7f7c-3f87-4039-b2f1-1ec053881846-c000.zstd.parquet 144786901 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741835_1011 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741840_1016 len=10569173 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201904 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201904/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201904/part-00000-5279d94e-822e-44c0-a491-f664a2dbc617-c000.zstd.parquet 145114764 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741834_1010 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741839_1015 len=10897036 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201905 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201905/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201905/part-00000-e7206b99-337d-42d0-a6f6-480e6acaba1f-c000.zstd.parquet 146087109 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741841_1017 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741845_1021 len=11869381 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201906 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201906/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201906/part-00000-113382ad-005d-4964-92f1-96d6291be27a-c000.zstd.parquet 144081273 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741842_1018 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741846_1022 len=9863545 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201907 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201907/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201907/part-00000-40f0d6d1-c7fc-4350-8a47-ba216bb3fdc3-c000.zstd.parquet 141919692 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741843_1019 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741847_1023 len=7701964 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201908 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201908/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201908/part-00000-dedfda6d-9738-417f-a269-62ce05b9231d-c000.zstd.parquet 141249736 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741844_1020 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741848_1024 len=7032008 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201909 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201909/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201909/part-00000-f2f8b0cf-375d-424b-977d-0f00e92aee52-c000.zstd.parquet 138366347 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741849_1025 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741853_1029 len=4148619 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201910 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201910/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201910/part-00000-a5f224e5-d534-4a04-8572-34a860c93244-c000.zstd.parquet 137952429 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741850_1026 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741855_1031 len=3734701 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201911 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201911/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201911/part-00000-f4bbf86f-dead-4e1e-a9c6-b721120b0db1-c000.zstd.parquet 135509162 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741851_1027 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741854_1030 len=1291434 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201912 <dir>
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201912/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2019/base=bolsa_familia_pagamentos/periodo=201912/part-00000-95a3936b-13cd-489e-9793-053291105703-c000.zstd.parquet 135244897 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741852_1028 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741856_1032 len=1027169 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202001 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202001/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202001/part-00000-b2af2f46-6189-4301-9863-26ba27f385bb-c000.zstd.parquet 134868372 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741859_1035 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741861_1037 len=650644 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202002 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202002/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202002/part-00000-79f18be4-e23d-4f29-8058-222ea01cbeae-c000.zstd.parquet 135239840 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741858_1034 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741862_1038 len=1022112 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202003 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202003/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202003/part-00000-8d69a871-183e-46fe-86dd-0a6193502581-c000.zstd.parquet 132178890 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741857_1033 len=132178890 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202004 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202004/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202004/part-00000-35df85e0-d263-4931-81ee-002712feaa78-c000.zstd.parquet 146273043 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741860_1036 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741863_1039 len=12055315 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202005 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202005/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202005/part-00000-fb4aa242-a0ff-43bd-9520-b83069cd99f2-c000.zstd.parquet 146332155 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741864_1040 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741869_1045 len=12114427 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202006 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202006/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202006/part-00000-ebeebf27-e0fa-4629-8be5-41f72e2509e6-c000.zstd.parquet 145738261 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741865_1041 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741868_1044 len=11520533 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202007 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202007/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202007/part-00000-7bf49bf7-d030-46f8-9199-dcf564f726e4-c000.zstd.parquet 146161788 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741866_1042 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741870_1046 len=11944060 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202008 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202008/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202008/part-00000-84d2b99a-ff6c-4af3-a99f-f739e589005b-c000.zstd.parquet 145469761 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741867_1043 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741871_1047 len=11252033 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202009 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202009/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202009/part-00000-c92d61a0-bd5d-4dcc-a355-bc7656c9d577-c000.zstd.parquet 145838650 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741872_1048 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741875_1051 len=11620922 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202010 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202010/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202010/part-00000-d8aff4f7-9494-4799-acaa-a7aae079a103-c000.zstd.parquet 145605899 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741874_1050 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741878_1054 len=11388171 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202011 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202011/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202011/part-00000-15be63da-bbd3-473a-8cc2-5245091d7997-c000.zstd.parquet 145998756 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741873_1049 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741876_1052 len=11781028 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202012 <dir>
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202012/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2020/base=bolsa_familia_pagamentos/periodo=202012/part-00000-059c379e-4022-4953-a93f-2100c51a6585-c000.zstd.parquet 144997602 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741877_1053 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741879_1055 len=10779874 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=auxilio_brasil <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=auxilio_brasil/periodo=202111 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=auxilio_brasil/periodo=202111/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=auxilio_brasil/periodo=202111/part-00000-1a9e2f49-4879-4c34-b455-c4d1ccaa4497-c000.zstd.parquet 146459636 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741899_1075 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741902_1078 len=12241908 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=auxilio_brasil/periodo=202112 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=auxilio_brasil/periodo=202112/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=auxilio_brasil/periodo=202112/part-00000-dbf16fed-33ae-481a-b7c8-8baf6ee0a1e2-c000.zstd.parquet 145743976 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741904_1080 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741907_1083 len=11526248 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202101 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202101/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202101/part-00000-f5f9d6dd-6865-44d8-b826-ad205026bcbb-c000.zstd.parquet 144984628 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741880_1056 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741883_1059 len=10766900 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202102 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202102/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202102/part-00000-348ff41f-5e1a-42fa-bea2-bb9e5b5d3c68-c000.zstd.parquet 145310688 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741881_1057 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741884_1060 len=11092960 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202103 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202103/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202103/part-00000-240c63ab-7a70-4b45-b94b-6c2b764075e2-c000.zstd.parquet 147553302 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741882_1058 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741886_1062 len=13335574 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202104 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202104/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202104/part-00000-acfb438c-e608-414a-820e-62c256af50d2-c000.zstd.parquet 149213647 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741885_1061 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741887_1063 len=14995919 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202105 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202105/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202105/part-00000-769ebaf0-ec3c-4230-861d-d335891b1773-c000.zstd.parquet 149770638 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741888_1064 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741891_1067 len=15552910 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202106 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202106/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202106/part-00000-d5b619e7-1cf1-4522-be85-7cc03cb64617-c000.zstd.parquet 149802191 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741889_1065 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741893_1069 len=15584463 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202107 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202107/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202107/part-00000-65699679-9d45-41c5-ac72-ba89bdd87c2d-c000.zstd.parquet 149794690 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741890_1066 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741894_1070 len=15576962 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202108 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202108/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202108/part-00000-b78613ab-5376-4e0a-ba66-6992db60478c-c000.zstd.parquet 149174558 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741892_1068 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741895_1071 len=14956830 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202109 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202109/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202109/part-00000-86663d94-0186-4b64-aa77-9815c8647740-c000.zstd.parquet 149391405 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741896_1072 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741898_1074 len=15173677 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202110 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202110/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202110/part-00000-0e3199a4-94d7-4018-a7f0-f32fc7aa80fa-c000.zstd.parquet 149577493 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741897_1073 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741900_1076 len=15359765 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202111 <dir>
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202111/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2021/base=bolsa_familia_pagamentos/periodo=202111/part-00000-392b8706-2206-449f-8258-177a30858e92-c000.zstd.parquet 148485260 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741901_1077 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741903_1079 len=14267532 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202201 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202201/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202201/part-00000-b0d95d13-df53-46be-a22a-b48f98d056fa-c000.zstd.parquet 176571667 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741905_1081 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741909_1085 len=42353939 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202202 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202202/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202202/part-00000-4cf34296-f4b2-4eac-ac5d-73d671dfcbe6-c000.zstd.parquet 176275174 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741906_1082 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741910_1086 len=42057446 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202203 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202203/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202203/part-00000-64341f01-3afd-4ece-b52f-35a1150bab55-c000.zstd.parquet 181893246 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741908_1084 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741911_1087 len=47675518 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202204 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202204/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202204/part-00000-1b51cdea-7957-4ee0-9ae5-cff82454c843-c000.zstd.parquet 177480028 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741912_1088 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741915_1091 len=43262300 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202205 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202205/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202205/part-00000-70268c7f-1fbf-41d1-a7bf-123bd6bb72ff-c000.zstd.parquet 175997652 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741913_1089 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741917_1093 len=41779924 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202206 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202206/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202206/part-00000-b58fb41f-660a-42b8-b94d-8a2e69ce73f9-c000.zstd.parquet 176419561 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741914_1090 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741918_1094 len=42201833 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202207 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202207/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202207/part-00000-de10d6b3-43fd-409b-94fb-89ea314bab18-c000.zstd.parquet 159817943 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741916_1092 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741919_1095 len=25600215 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202208 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202208/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202208/part-00000-f990893e-93a8-4c66-874b-e2b34ec46aa6-c000.zstd.parquet 178291489 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741920_1096 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741924_1100 len=44073761 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202209 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202209/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202209/part-00000-14afb3da-18a7-42fb-a98b-e91426d1618b-c000.zstd.parquet 183847623 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741921_1097 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741925_1101 len=49629895 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202210 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202210/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202210/part-00000-ea397caa-5ba8-4495-825d-b61b41cb6728-c000.zstd.parquet 184548930 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741922_1098 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741926_1102 len=50331202 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202211 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202211/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202211/part-00000-7bc19ac8-9f42-47bc-9173-f4a459aa1373-c000.zstd.parquet 191011975 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741923_1099 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741927_1103 len=56794247 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202212 <dir>
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202212/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2022/base=auxilio_brasil/periodo=202212/part-00000-83df01aa-5fc4-4921-9ec4-7251f0fffe00-c000.zstd.parquet 194630559 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741928_1104 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741931_1107 len=60412831 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=auxilio_brasil <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=auxilio_brasil/periodo=202301 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=auxilio_brasil/periodo=202301/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=auxilio_brasil/periodo=202301/part-00000-b0d2ce54-f156-44c0-a902-caaa025d03f7-c000.zstd.parquet 201179920 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741929_1105 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741933_1109 len=66962192 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=auxilio_brasil/periodo=202302 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=auxilio_brasil/periodo=202302/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=auxilio_brasil/periodo=202302/part-00000-4303abb1-ab7b-4d3b-9d71-1f1b62053891-c000.zstd.parquet 194476942 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741930_1106 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741934_1110 len=60259214 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202303 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202303/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202303/part-00000-24adc617-2117-48fe-bff4-2cc3b96c9a6b-c000.zstd.parquet 193150524 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741932_1108 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741935_1111 len=58932796 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202304 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202304/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202304/part-00000-94eafdb9-4285-4974-879e-738d8e256b66-c000.zstd.parquet 191084847 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741936_1112 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741939_1115 len=56867119 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202305 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202305/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202305/part-00000-5dd47785-4650-449c-a912-3a075444296d-c000.zstd.parquet 193713522 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741937_1113 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741941_1117 len=59495794 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202306 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202306/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202306/part-00000-23ce1e2e-42eb-47d5-9daa-ae3b374f6865-c000.zstd.parquet 200317150 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741938_1114 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741942_1118 len=66099422 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202307 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202307/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202307/part-00000-26d20097-8d72-434a-b58a-0e3fa9bacc5d-c000.zstd.parquet 196551936 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741940_1116 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741943_1119 len=62334208 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202308 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202308/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202308/part-00000-af98863b-2e3a-4a65-bba7-8d01e36fd451-c000.zstd.parquet 195824203 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741944_1120 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741947_1123 len=61606475 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202309 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202309/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202309/part-00000-7b4b1e70-1b1d-45ab-9201-5b836db51d04-c000.zstd.parquet 199766746 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741945_1121 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741949_1125 len=65549018 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202310 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202310/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202310/part-00000-0a3aaa9b-5dff-44bb-be3b-51f6b73cfefd-c000.zstd.parquet 199367346 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741946_1122 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741950_1126 len=65149618 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202311 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202311/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202311/part-00000-867f59a1-eef8-4f2f-8522-f29b248ed90e-c000.zstd.parquet 200485625 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741948_1124 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741951_1127 len=66267897 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202312 <dir>
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202312/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2023/base=novo_bolsa_familia/periodo=202312/part-00000-3aed7756-49aa-40c9-8f25-78fe0d285da1-c000.zstd.parquet 202490029 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741952_1128 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741956_1132 len=68272301 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202401 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202401/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202401/part-00000-b661fe4d-460f-4445-a863-f91912a5f009-c000.zstd.parquet 200406780 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741953_1129 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741957_1133 len=66189052 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202402 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202402/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202402/part-00000-940b76b5-de36-4a49-8634-a3719cb0dab4-c000.zstd.parquet 200668686 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741954_1130 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741958_1134 len=66450958 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202403 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202403/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202403/part-00000-4004254f-c063-425a-84d8-8e0e7eb34ced-c000.zstd.parquet 197160114 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741955_1131 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741959_1135 len=62942386 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202404 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202404/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202404/part-00000-e0b353db-acef-4018-94d3-697321a15f6b-c000.zstd.parquet 196435940 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741960_1136 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741964_1140 len=62218212 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202405 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202405/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202405/part-00000-283decb7-65fb-4fce-ae2b-cf71128b00f5-c000.zstd.parquet 196682828 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741961_1137 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741965_1141 len=62465100 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202406 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202406/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202406/part-00000-f07f908d-a3ec-4a50-a9d4-e8304c4f4c10-c000.zstd.parquet 197351638 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741962_1138 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741966_1142 len=63133910 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202407 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202407/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202407/part-00000-a2575849-945c-4ccf-ba01-ef5da11e0f50-c000.zstd.parquet 199527580 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741963_1139 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741967_1143 len=65309852 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202408 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202408/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202408/part-00000-a0f62afc-229c-4d96-856c-62ca054235ae-c000.zstd.parquet 197768859 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741968_1144 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741972_1148 len=63551131 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202409 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202409/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202409/part-00000-d4844f97-1bc7-4475-a84c-1c1ca81fa57c-c000.zstd.parquet 198092397 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741969_1145 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741973_1149 len=63874669 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202410 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202410/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202410/part-00000-4f110ab0-3908-4e95-bab1-20fe397db1f7-c000.zstd.parquet 197127516 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741970_1146 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741974_1150 len=62909788 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202411 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202411/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202411/part-00000-0f4f7816-68f7-4941-ba60-3068ef762fe9-c000.zstd.parquet 194952986 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741971_1147 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741975_1151 len=60735258 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202412 <dir>
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202412/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2024/base=novo_bolsa_familia/periodo=202412/part-00000-80eebdbb-3cbe-4b67-a05e-307cddba9851-c000.zstd.parquet 195032216 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741976_1152 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741980_1156 len=60814488 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202501 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202501/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202501/part-00000-3ca214aa-8379-4236-9bec-4fd7edce0351-c000.zstd.parquet 193594502 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741977_1153 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741981_1157 len=59376774 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202502 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202502/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202502/part-00000-8ad8bf4a-840f-4b3b-a08a-cf67741d2750-c000.zstd.parquet 193484023 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741978_1154 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741982_1158 len=59266295 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202503 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202503/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202503/part-00000-bc0fc015-5055-4b10-9798-192570935d83-c000.zstd.parquet 192217012 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741979_1155 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741983_1159 len=57999284 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202504 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202504/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202504/part-00000-1a6efd2a-9b86-4b73-8d69-ebc1e014199d-c000.zstd.parquet 192250116 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741984_1160 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741988_1164 len=58032388 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202505 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202505/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202505/part-00000-1283792d-605a-4cf5-8de8-6108dfa5c392-c000.zstd.parquet 192377855 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741985_1161 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741989_1165 len=58160127 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202506 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202506/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202506/part-00000-4ddc4f4f-15fe-417c-b070-e84464c784e0-c000.zstd.parquet 186799388 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741986_1162 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741991_1167 len=52581660 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202507 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202507/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202507/part-00000-69f65866-07c5-42f1-9965-f6f47f902db1-c000.zstd.parquet 177692932 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741987_1163 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741990_1166 len=43475204 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202508 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202508/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202508/part-00000-dd48733c-2a33-47e6-894b-1dbe34028b3a-c000.zstd.parquet 175897972 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741992_1168 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741996_1172 len=41680244 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202509 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202509/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202509/part-00000-03fd2ca9-9eae-4810-9723-6e4e6a4595d9-c000.zstd.parquet 178850274 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741993_1169 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741997_1173 len=44632546 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202510 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202510/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202510/part-00000-b2a9375f-e014-48fa-ae09-fc17fadf9bce-c000.zstd.parquet 173564852 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741994_1170 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741998_1174 len=39347124 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202511 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202511/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202511/part-00000-35aa1db7-840e-48ac-9f66-840a93cc9c69-c000.zstd.parquet 171823974 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073741995_1171 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073741999_1175 len=37606246 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202512 <dir>
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202512/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2025/base=novo_bolsa_familia/periodo=202512/part-00000-8c9a2986-7c3e-4b75-9a0b-0f6d01bf70cf-c000.zstd.parquet 175250116 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742000_1176 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742004_1180 len=41032388 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202601 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202601/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202601/part-00000-c4bb0d4f-5649-4bd5-9293-d3a413cece22-c000.zstd.parquet 182183467 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742001_1177 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742007_1183 len=47965739 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202602 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202602/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202602/part-00000-69116d7a-f293-4dba-b6e2-ca762422e24d-c000.zstd.parquet 180810766 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742002_1178 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742006_1182 len=46593038 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202603 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202603/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202603/part-00000-79cc76bf-e928-46b3-878f-671d39b4db3a-c000.zstd.parquet 175882231 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742003_1179 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742005_1181 len=41664503 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202604 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202604/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202604/part-00000-2b7ed7c7-51b7-4ba1-a409-5bf36bfca0c5-c000.zstd.parquet 176229380 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742008_1184 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742012_1188 len=42011652 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202605 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202605/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202605/part-00000-21cb8d04-d380-488d-ac94-57f6532512f4-c000.zstd.parquet 178107741 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742010_1186 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742013_1189 len=43890013 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202606 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202606/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202606/part-00000-3c4d7057-a274-4c13-95d9-9e356e57ad7c-c000.zstd.parquet 179378272 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742009_1185 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742014_1190 len=45160544 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202607 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202607/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202607/part-00000-1c27d31f-ee1c-45e3-adbc-ab65d6a4114c-c000.zstd.parquet 178593907 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742011_1187 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742015_1191 len=44376179 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202608 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202608/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202608/part-00000-fe2e9e14-d578-4ff0-b79a-9c0d632fa677-c000.zstd.parquet 176129732 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742016_1192 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742018_1194 len=41912004 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202609 <dir>
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202609/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/bronze/bolsa_familia/ano=2026/base=novo_bolsa_familia/periodo=202609/part-00000-3c9d548d-dd6d-4dc4-835b-4f1a4adbc88f-c000.zstd.parquet 174524069 bytes, replicated: replication=2, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742017_1193 len=134217728 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742019_1195 len=40306341 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia_csv <dir>
+/datalake/bronze/bolsa_familia_csv/ano=2020 <dir>
+/datalake/bronze/bolsa_familia_csv/ano=2020/base=bolsa_familia_pagamentos <dir>
+/datalake/bronze/bolsa_familia_csv/ano=2020/base=bolsa_familia_pagamentos/202003_BolsaFamilia_Pagamentos.csv 1473058548 bytes, replicated: replication=1, 11 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742057_1233 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742058_1234 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+2. BP-1294934698-172.18.0.3-1796004202789:blk_1073742059_1235 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+3. BP-1294934698-172.18.0.3-1796004202789:blk_1073742060_1236 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+4. BP-1294934698-172.18.0.3-1796004202789:blk_1073742061_1237 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+5. BP-1294934698-172.18.0.3-1796004202789:blk_1073742062_1238 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+6. BP-1294934698-172.18.0.3-1796004202789:blk_1073742063_1239 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+7. BP-1294934698-172.18.0.3-1796004202789:blk_1073742064_1240 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+8. BP-1294934698-172.18.0.3-1796004202789:blk_1073742065_1241 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+9. BP-1294934698-172.18.0.3-1796004202789:blk_1073742066_1242 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+10. BP-1294934698-172.18.0.3-1796004202789:blk_1073742067_1243 len=130881268 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia_csv/ano=2021 <dir>
+/datalake/bronze/bolsa_familia_csv/ano=2021/base=auxilio_brasil <dir>
+/datalake/bronze/bolsa_familia_csv/ano=2021/base=auxilio_brasil/202112_AuxilioBrasil.csv 1597115191 bytes, replicated: replication=1, 12 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742068_1244 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742069_1245 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+2. BP-1294934698-172.18.0.3-1796004202789:blk_1073742070_1246 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+3. BP-1294934698-172.18.0.3-1796004202789:blk_1073742071_1247 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+4. BP-1294934698-172.18.0.3-1796004202789:blk_1073742072_1248 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+5. BP-1294934698-172.18.0.3-1796004202789:blk_1073742073_1249 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+6. BP-1294934698-172.18.0.3-1796004202789:blk_1073742074_1250 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+7. BP-1294934698-172.18.0.3-1796004202789:blk_1073742075_1251 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+8. BP-1294934698-172.18.0.3-1796004202789:blk_1073742076_1252 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+9. BP-1294934698-172.18.0.3-1796004202789:blk_1073742077_1253 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+10. BP-1294934698-172.18.0.3-1796004202789:blk_1073742078_1254 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+11. BP-1294934698-172.18.0.3-1796004202789:blk_1073742079_1255 len=120720183 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/bolsa_familia_csv/ano=2025 <dir>
+/datalake/bronze/bolsa_familia_csv/ano=2025/base=novo_bolsa_familia <dir>
+/datalake/bronze/bolsa_familia_csv/ano=2025/base=novo_bolsa_familia/202511_NovoBolsaFamilia.csv 2022028961 bytes, replicated: replication=1, 16 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742080_1256 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742081_1257 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+2. BP-1294934698-172.18.0.3-1796004202789:blk_1073742082_1258 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+3. BP-1294934698-172.18.0.3-1796004202789:blk_1073742083_1259 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+4. BP-1294934698-172.18.0.3-1796004202789:blk_1073742084_1260 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+5. BP-1294934698-172.18.0.3-1796004202789:blk_1073742085_1261 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+6. BP-1294934698-172.18.0.3-1796004202789:blk_1073742086_1262 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+7. BP-1294934698-172.18.0.3-1796004202789:blk_1073742087_1263 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+8. BP-1294934698-172.18.0.3-1796004202789:blk_1073742088_1264 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+9. BP-1294934698-172.18.0.3-1796004202789:blk_1073742089_1265 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+10. BP-1294934698-172.18.0.3-1796004202789:blk_1073742090_1266 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+11. BP-1294934698-172.18.0.3-1796004202789:blk_1073742091_1267 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+12. BP-1294934698-172.18.0.3-1796004202789:blk_1073742092_1268 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+13. BP-1294934698-172.18.0.3-1796004202789:blk_1073742093_1269 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+14. BP-1294934698-172.18.0.3-1796004202789:blk_1073742094_1270 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+15. BP-1294934698-172.18.0.3-1796004202789:blk_1073742095_1271 len=8763041 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias <dir>
+/datalake/bronze/referencias/ibge_censo2022_populacao_municipios <dir>
+/datalake/bronze/referencias/ibge_censo2022_populacao_municipios/populacao.parquet 102456 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742020_1196 len=102456 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_censo2022_populacao_uf <dir>
+/datalake/bronze/referencias/ibge_censo2022_populacao_uf/populacao_uf.parquet 4072 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742021_1197 len=4072 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_censo2022_renda_municipios <dir>
+/datalake/bronze/referencias/ibge_censo2022_renda_municipios/classes_renda_per_capita.parquet 195518 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742022_1198 len=195518 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_censo2022_renda_municipios/renda_per_capita.parquet 138861 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742023_1199 len=138861 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2001 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2001/populacao.parquet 102277 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742024_1200 len=102277 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2002 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2002/populacao.parquet 102359 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742025_1201 len=102359 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2003 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2003/populacao.parquet 102362 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742026_1202 len=102362 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2004 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2004/populacao.parquet 102373 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742027_1203 len=102373 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2005 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2005/populacao.parquet 102501 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742028_1204 len=102501 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2006 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2006/populacao.parquet 102436 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742029_1205 len=102436 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2008 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2008/populacao.parquet 102412 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742030_1206 len=102412 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2009 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2009/populacao.parquet 102518 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742031_1207 len=102518 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2011 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2011/populacao.parquet 102520 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742032_1208 len=102520 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2012 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2012/populacao.parquet 102394 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742033_1209 len=102394 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2013 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2013/populacao.parquet 102570 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742034_1210 len=102570 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2014 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2014/populacao.parquet 102701 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742035_1211 len=102701 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2015 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2015/populacao.parquet 102722 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742036_1212 len=102722 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2016 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2016/populacao.parquet 102712 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742037_1213 len=102712 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2017 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2017/populacao.parquet 102678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742038_1214 len=102678 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2018 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2018/populacao.parquet 102650 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742039_1215 len=102650 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2019 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2019/populacao.parquet 102625 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742040_1216 len=102625 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2020 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2020/populacao.parquet 102743 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742041_1217 len=102743 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2021 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2021/populacao.parquet 102696 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742042_1218 len=102696 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2024 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2024/populacao.parquet 102764 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742043_1219 len=102764 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2025 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2025/populacao.parquet 102679 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742044_1220 len=102679 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2026 <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_municipios/ano=2026/populacao.parquet 102650 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742045_1221 len=102650 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_estimativas_populacao_uf <dir>
+/datalake/bronze/referencias/ibge_estimativas_populacao_uf/populacao_uf.parquet 7416 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742046_1222 len=7416 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_ipca <dir>
+/datalake/bronze/referencias/ibge_ipca/ipca_numero_indice.parquet 9469 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742047_1223 len=9469 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/ibge_localidades_municipios <dir>
+/datalake/bronze/referencias/ibge_localidades_municipios/municipios.json 2759705 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742048_1224 len=2759705 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_localidades_municipios/municipios.parquet 132473 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742049_1225 len=132473 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_pobreza_ods <dir>
+/datalake/bronze/referencias/ibge_pobreza_ods/pobreza_linha_internacional.parquet 5501 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742050_1226 len=5501 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/ibge_pobreza_ods/pobreza_linha_nacional.parquet 5769 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742051_1227 len=5769 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/malhas_ibge_2025 <dir>
+/datalake/bronze/referencias/malhas_ibge_2025/BR_Municipios_2025.zip 237062431 bytes, replicated: replication=1, 2 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742052_1228 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+1. BP-1294934698-172.18.0.3-1796004202789:blk_1073742053_1229 len=102844703 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/malhas_ibge_2025/BR_UF_2025.zip 14814182 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742054_1230 len=14814182 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-9e9c5b7a-0e1c-43b5-bd5e-ea0685f3ce75,DISK]]
+
+/datalake/bronze/referencias/municipios_siafi_ibge <dir>
+/datalake/bronze/referencias/municipios_siafi_ibge/municipios.csv 390201 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742055_1231 len=390201 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+/datalake/bronze/referencias/municipios_siafi_ibge/municipios.parquet 167209 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1294934698-172.18.0.3-1796004202789:blk_1073742056_1232 len=167209 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-cf13081b-9917-4431-a0c3-22c9e7d230b9,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			154
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	21385911658 B
+ Total files:	227
+ Total blocks (validated):	263 (avg. block size 81315253 B)
+ Minimally replicated blocks:	263 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.7110267
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Nov 29 23:30:27 BRT 2026 in 118 milliseconds
+
+
+The filesystem under path '/datalake/bronze' is HEALTHY

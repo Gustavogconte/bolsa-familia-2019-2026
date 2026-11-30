@@ -202,9 +202,10 @@ def cmd_fsck(args) -> None:
               "Minimally replicated blocks": "blocos_min_replicados", "Under-replicated blocks": "blocos_sub_replicados",
               "Default replication factor": "fator_padrao", "Average block replication": "replicacao_media",
               "Number of data-nodes": "datanodes", "Missing blocks": "blocos_faltando", "Corrupt blocks": "blocos_corrompidos"}
+    # o fsck do Hadoop 3 repete "Total size" e "Total files" na seção de erasure coding (zerada): vale a primeira
     for linha in saida.splitlines():
         for rotulo, chave in campos.items():
-            if linha.strip().startswith(rotulo + ":"):
+            if linha.strip().startswith(rotulo + ":") and chave not in resumo:
                 resumo[chave] = re.split(r":\s*", linha.strip(), maxsplit=1)[1].split(" ")[0].strip("()")
     resumo["saudavel"] = "is HEALTHY" in saida
     # distribuição das réplicas por DataNode

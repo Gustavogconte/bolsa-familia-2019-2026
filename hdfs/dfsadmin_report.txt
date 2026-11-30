@@ -1,0 +1,62 @@
+Configured Capacity: 2162202353664 (1.97 TB)
+Present Capacity: 2001017302368 (1.82 TB)
+DFS Remaining: 1963295430557 (1.79 TB)
+DFS Used: 37721871811 (35.13 GB)
+DFS Used%: 1.89%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (2):
+
+Name: 172.18.0.6:9866 (bolsa-familia-bigdata-worker1-1.bolsa-familia-bigdata_bigdata)
+Hostname: worker1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 18834761623 (17.54 GB)
+Non DFS Used: 25555826793 (23.80 GB)
+DFS Remaining: 981584127901 (914.17 GB)
+DFS Used%: 1.74%
+DFS Remaining%: 90.79%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 5
+Last contact: Sun Nov 29 23:30:27 BRT 2026
+Last Block Report: Sun Nov 29 23:03:39 BRT 2026
+Num of Blocks: 224
+
+
+Name: 172.18.0.7:9866 (bolsa-familia-bigdata-worker2-1.bolsa-familia-bigdata_bigdata)
+Hostname: worker2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 18887110188 (17.59 GB)
+Non DFS Used: 25510408660 (23.76 GB)
+DFS Remaining: 981711302656 (914.29 GB)
+DFS Used%: 1.75%
+DFS Remaining%: 90.81%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Sun Nov 29 23:30:27 BRT 2026
+Last Block Report: Sun Nov 29 23:24:57 BRT 2026
+Num of Blocks: 234
+
+
