@@ -22,3 +22,19 @@ venv/
 
 # Resumos da EDA (recriados por src/eda.py)
 data/_eda/
+
+# Parte 2: credenciais nunca vão para o repositório (o modelo está em .env.example)
+.env
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+
+# Parte 2: exportações e temporários locais
+data/_export/
+benchmarks/_tmp/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Configuração local do assistente de código (não faz parte da entrega)
+CLAUDE.md
+.claude/

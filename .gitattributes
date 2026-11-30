@@ -1,0 +1,5 @@
+# Scripts e configurações que rodam dentro dos contêineres Linux precisam de fim de linha LF
+*.sh text eol=lf
+*.tpl text eol=lf
+docker/** text eol=lf
+docker-compose.yml text eol=lf
