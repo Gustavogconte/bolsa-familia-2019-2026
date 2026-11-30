@@ -143,7 +143,7 @@ pd.DataFrame(linhas)
 """)
 
 md("""
-Os tempos acima são de uma execução, vistos do cliente, com a ida e volta da rede até São Paulo (~28 ms). O
+Os tempos acima são de uma execução, vistos do cliente, com a ida e volta da rede até São Paulo (~22 ms). O
 experimento E10 (notebook 06) repete cada consulta 5 vezes e separa rede e servidor. A C09, por exemplo, nos dois
 bancos:
 """)
@@ -210,10 +210,10 @@ md("""
 | Papel no projeto | processamento e data warehouse da base inteira (1,63 bilhão de parcelas) | serviço do painel: SQL, junções e visões | serviço do painel: documentos e pipelines |
 | Modelo | tabelas Parquet particionadas, catálogo Hive | relacional, esquema estrela com chaves estrangeiras | documentos; UF e região dentro da fato; `$jsonSchema` |
 | Linguagem | Spark SQL | SQL (quase o mesmo do Spark) | pipelines de agregação (`$group`, `$lookup`, `$facet`, `$setWindowFields`) |
-| Volume | 17,6 GB só na fato | 209 MB dos 500 MB grátis | 167 MB de dados e 31 MB de índices dos 512 MB |
-| Carga do recorte da fato | — | 1,2 s com `COPY` | 337 s com `insert_many` (o M0 limita a vazão) |
-| Consulta leve (agregados) | 0,3 a 1 s (agendamento dos jobs) | ~30 ms, praticamente a ida e volta da rede | ~30 ms |
-| Consulta na fato do recorte | 0,6 a 1,3 s | 0,06 a 0,32 s | 0,6 a 1 s |
+| Volume | 17,6 GB só na fato | 209 MB dos 500 MB grátis | 167 MB de dados e 32 MB de índices dos 512 MB |
+| Carga do recorte da fato | — | 15 s com `COPY` antes das chaves e índices; 55 s depois deles | 5 a 7 min com `insert_many` em lotes de 10 mil (o M0 limita a vazão) |
+| Consulta leve (agregados) | 0,26 a 1,2 s (agendamento dos jobs) | 22 a 25 ms, praticamente a ida e volta da rede | 22 a 34 ms |
+| Consulta na fato do recorte (C04, C07, C09, C10) | 0,4 a 0,9 s | 0,03 a 0,31 s | 0,5 a 0,9 s |
 | Índices | não há; partição por ano/mês e estatísticas do Parquet | B-tree, conferidos com `EXPLAIN ANALYZE` | B-tree, conferidos com `explain()` |
 | Agregado pronto | tabelas da gold | visão materializada (`REFRESH`) | coleção atualizada com `$merge` |
 

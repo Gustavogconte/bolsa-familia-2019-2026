@@ -277,14 +277,16 @@ def escrever_servico(doc, r, q):
         t10 = todas[todas.variacao.str.startswith("insert_many, lotes de 10.000")]["segundos"] / 60
         t1 = todas[todas.variacao == "insert_many, lotes de 1.000"]["segundos"].sort_values() / 60
         um = " e ".join(br(x, 0) for x in t1)
+        ordenadas = todas[todas.variacao == "insert_many, lotes de 10.000, ordenado"]["segundos"]
         texto.append(f"""No MongoDB, cada carga do recorte com insert_many levou de {br(t10.min(), 1)} a
-        {br(t10.max(), 1)} minutos em lotes de 10 mil documentos (mediana de {br(mg10, 0)} segundos sem ordem e
-        {br(mg10o, 0)} com o insert ordenado) e {um} minutos em lotes de mil. A rede não explica a diferença: são 551
-        comandos contra 56, com ~28 ms de ida e volta, e um insert de um documento leva de 30 a 40 ms, com ou sem a
-        confirmação da maioria das réplicas. As cargas com lotes de mil rodaram logo depois de outras cargas, e cargas
-        seguidas ficaram mais lentas mesmo com o lote igual, então parte da diferença é o limite de vazão do M0, que é
-        compartilhado e cai sob carga contínua. Nesse plano, a mesma carga leva minutos no MongoDB e segundos no
-        Supabase.""")
+        {br(t10.max(), 1)} minutos em lotes de 10 mil documentos e {um} minutos em lotes de mil. A rede não explica a
+        diferença: são 551 comandos contra 56, com {ms(med(q, 'E10', 'MongoDB', 'latência (ping)'))} de ida e volta, e um
+        insert de um documento leva de 30 a 40 ms, com ou sem a confirmação da maioria das réplicas. As cargas com
+        lotes de mil rodaram logo depois de outras cargas e junto com testes do Spark, e a vazão do M0, que é
+        compartilhado, oscila: a mesma configuração variou de {br(ordenadas.min(), 0)} a {br(ordenadas.max(), 0)}
+        segundos de uma carga para a seguinte, e a diferença entre o insert ordenado e o não ordenado (mediana de
+        {br(mg10o, 0)} contra {br(mg10, 0)} segundos) fica dentro dessa oscilação. Nesse plano, a mesma carga leva
+        minutos no MongoDB e segundos no Supabase.""")
     doc.p(" ".join(texto))
 
     rtt_sb = med(q, "E10", "Supabase", "latência (SELECT 1)")
