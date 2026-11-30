@@ -98,6 +98,21 @@ docker compose exec jupyter python src/figuras_parte2.py                        
    `streamlit run app/streamlit_app.py` (com `pip install -r app/requirements.txt`). Na apresentação, a reserva é
    o ngrok: `ngrok http 8501` publica o painel local num endereço temporário.
 
+### Onde estão os resultados
+
+| O quê | Onde |
+|---|---|
+| Ingestão da bronze, linha a linha conferida, e o `hdfs fsck` | `data/metadados/ingestao_hdfs.csv`, `data/metadados/hdfs_fsck_resumo.csv`, `hdfs/fsck_bronze.txt` |
+| Validação da silver (18 contagens × 93 meses contra a Parte 1) e o plano de execução | `reports/validacao_silver.md`, `reports/plano_silver.txt` |
+| Validação da gold (518.022 linhas município × mês contra a Parte 1) | `reports/validacao_gold.md` |
+| Modelo dimensional, diagrama e dicionário da gold | `docs/modelo_dimensional.md`, `docs/dicionario_gold.md` (e `.csv`) |
+| As 10 consultas na gold inteira, com os tempos | `reports/consultas_gold.md`, `warehouse/resultados/` |
+| As 10 consultas no Supabase e no MongoDB, os planos e a comparação com o Spark | `reports/consultas_supabase.md`, `reports/consultas_mongodb.md`, `reports/explain_supabase.md`, `reports/explain_mongodb.md`, `reports/comparacao_resultados.md` |
+| Tamanhos e tempos de carga nos dois bancos | `data/metadados/supabase_tamanhos.csv`, `data/metadados/mongodb_tamanhos.csv`, `data/metadados/carga_*.csv` |
+| Totais oficiais do Auxílio Brasil, com a fonte de cada número | `docs/totais_oficiais_auxilio_brasil.csv` |
+| Experimentos E1–E12 (uma linha por execução) | `benchmarks/resultados.csv` |
+| Figuras do relatório | `reports/figuras/` (1 a 9 da Parte 1; 10 a 22 da Parte 2) |
+
 ## Parte 1
 
 As seções abaixo são da Parte 1: a coleta, a análise exploratória e a limpeza em DuckDB, numa máquina só.

@@ -192,6 +192,10 @@ def medir(funcao, *, experimento: str, tecnologia: str, variacao: str, tamanho="
         linhas_registradas.append(registrar(**campos))
         print(f"{experimento} {tecnologia} {variacao} {tamanho} #{i}: {campos['status']} em {segundos:.2f} s",
               flush=True)
+        if campos["status"] == "limite":  # repetir só gastaria mais 30 min por execução com o mesmo resultado
+            print(f"  passou do limite de {limite_s / 60:.0f} min; as outras execuções desta configuração ficam de fora",
+                  flush=True)
+            break
     return linhas_registradas
 
 

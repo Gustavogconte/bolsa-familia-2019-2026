@@ -82,7 +82,16 @@ def tarefa_duckdb(escolhidos: list[dict]):
     con.execute("SET threads = 12; SET memory_limit = '4GB'; SET temp_directory = '/tmp/duckdb_tmp'")
     lista = ", ".join(f"'{a}'" for a in arquivos)
     con.execute(f"CREATE OR REPLACE VIEW silver AS SELECT * FROM read_parquet([{lista}], hive_partitioning = true)")
-    return lambda: len(con.execute(SQL).fetchall())
+
+    def rodar():
+        import threading
+        relogio = threading.Timer(LIMITE_S, con.interrupt)  # o limite de 30 min do protocolo
+        relogio.start()
+        try:
+            return len(con.execute(SQL).fetchall())
+        finally:
+            relogio.cancel()
+    return rodar
 
 
 def tarefa_pandas(escolhidos: list[dict]):

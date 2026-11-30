@@ -201,8 +201,9 @@ def cmd_tamanhos(args, spark=None) -> None:
 def cmd_e9(args, spark=None) -> None:
     """E9: carga da fato no MongoDB com insert_many em lotes de 1.000 e 10.000, ordenado e não ordenado."""
     spark = spark or sessao("mongodb-e9")
-    cliente, db = conectar()
     docs = documentos(spark, "fato_pagamento")
+    spark.stop()  # daqui em diante só a rede trabalha: devolve os executores ao YARN para os outros jobs
+    cliente, db = conectar()
     for lote, ordenado in [(1_000, False), (10_000, False), (10_000, True)]:
         def rodada(lote=lote, ordenado=ordenado):
             recriar(db, "fato_pagamento")
@@ -211,13 +212,12 @@ def cmd_e9(args, spark=None) -> None:
         medir(rodada, experimento="E9", tecnologia="MongoDB",
               variacao=f"insert_many, lotes de {lote:,}".replace(",", ".") + (", ordenado" if ordenado else ""),
               tamanho=f"fato_pagamento ({len(docs)} linhas)", execucoes=args.execucoes)
-    cliente.close()
     print("Recarregando a fato com os índices...", flush=True)
-    args.colecoes = "fato_pagamento"
-    cmd_carregar(args, spark)
-    cliente, db = conectar()
+    recriar(db, "fato_pagamento")
+    inserir(db, "fato_pagamento", docs, lote=10_000)
     for chaves, opcoes in INDICES["fato_pagamento"]:
         db.fato_pagamento.create_index(chaves, **opcoes)
+    print(f"fato_pagamento: {db.fato_pagamento.count_documents({}):,} documentos, com os índices", flush=True)
     cliente.close()
     cmd_agregado(args)
 

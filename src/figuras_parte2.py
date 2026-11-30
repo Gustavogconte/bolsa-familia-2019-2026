@@ -368,11 +368,12 @@ def fig19() -> Path | None:
     cli = r[r.variacao.str.endswith("cliente")].copy()
     cli["consulta"] = cli["variacao"].str.slice(0, 3)
     med = cli.groupby(["consulta", "tecnologia"])["segundos"].median().unstack()
-    srv = r[r.variacao.str.contains("servidor")].copy()
+    # tempo no servidor: EXPLAIN ANALYZE e explain() nos bancos; no Spark, a duração dos jobs (linhas "cliente")
+    srv = pd.concat([r[r.variacao.str.contains("servidor")], cli[cli.tecnologia == "Spark SQL"]]).copy()
     srv["consulta"] = srv["variacao"].str.slice(0, 3)
     med_srv = srv.groupby(["consulta", "tecnologia"])["segundos_servidor"].median().unstack()
     latencia = r[r.variacao.str.startswith("latência")].groupby("tecnologia")["segundos"].median()
-    fig, ax = plt.subplots(figsize=(9.5, 4.4))
+    fig, ax = plt.subplots(figsize=(9.5, 4.6))
     x = np.arange(len(med))
     largura = 0.26
     cores = {"Spark SQL": AZUL, "Supabase": LARANJA, "MongoDB": AGUA}
@@ -381,16 +382,18 @@ def fig19() -> Path | None:
             ax.bar(x + (i - 1) * largura, med[tec], width=largura, color=cor, label=f"{tec}, cliente")
         if tec in med_srv:
             ax.scatter(x + (i - 1) * largura, med_srv[tec], marker="_", s=120, color=TINTA, zorder=4,
-                       label="tempo no servidor" if i == 1 else None)
+                       label="servidor (no Spark, os jobs no cluster)" if i == 0 else None)
     ax.set_yscale("log")
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: br(v, 3 if v < 0.01 else (2 if v < 0.1 else 1))
+                                               if v < 1 else br(v)))
     ax.set_xticks(x, med.index)
     ax.set_ylabel("segundos (mediana, escala log)")
     for tec in ["Supabase", "MongoDB"]:
         if tec in latencia:
-            ax.axhline(latencia[tec], color=cores[tec], linestyle=":", linewidth=1)
-    ax.text(len(med) - 0.5, latencia.max() * 0.8, f"ida e volta da rede: ~{br(latencia.max() * 1000)} ms",
-            ha="right", va="top", fontsize=8, color=TINTA_2)
-    ax.legend(loc="upper left", ncols=4, fontsize=8)
+            ax.axhline(latencia[tec], color=TINTA_2, linestyle=":", linewidth=1,
+                       label=f"ida e volta da rede (~{br(latencia.max() * 1000)} ms)" if tec == "Supabase" else None)
+    ax.set_ylim(top=6)
+    ax.legend(loc="upper left", ncols=3, fontsize=8)
     ax.set_title("E10. As 10 consultas no recorte: Spark SQL (no PC) × Supabase × MongoDB (São Paulo)")
     fig.tight_layout()
     return salvar(fig, "fig19_e10_bancos")
