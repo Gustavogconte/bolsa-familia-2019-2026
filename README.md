@@ -36,6 +36,8 @@ mongodb/         carga.py e pipelines.py (as 10 consultas como pipelines de agre
 benchmarks/      comum.py (protocolo), servico.py (E9–E12), e1_escala.py, spark_experimentos.py (E2–E8),
                  resultados.csv (uma linha por execução)
 app/             painel Streamlit, requirements.txt e malhas simplificadas do mapa
+src/             figuras_parte2.py (figuras 10 a 22 do relatório)
+reports/gerador/ geradores do relatório final, dos slides e dos notebooks 04 a 06 (números lidos dos resultados)
 ```
 
 ### Como reproduzir a Parte 2
@@ -82,17 +84,21 @@ docker compose exec jupyter python mongodb/pipelines.py
 docker compose exec jupyter python warehouse/comparar_resultados.py                    # Spark × Supabase × MongoDB
 ```
 
-5. Experimentos (5 execuções por configuração, uma linha por execução em `benchmarks/resultados.csv`):
+5. Experimentos (5 execuções por configuração, uma linha por execução em `benchmarks/resultados.csv`; um de cada
+   vez, porque rodar dois juntos põe a máquina virtual do Docker no swap):
 
 ```bash
 docker compose exec jupyter spark-submit benchmarks/servico.py e10                     # e11, e12
-docker compose exec jupyter spark-submit supabase/carga.py e9
-docker compose exec jupyter spark-submit mongodb/carga.py e9
-docker compose exec jupyter python benchmarks/e1_escala.py                             # algumas horas
+docker compose exec jupyter spark-submit supabase/carga.py e9                          # e9b: sem chaves e índices
+docker compose exec jupyter spark-submit --master local[4] mongodb/carga.py e9 --lotes 10000o,10000 --execucoes 3
 docker compose exec jupyter spark-submit benchmarks/spark_experimentos.py e3           # e4 a e8
-docker compose exec jupyter python benchmarks/spark_experimentos.py e2
+docker compose exec jupyter python benchmarks/spark_experimentos.py e2                 # ~3 h
+docker compose exec jupyter python benchmarks/e1_escala.py                             # ~4 h
 docker compose exec jupyter python src/figuras_parte2.py                               # figuras em reports/figuras
 ```
+
+   O relatório, os slides e o notebook 06 são gerados a partir dos resultados: ver
+   [`reports/gerador/README.md`](reports/gerador/README.md).
 
 6. Painel local: criar `.streamlit/secrets.toml` a partir de `app/secrets.toml.exemplo` e rodar
    `streamlit run app/streamlit_app.py` (com `pip install -r app/requirements.txt`). Na apresentação, a reserva é
@@ -112,6 +118,7 @@ docker compose exec jupyter python src/figuras_parte2.py                        
 | Totais oficiais do Auxílio Brasil, com a fonte de cada número | `docs/totais_oficiais_auxilio_brasil.csv` |
 | Experimentos E1–E12 (uma linha por execução) | `benchmarks/resultados.csv` |
 | Figuras do relatório | `reports/figuras/` (1 a 9 da Parte 1; 10 a 22 da Parte 2) |
+| Relatório integrado e slides | `reports/relatorio_final.docx` e `.pdf`, `reports/apresentacao.pptx` e `.pdf` |
 
 ## Parte 1
 
