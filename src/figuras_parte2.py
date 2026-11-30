@@ -398,6 +398,7 @@ def fig19() -> Path | None:
     srv = pd.concat([r[r.variacao.str.contains("servidor")], cli[cli.tecnologia == "Spark SQL"]]).copy()
     srv["consulta"] = srv["variacao"].str.slice(0, 3)
     med_srv = srv.groupby(["consulta", "tecnologia"])["segundos_servidor"].median().unstack()
+    med_srv = med_srv.clip(lower=0.0005)  # o explain do MongoDB dá milissegundos inteiros: 0 quer dizer menos de 1 ms
     latencia = r[r.variacao.str.startswith("latência")].groupby("tecnologia")["segundos"].median()
     fig, ax = plt.subplots(figsize=(9.5, 4.6))
     x = np.arange(len(med))

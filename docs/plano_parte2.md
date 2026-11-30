@@ -306,6 +306,12 @@ E1. Dois ajustes de protocolo para caber numa noite: no E1, uma tecnologia que p
 os maiores (como o pandas depois de faltar memória), e os tamanhos de 50% e 100% rodam 3 vezes (a fria e duas
 quentes).
 
+O E9 do MongoDB terminou às 11:06 com as 6 cargas: lotes de 10.000 ordenados em 343, 451 e 419 s e não ordenados em
+329, 313 e 336 s. Na criação dos índices, depois da última carga, o Atlas trocou o primário do conjunto de réplicas
+(`InterruptedDueToReplStateChange`, comum no M0 compartilhado) e o processo parou; os índices foram criados à parte
+(`carga.py indices`) e a coleção de agregados refeita (`carga.py agregado`, 825 documentos) antes de o E10 consultar
+o MongoDB.
+
 ## Para continuar no PC
 
 1. Instalar o Docker Desktop (com WSL 2) e o Git.
