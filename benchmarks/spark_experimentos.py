@@ -132,13 +132,15 @@ SQL_E4 = "SELECT UF, COUNT(*) AS parcelas, MAX(`NIS FAVORECIDO`) AS maior_nis FR
 def cmd_e4(args) -> None:
     spark = sessao("e4-schema")
     csv_caminho = f"{BRONZE_CSV}/ano=*/base=*/*.csv"
-    leitor_csv = (spark.read.option("header", "true").option("sep", ";").option("quote", '"')
-                  .option("encoding", "ISO-8859-1"))
+
+    def leitor_csv():  # um leitor novo a cada vez: o DataFrameReader guarda o schema e as opções que recebe
+        return (spark.read.option("header", "true").option("sep", ";").option("quote", '"')
+                .option("encoding", "ISO-8859-1"))
     tamanho_csv = f"3 CSV originais do Portal ({tamanho_bytes(spark, BRONZE_CSV) / 2**30:.1f} GB)"
     variacoes = {
-        "CSV, schema explícito (StructType)": lambda: leitor_csv.schema(ESQUEMA_CSV).csv(csv_caminho),
-        "CSV, inferSchema": lambda: leitor_csv.option("inferSchema", "true").csv(csv_caminho),
-        "CSV, inferSchema com amostra de 10%": lambda: (leitor_csv.option("inferSchema", "true")
+        "CSV, schema explícito (StructType)": lambda: leitor_csv().schema(ESQUEMA_CSV).csv(csv_caminho),
+        "CSV, inferSchema": lambda: leitor_csv().option("inferSchema", "true").csv(csv_caminho),
+        "CSV, inferSchema com amostra de 10%": lambda: (leitor_csv().option("inferSchema", "true")
                                                         .option("samplingRatio", "0.1").csv(csv_caminho)),
     }
     for nome, ler in variacoes.items():
@@ -208,11 +210,20 @@ def cmd_e6(args) -> None:
     sem_particao = f"{TMP}/e6/silver_sem_particao"
     if not tamanho_bytes(spark, sem_particao):
         def copiar():
-            spark.read.parquet(SILVER_PAG).repartition(96).write.mode("overwrite").parquet(sem_particao)
+            # o repartition round-robin ordena as linhas de cada tarefa antes de distribuir (para que uma tarefa
+            # refeita gere a mesma saída); com 1 GB por executor essa ordenação de 1,6 bilhão de linhas derramou
+            # 76 GB em disco no teste. A cópia é só o preparo do experimento, então a ordenação sai.
+            spark.conf.set("spark.sql.execution.sortBeforeRepartition", "false")
+            try:
+                spark.read.parquet(SILVER_PAG).repartition(96).write.mode("overwrite").parquet(sem_particao)
+            finally:
+                spark.conf.unset("spark.sql.execution.sortBeforeRepartition")
             return {"bytes_disco": tamanho_bytes(spark, sem_particao)}
+        # preparo medido uma vez, com limite próprio de 90 min: no teste a cópia passou dos 30 min do protocolo
         medir(copiar, experimento="E6", tecnologia="PySpark no YARN", variacao="gravar a cópia sem partição",
-              tamanho="silver inteira", execucoes=1, spark=spark,
-              observacao="repartition(96): as linhas de cada mês e UF ficam espalhadas pelos arquivos")
+              tamanho="silver inteira", execucoes=1, spark=spark, limite_s=90 * 60,
+              observacao="repartition(96) sem a ordenação prévia: as linhas de cada mês e UF ficam espalhadas "
+                         "pelos arquivos")
     leituras = {"particionada por ano/mês": SILVER_PAG, "sem partição": sem_particao}
     for consulta, sql in CONSULTAS_E6.items():
         for layout, caminho in leituras.items():

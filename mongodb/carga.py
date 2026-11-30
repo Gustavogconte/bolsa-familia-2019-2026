@@ -32,7 +32,7 @@ from pymongo.database import Database
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from benchmarks.comum import medir  # noqa: E402
+from benchmarks.comum import LIMITE_S, medir  # noqa: E402
 from spark.comum import RAIZ, anexar_csv, cronometro, sessao, variavel_env  # noqa: E402
 
 # coleção no MongoDB -> (tabela da gold, campo que vira _id ou None)
@@ -199,22 +199,33 @@ def cmd_tamanhos(args, spark=None) -> None:
 
 
 def cmd_e9(args, spark=None) -> None:
-    """E9: carga da fato no MongoDB com insert_many em lotes de 1.000 e 10.000, ordenado e não ordenado."""
+    """E9: carga da fato no MongoDB com insert_many em lotes de 1.000 e 10.000, ordenado e não ordenado.
+
+    `--lotes` escolhe as configurações (um "o" no fim marca o insert ordenado: 1000,10000,10000o). A carga não é
+    interrompida aos 30 min: no M0 cada execução levou de 24 a 39 min, e o tempo da carga inteira é a medida; a
+    execução que passa do limite do protocolo sai com uma observação."""
     spark = spark or sessao("mongodb-e9")
     docs = documentos(spark, "fato_pagamento")
     spark.stop()  # daqui em diante só a rede trabalha: devolve os executores ao YARN para os outros jobs
     cliente, db = conectar()
-    for lote, ordenado in [(1_000, False), (10_000, False), (10_000, True)]:
+    configuracoes = [(int(c.rstrip("o")), c.endswith("o")) for c in args.lotes.split(",")]
+    for lote, ordenado in configuracoes:
         def rodada(lote=lote, ordenado=ordenado):
+            inicio = time.perf_counter()
             recriar(db, "fato_pagamento")
             inserir(db, "fato_pagamento", [dict(d) for d in docs], lote=lote, ordenado=ordenado)
-            return db.fato_pagamento.count_documents({})
+            saida = {"linhas": db.fato_pagamento.count_documents({})}
+            if time.perf_counter() - inicio > LIMITE_S:
+                saida["observacao"] = "passou dos 30 min do protocolo; a carga do MongoDB não é interrompida"
+            return saida
         medir(rodada, experimento="E9", tecnologia="MongoDB",
-              variacao=f"insert_many, lotes de {lote:,}".replace(",", ".") + (", ordenado" if ordenado else ""),
+              variacao="insert_many, lotes de " + f"{lote:,}".replace(",", ".") + (", ordenado" if ordenado else ""),
               tamanho=f"fato_pagamento ({len(docs)} linhas)", execucoes=args.execucoes)
-    print("Recarregando a fato com os índices...", flush=True)
-    recriar(db, "fato_pagamento")
-    inserir(db, "fato_pagamento", docs, lote=10_000)
+    if db.fato_pagamento.count_documents({}) != len(docs):  # a última execução já deixa a fato inteira
+        print("Recarregando a fato...", flush=True)
+        recriar(db, "fato_pagamento")
+        inserir(db, "fato_pagamento", docs, lote=10_000)
+    print("Criando os índices da fato...", flush=True)
     for chaves, opcoes in INDICES["fato_pagamento"]:
         db.fato_pagamento.create_index(chaves, **opcoes)
     print(f"fato_pagamento: {db.fato_pagamento.count_documents({}):,} documentos, com os índices", flush=True)
@@ -236,6 +247,8 @@ def main() -> None:
     parser.add_argument("--colecoes", help="coleções separadas por vírgula (padrão: todas)")
     parser.add_argument("--lote", type=int, default=10_000, help="documentos por insert_many (padrão 10.000)")
     parser.add_argument("--execucoes", type=int, default=5, help="e9: execuções por configuração (padrão 5)")
+    parser.add_argument("--lotes", default="1000,10000,10000o",
+                        help="e9: tamanhos de lote separados por vírgula; 'o' no fim = insert ordenado")
     args = parser.parse_args()
     {"tudo": cmd_tudo, "carregar": cmd_carregar, "indices": cmd_indices, "agregado": cmd_agregado,
      "tamanhos": cmd_tamanhos, "e9": cmd_e9}[args.passo](args)

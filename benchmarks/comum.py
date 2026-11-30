@@ -130,11 +130,15 @@ def metricas_spark(spark, grupo: str) -> dict:
                 entrada += est.get("inputBytes", 0)
                 leitura += est.get("shuffleReadBytes", 0)
                 escrita += est.get("shuffleWriteBytes", 0)
-        pico = 0
+        pico = pico_driver = 0
         for ex in _api(spark, "allexecutors"):
-            if ex.get("id") != "driver":
-                m = ex.get("peakMemoryMetrics") or {}
-                pico = max(pico, m.get("JVMHeapMemory", 0) + m.get("JVMOffHeapMemory", 0))
+            m = ex.get("peakMemoryMetrics") or {}
+            uso = m.get("JVMHeapMemory", 0) + m.get("JVMOffHeapMemory", 0)
+            if ex.get("id") == "driver":
+                pico_driver = uso
+            else:
+                pico = max(pico, uso)
+        pico = pico or pico_driver  # em modo local o driver é quem executa as tarefas
         return {"segundos_servidor": round(duracao, 3), "tarefas": tarefas, "entrada_mb": round(entrada / 2**20, 1),
                 "shuffle_leitura_mb": round(leitura / 2**20, 1), "shuffle_escrita_mb": round(escrita / 2**20, 1),
                 "memoria_max_mb": round(pico / 2**20, 1) if pico else ""}
