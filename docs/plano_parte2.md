@@ -153,9 +153,9 @@ de `benchmarks/resultados.csv`); tempo de cada consulta e fonte na tela; `st.cac
 ## Checklist da entrega
 
 - [ ] `docker-compose.yml` e configuração do cluster documentada (nós, memória, núcleos, versões)
-- [ ] bronze no HDFS e `hdfs fsck` registrado
+- [x] bronze no HDFS e `hdfs fsck` registrado
 - [ ] silver em Parquet particionado, validada contra a Parte 1, com `explain()` e Spark UI analisados
-- [ ] gold: diagrama, dicionário, catálogo, 3 ou mais agregados e 10 consultas
+- [x] gold: diagrama, dicionário, catálogo, 3 ou mais agregados e 10 consultas
 - [ ] `supabase/schema.sql`, `supabase/consultas.sql`, EXPLAIN ANALYZE em 3 consultas, usuário só leitura, tamanhos
 - [ ] `mongodb/pipelines.py` com 6 ou mais pipelines, índices verificados com `explain()`, `db.stats()`
 - [ ] tabela comparando Spark SQL, Supabase e MongoDB
@@ -197,6 +197,51 @@ família em 3.000 e as 15 tabelas registradas no banco `dw` do catálogo. Os agr
 gold da Parte 1 em todos os campos (11.140 linhas, zero diferenças). Cada mês de agregados levou ~3 minutos no notebook.
 Na dinâmica, jan/2019 aparece com todas as famílias como novas (não há histórico antes do recorte): a análise de
 entradas começa em fev/2019.
+
+**29 e 30/11, rodada completa no PC.** O PC precisou da virtualização (SVM) ligada na BIOS e do `wsl --update`; o
+Docker Desktop 4.91 ficou com 12 CPUs e 12,7 GiB (`.wslconfig` com 13 GB). A imagem veio do HD com `docker load`, o
+cluster subiu sem `--build` e o `teste_cluster.py` passou nos dois workers. A rodada inteira (bronze, silver e gold)
+levou 6 h 10 min, das 23:10 às 05:20, e os logs de cada passo ficaram em `data/metadados/logs/rodada_completa/` (fora
+do Git).
+
+Bronze: os 94 pares base × mês (93 meses, com nov/2021 nas duas bases) entraram em 14 min, 4 em paralelo, com
+1.647.824.350 linhas conferidas mês a mês contra a origem e 14,9 GB em Parquet zstd. As referências (246 MB) e os CSV
+originais de 202003, 202112 e 202511 (1,37, 1,49 e 1,88 GB, baixados do Portal) entraram em 2 min, e o fator 2 na
+bronze levou 163 s. O `hdfs fsck` deu saudável: 263 blocos, 21,4 GB em 227 arquivos, replicação média de 1,71 (só os
+pagamentos têm fator 2) e 221 e 229 réplicas nos dois DataNodes. O resumo do fsck saía com tamanho e arquivos zerados,
+porque o Hadoop 3 repete esses campos na seção de erasure coding (vazia); o parser de `hdfs/ingestao_bronze.py` agora
+fica com a primeira ocorrência.
+
+Silver: 31 lotes de 3 meses em 152 min, com 4 executores de 2 núcleos e 1 GB (de ~230 s por lote em 2021 a ~390 s em
+2024), e 11,1 GB no HDFS. A validação bate com a Parte 1 nos 18 campos e nos 93 meses: 1.633.465.096 linhas e
+R$ 753.365.157.358,00 nas duas. Dois executores morreram por `OutOfMemoryError` (heap de 1 GB), às 23:55 e à 01:26,
+nos dois casos na gravação: o `repartition("ano", "mes")` põe um mês inteiro (~20 milhões de linhas) numa tarefa de
+escrita, e duas dessas tarefas no mesmo executor estouram o heap. O Spark refez as tarefas (o lote de jan a mar/2025
+levou 496 s em vez de ~350 s) e os totais não mudaram. Entra no relatório e merece um teste no E2 (mais memória por
+executor ou mais de um arquivo por mês).
+
+Gold: 196 min. A fato foi gravada em 591 s (17,6 GB), os agregados em 31 lotes de 220 a 330 s e a dinâmica em 8 baldes
+de ~290 s, com as 15 tabelas registradas no banco `dw`. O `agg_municipio_mes` bate com a gold da Parte 1 nas 518.022
+linhas município × mês e nos 8 campos, sem nenhuma diferença. O recorte de 1 família em 3.000 ficou com 10.846 famílias
+e 550.294 parcelas, só 3,4 MB em Parquet: há folga para uma fração menor (mais famílias) na camada de serviço.
+
+**30/11, consultas, dicionário e diagrama.** As 10 consultas estão em `warehouse/consultas.sql` e rodam com
+`warehouse/executar_consultas.py` (resultados em `warehouse/resultados/` e `reports/consultas_gold.md`). Sete respondem
+em até 9 s pelos agregados; as que leem a fato levam 46 s (C07, dois meses), 239 s (C09, 16 meses agrupados por
+família) e 178 s (C10, a fato inteira). `warehouse/dicionario_gold.py` gera `docs/dicionario_gold.md` (e `.csv`) e o
+diagrama em Mermaid de `docs/modelo_dimensional.md` a partir do catálogo, com nomes e tipos das tabelas gravadas.
+
+Primeiros resultados. Saíram 1.272.761 famílias em jul/2025; 43% delas recebiam de R$ 200 a 399 em junho, e 27% dessa
+faixa saiu, contra 3,4% da faixa de R$ 600 a 799, o que combina com a Regra de Proteção (metade do benefício). De
+dez/2021 a jun/2022 o valor por família na base do Portal fica em ~R$ 215, contra o piso de R$ 400, e em fev/2022 a base
+tem R$ 3,76 bilhões contra os R$ 7,2 bilhões divulgados: 48% do valor fora da base, com 17,3 milhões de famílias contra
+18 milhões. Em 2024, Sul e Nordeste têm a mesma cobertura por pobre (36,4 e 36,5 famílias para cada 100 pessoas abaixo
+da linha nacional da PNAD), e o Norte fica abaixo (33,8).
+
+Pendências: completar a tabela de totais oficiais do Auxílio Brasil, com a fonte de cada mês (a C09 só tem fev e
+ago/2022); o ref do projeto Supabase (big-data-auxilio) para montar as URLs do `.env`; e o disco virtual do Docker, que
+cresceu ~180 GB durante a rodada (o C: foi de 395 a 216 GB livres, contra ~65 GB de dados no HDFS) por causa dos
+arquivos temporários do shuffle e não devolve o espaço sozinho.
 
 ## Para continuar no PC
 

@@ -1,0 +1,171 @@
+tabela,coluna,tipo,papel,descricao,linhas_tabela,bytes_tabela
+dim_tempo,sk_tempo,int,chave primária (substituta),Chave substituta do mês (1 = jan/2018).,105,6559
+dim_tempo,data,date,atributo,Primeiro dia do mês.,105,6559
+dim_tempo,periodo,string,atributo,Ano e mês no formato AAAAMM.,105,6559
+dim_tempo,ano,int,atributo,Ano.,105,6559
+dim_tempo,mes,int,atributo,Mês (1 a 12).,105,6559
+dim_tempo,nome_mes,string,atributo,Nome do mês.,105,6559
+dim_tempo,trimestre,int,atributo,Trimestre do ano (1 a 4).,105,6559
+dim_tempo,semestre,int,atributo,Semestre do ano (1 ou 2).,105,6559
+dim_tempo,fase_vigente,string,atributo,"Programa vigente no mês: Bolsa Família até out/2021, Auxílio Brasil de nov/2021 a fev/2023 e Novo Bolsa Família desde mar/2023.",105,6559
+dim_tempo,piso_auxilio_brasil,int,atributo,Piso legal por família do Auxílio Brasil no mês: R$ 400 de dez/2021 a jul/2022 e R$ 600 de ago/2022 a fev/2023; nulo nos outros meses.,105,6559
+dim_tempo,ipca_indice,double,atributo,"Número-índice do IPCA no mês (IBGE, SIDRA 1737).",105,6559
+dim_tempo,fator_real,double,atributo,Índice do IPCA de set/2026 dividido pelo do mês: multiplica um valor nominal para levá-lo a reais de set/2026.,105,6559
+dim_tempo,periodo_base_real,string,atributo,Mês-base dos valores reais (202609).,105,6559
+dim_municipio,sk_municipio,int,chave primária (substituta),"Chave substituta do município, na ordem do código IBGE.",5571,236578
+dim_municipio,cod_ibge,int,atributo,Código IBGE do município (7 dígitos).,5571,236578
+dim_municipio,municipio,string,atributo,Nome do município (IBGE).,5571,236578
+dim_municipio,uf,string,atributo,Sigla da UF.,5571,236578
+dim_municipio,nome_uf,string,atributo,Nome da UF.,5571,236578
+dim_municipio,cod_uf,int,atributo,Código IBGE da UF (2 dígitos).,5571,236578
+dim_municipio,regiao,string,atributo,Grande região (IBGE).,5571,236578
+dim_municipio,regiao_imediata,string,atributo,"Região geográfica imediata (IBGE, 2017).",5571,236578
+dim_municipio,regiao_intermediaria,string,atributo,"Região geográfica intermediária (IBGE, 2017).",5571,236578
+dim_municipio,cod_siafi,string,atributo,"Código do município no SIAFI (4 dígitos), o que vem nos arquivos do Portal.",5571,236578
+dim_municipio,capital,boolean,atributo,Verdadeiro para as capitais.,5571,236578
+dim_municipio,latitude,double,atributo,Latitude da sede do município.,5571,236578
+dim_municipio,longitude,double,atributo,Longitude da sede do município.,5571,236578
+dim_municipio,populacao_censo2022,int,atributo,População residente no Censo 2022.,5571,236578
+dim_municipio,renda_pc_media_2022,double,atributo,"Rendimento nominal mensal domiciliar per capita médio, Censo 2022 (SIDRA 10295), em R$.",5571,236578
+dim_municipio,renda_pc_mediana_2022,double,atributo,"Rendimento nominal mensal domiciliar per capita mediano, Censo 2022 (SIDRA 10295), em R$.",5571,236578
+dim_municipio,pct_ate_1_4_sm_2022,double,atributo,"% dos moradores com rendimento domiciliar per capita de até 1/4 de salário mínimo ou sem rendimento, Censo 2022 (SIDRA 10296).",5571,236578
+dim_municipio,pct_ate_1_2_sm_2022,double,atributo,"% dos moradores com rendimento domiciliar per capita de até 1/2 salário mínimo ou sem rendimento, Censo 2022 (SIDRA 10296).",5571,236578
+dim_municipio,porte,string,atributo,"Porte pela população do Censo 2022 (até 10 mil, 10 a 50 mil, 50 a 100 mil, 100 a 500 mil, mais de 500 mil); nulo para município sem população no Censo.",5571,236578
+dim_programa,sk_programa,int,chave primária (substituta),"Chave substituta do programa: 1 Bolsa Família, 2 Auxílio Brasil, 3 Novo Bolsa Família.",3,2804
+dim_programa,programa,string,atributo,Nome do programa.,3,2804
+dim_programa,base_portal,string,atributo,Nome da base no Portal da Transparência.,3,2804
+dim_programa,inicio,date,atributo,Início do programa.,3,2804
+dim_programa,fim,date,atributo,Fim do programa (nulo se vigente).,3,2804
+dim_programa,lei,string,atributo,Lei que criou o programa.,3,2804
+dim_programa,piso_legal,string,atributo,"Piso legal por família, em texto.",3,2804
+dim_situacao,sk_situacao,int,chave primária (substituta),"Chave substituta da combinação de marcas: 1 + soma dos bits (retroativo 16, chave repetida 8, valor extremo 4, CPF ausente 2, NIS ausente 1).",32,2397
+dim_situacao,retroativo,boolean,atributo,Parcela paga numa folha posterior ao mês a que se refere (meses_atraso > 0).,32,2397
+dim_situacao,chave_repetida,boolean,atributo,Mais de uma parcela do mesmo NIS com o mesmo mês de referência na mesma folha (depois de tirar os duplicados exatos).,32,2397
+dim_situacao,valor_extremo,boolean,atributo,"Parcela abaixo de R$ 20 ou de R$ 3.000 ou mais (fica na base, só marcada).",32,2397
+dim_situacao,cpf_ausente,boolean,atributo,CPF do favorecido vazio no arquivo.,32,2397
+dim_situacao,nis_ausente,boolean,atributo,NIS do favorecido vazio no arquivo (a parcela fica sem id_familia).,32,2397
+dim_situacao,descricao,string,atributo,"Marcas da combinação, em texto ('regular' quando não há nenhuma).",32,2397
+dim_faixa_valor,sk_faixa_valor,int,chave primária (substituta),Chave substituta da faixa de valor da parcela (1 a 9).,9,1545
+dim_faixa_valor,faixa,string,atributo,"Faixa do valor, em texto.",9,1545
+dim_faixa_valor,valor_min,int,atributo,"Limite inferior da faixa, inclusive (nulo na primeira).",9,1545
+dim_faixa_valor,valor_max,int,atributo,"Limite superior da faixa, exclusive (nulo na última).",9,1545
+fato_pagamento,sk_tempo_pagamento,int,chave estrangeira,Mês da folha em que a parcela foi paga (dim_tempo).,1633465096,18858813894
+fato_pagamento,sk_tempo_referencia,int,chave estrangeira,Mês a que a parcela se refere (dim_tempo); anterior ao pagamento nas parcelas retroativas.,1633465096,18858813894
+fato_pagamento,sk_municipio,int,chave estrangeira,Município do pagamento (dim_municipio); nulo quando o código SIAFI não tem correspondente no IBGE.,1633465096,18858813894
+fato_pagamento,sk_programa,int,chave estrangeira,Programa da base do Portal que trouxe a parcela.,1633465096,18858813894
+fato_pagamento,sk_situacao,tinyint,chave estrangeira,Marcas da limpeza da parcela (dim_situacao).,1633465096,18858813894
+fato_pagamento,sk_faixa_valor,tinyint,chave estrangeira,Faixa do valor da parcela (dim_faixa_valor).,1633465096,18858813894
+fato_pagamento,id_familia,bigint,dimensão degenerada,"Família: hash xxhash64 do sal (SAL_ID_FAMILIA, no .env) com o NIS do responsável. Nulo quando o NIS falta. O NIS não vai para a nuvem.",1633465096,18858813894
+fato_pagamento,valor,"decimal(10,2)",medida aditiva,"Valor nominal da parcela, em R$.",1633465096,18858813894
+fato_pagamento,valor_real,"decimal(12,2)",medida aditiva,Valor da parcela em R$ de set/2026 (valor × fator_real do mês do pagamento).,1633465096,18858813894
+fato_pagamento,meses_atraso,smallint,medida não aditiva,Meses entre o mês de referência e o mês do pagamento (0 no mês corrente).,1633465096,18858813894
+fato_pagamento,ano,int,partição,Ano do pagamento (pasta ano= no HDFS).,1633465096,18858813894
+fato_pagamento,mes,int,partição,Mês do pagamento (pasta mes= no HDFS).,1633465096,18858813894
+fato_pagamento_recorte,sk_tempo_pagamento,int,chave estrangeira,Mês da folha em que a parcela foi paga (dim_tempo).,550294,3403449
+fato_pagamento_recorte,sk_tempo_referencia,int,chave estrangeira,Mês a que a parcela se refere (dim_tempo); anterior ao pagamento nas parcelas retroativas.,550294,3403449
+fato_pagamento_recorte,sk_municipio,int,chave estrangeira,"Chave substituta do município, na ordem do código IBGE.",550294,3403449
+fato_pagamento_recorte,sk_programa,int,chave estrangeira,"Chave substituta do programa: 1 Bolsa Família, 2 Auxílio Brasil, 3 Novo Bolsa Família.",550294,3403449
+fato_pagamento_recorte,sk_situacao,tinyint,chave estrangeira,"Chave substituta da combinação de marcas: 1 + soma dos bits (retroativo 16, chave repetida 8, valor extremo 4, CPF ausente 2, NIS ausente 1).",550294,3403449
+fato_pagamento_recorte,sk_faixa_valor,tinyint,chave estrangeira,Chave substituta da faixa de valor da parcela (1 a 9).,550294,3403449
+fato_pagamento_recorte,id_familia,bigint,dimensão degenerada,"Família: hash xxhash64 do sal (SAL_ID_FAMILIA, no .env) com o NIS do responsável. Nulo quando o NIS falta. O NIS não vai para a nuvem.",550294,3403449
+fato_pagamento_recorte,valor,"decimal(10,2)",medida aditiva,"Valor nominal da parcela, em R$.",550294,3403449
+fato_pagamento_recorte,valor_real,"decimal(12,2)",medida aditiva,Valor da parcela em R$ de set/2026 (valor × fator_real do mês do pagamento).,550294,3403449
+fato_pagamento_recorte,meses_atraso,smallint,medida não aditiva,Meses entre o mês de referência e o mês do pagamento (0 no mês corrente).,550294,3403449
+fato_pagamento_recorte,ano,int,partição,Ano do pagamento.,550294,3403449
+fato_pagamento_recorte,mes,int,partição,Mês do pagamento.,550294,3403449
+agg_brasil_mes,sk_tempo,int,chave,Chave substituta do mês (1 = jan/2018).,93,474377
+agg_brasil_mes,parcelas,bigint,medida aditiva,Número de parcelas pagas.,93,474377
+agg_brasil_mes,valor_total,"decimal(38,2)",medida aditiva,"Soma dos valores pagos, em R$ nominais (inclui retroativos).",93,474377
+agg_brasil_mes,valor_mes_corrente,"decimal(38,2)",medida aditiva,"Soma das parcelas do mês corrente (meses_atraso = 0), em R$.",93,474377
+agg_brasil_mes,valor_retroativo,"decimal(38,2)",medida aditiva,"Soma das parcelas retroativas (meses_atraso > 0), em R$.",93,474377
+agg_brasil_mes,valor_real_total,"decimal(38,2)",medida aditiva,valor_total em R$ de set/2026.,93,474377
+agg_brasil_mes,valor_real_mes_corrente,"decimal(38,2)",medida aditiva,valor_mes_corrente em R$ de set/2026.,93,474377
+agg_brasil_mes,familias,bigint,medida não aditiva,Famílias distintas (id_familia não nulo) com pelo menos uma parcela.,93,474377
+agg_brasil_mes,familias_mes_corrente,bigint,medida não aditiva,Famílias com parcela do mês corrente.,93,474377
+agg_brasil_mes,fase_vigente,string,atributo,"Programa vigente no mês: Bolsa Família até out/2021, Auxílio Brasil de nov/2021 a fev/2023 e Novo Bolsa Família desde mar/2023.",93,474377
+agg_brasil_mes,populacao,bigint,atributo,População do ano (estimativa do IBGE; 2022 e 2023 interpolados entre 2021 e 2024).,93,474377
+agg_brasil_mes,familias_100mil_hab,double,medida não aditiva,Cobertura: famílias por 100 mil habitantes.,93,474377
+agg_brasil_mes,valor_por_familia,"decimal(38,6)",medida não aditiva,"valor_mes_corrente / familias_mes_corrente, em R$.",93,474377
+agg_brasil_mes,valor_real_por_familia,"decimal(38,6)",medida não aditiva,"valor_real_mes_corrente / familias_mes_corrente, em R$ de set/2026.",93,474377
+agg_brasil_mes,ano,int,partição,Ano do pagamento.,93,474377
+agg_brasil_mes,mes,int,partição,Mês do pagamento.,93,474377
+agg_uf_mes,uf,string,atributo,Sigla da UF.,2511,677494
+agg_uf_mes,sk_tempo,int,chave,Chave substituta do mês (1 = jan/2018).,2511,677494
+agg_uf_mes,parcelas,bigint,medida aditiva,Número de parcelas pagas.,2511,677494
+agg_uf_mes,valor_total,"decimal(38,2)",medida aditiva,"Soma dos valores pagos, em R$ nominais (inclui retroativos).",2511,677494
+agg_uf_mes,valor_mes_corrente,"decimal(38,2)",medida aditiva,"Soma das parcelas do mês corrente (meses_atraso = 0), em R$.",2511,677494
+agg_uf_mes,valor_retroativo,"decimal(38,2)",medida aditiva,"Soma das parcelas retroativas (meses_atraso > 0), em R$.",2511,677494
+agg_uf_mes,valor_real_total,"decimal(38,2)",medida aditiva,valor_total em R$ de set/2026.,2511,677494
+agg_uf_mes,valor_real_mes_corrente,"decimal(38,2)",medida aditiva,valor_mes_corrente em R$ de set/2026.,2511,677494
+agg_uf_mes,familias,bigint,medida não aditiva,Famílias distintas (id_familia não nulo) com pelo menos uma parcela.,2511,677494
+agg_uf_mes,familias_mes_corrente,bigint,medida não aditiva,Famílias com parcela do mês corrente.,2511,677494
+agg_uf_mes,fase_vigente,string,atributo,"Programa vigente no mês: Bolsa Família até out/2021, Auxílio Brasil de nov/2021 a fev/2023 e Novo Bolsa Família desde mar/2023.",2511,677494
+agg_uf_mes,populacao,bigint,atributo,População do ano (estimativa do IBGE; 2022 e 2023 interpolados entre 2021 e 2024).,2511,677494
+agg_uf_mes,familias_100mil_hab,double,medida não aditiva,Cobertura: famílias por 100 mil habitantes.,2511,677494
+agg_uf_mes,valor_por_familia,"decimal(38,6)",medida não aditiva,"valor_mes_corrente / familias_mes_corrente, em R$.",2511,677494
+agg_uf_mes,valor_real_por_familia,"decimal(38,6)",medida não aditiva,"valor_real_mes_corrente / familias_mes_corrente, em R$ de set/2026.",2511,677494
+agg_uf_mes,ano,int,partição,Ano do pagamento.,2511,677494
+agg_uf_mes,mes,int,partição,Mês do pagamento.,2511,677494
+agg_municipio_mes,cod_ibge,int,atributo,Código IBGE do município (7 dígitos).,518022,28215053
+agg_municipio_mes,sk_municipio,int,chave,"Chave substituta do município, na ordem do código IBGE.",518022,28215053
+agg_municipio_mes,sk_tempo,int,chave,Chave substituta do mês (1 = jan/2018).,518022,28215053
+agg_municipio_mes,parcelas,bigint,medida aditiva,Número de parcelas pagas.,518022,28215053
+agg_municipio_mes,valor_total,"decimal(30,2)",medida aditiva,"Soma dos valores pagos, em R$ nominais (inclui retroativos).",518022,28215053
+agg_municipio_mes,valor_mes_corrente,"decimal(30,2)",medida aditiva,"Soma das parcelas do mês corrente (meses_atraso = 0), em R$.",518022,28215053
+agg_municipio_mes,valor_retroativo,"decimal(30,2)",medida aditiva,"Soma das parcelas retroativas (meses_atraso > 0), em R$.",518022,28215053
+agg_municipio_mes,valor_real_total,"decimal(32,2)",medida aditiva,valor_total em R$ de set/2026.,518022,28215053
+agg_municipio_mes,valor_real_mes_corrente,"decimal(32,2)",medida aditiva,valor_mes_corrente em R$ de set/2026.,518022,28215053
+agg_municipio_mes,familias,bigint,medida não aditiva,Famílias distintas (id_familia não nulo) com pelo menos uma parcela.,518022,28215053
+agg_municipio_mes,familias_mes_corrente,bigint,medida não aditiva,Famílias com parcela do mês corrente.,518022,28215053
+agg_municipio_mes,fase_vigente,string,atributo,"Programa vigente no mês: Bolsa Família até out/2021, Auxílio Brasil de nov/2021 a fev/2023 e Novo Bolsa Família desde mar/2023.",518022,28215053
+agg_municipio_mes,uf,string,atributo,Sigla da UF.,518022,28215053
+agg_municipio_mes,regiao,string,atributo,Grande região (IBGE).,518022,28215053
+agg_municipio_mes,populacao,bigint,atributo,População do ano (estimativa do IBGE; 2022 e 2023 interpolados entre 2021 e 2024).,518022,28215053
+agg_municipio_mes,familias_100mil_hab,double,medida não aditiva,Cobertura: famílias por 100 mil habitantes.,518022,28215053
+agg_municipio_mes,valor_por_familia,"decimal(38,10)",medida não aditiva,"valor_mes_corrente / familias_mes_corrente, em R$.",518022,28215053
+agg_municipio_mes,valor_real_por_familia,"decimal(38,8)",medida não aditiva,"valor_real_mes_corrente / familias_mes_corrente, em R$ de set/2026.",518022,28215053
+agg_municipio_mes,ano,int,partição,Ano do pagamento.,518022,28215053
+agg_municipio_mes,mes,int,partição,Mês do pagamento.,518022,28215053
+agg_dinamica_mes,sk_tempo,bigint,chave,Chave substituta do mês (1 = jan/2018).,2511,36672
+agg_dinamica_mes,uf,string,atributo,Sigla da UF.,2511,36672
+agg_dinamica_mes,regiao,string,atributo,Grande região (IBGE).,2511,36672
+agg_dinamica_mes,familias,bigint,medida aditiva,"Famílias com pagamento no mês (cada família conta numa UF só, a do menor sk_municipio).",2511,36672
+agg_dinamica_mes,novas,bigint,medida aditiva,"Famílias sem nenhum pagamento antes no recorte (em jan/2019, todas).",2511,36672
+agg_dinamica_mes,retornos,bigint,medida aditiva,Famílias que voltam depois de pelo menos um mês sem pagamento.,2511,36672
+agg_dinamica_mes,permanecem,bigint,medida aditiva,Famílias que também receberam no mês anterior.,2511,36672
+agg_dinamica_mes,saidas,bigint,medida aditiva,Famílias que receberam no mês anterior e não neste.,2511,36672
+agg_saidas_perfil,sk_tempo,bigint,chave,Chave substituta do mês (1 = jan/2018).,32166,65313
+agg_saidas_perfil,uf,string,atributo,Sigla da UF.,32166,65313
+agg_saidas_perfil,regiao,string,atributo,Grande região (IBGE).,32166,65313
+agg_saidas_perfil,tempo_no_programa,string,atributo,"Meses com pagamento até a saída, em faixas.",32166,65313
+agg_saidas_perfil,valor_ultimo_mes,string,atributo,"Valor recebido no último mês antes da saída, em faixas.",32166,65313
+agg_saidas_perfil,familias,bigint,medida aditiva,"Famílias que saíram no mês, no perfil da linha.",32166,65313
+agg_uf_ano,cod_uf,int,atributo,Código IBGE da UF (2 dígitos).,216,14428
+agg_uf_ano,ano,int,atributo,Ano.,216,14428
+agg_uf_ano,uf,string,atributo,Sigla da UF.,216,14428
+agg_uf_ano,familias_media_mensal,double,medida não aditiva,Média das famílias por mês no ano.,216,14428
+agg_uf_ano,populacao,double,atributo,População da UF no ano.,216,14428
+agg_uf_ano,familias_100mil_hab,double,medida não aditiva,Média da cobertura mensal no ano.,216,14428
+agg_uf_ano,valor_total,"decimal(38,2)",medida aditiva,"Soma dos valores pagos, em R$ nominais (inclui retroativos).",216,14428
+agg_uf_ano,valor_real_total,"decimal(38,2)",medida aditiva,valor_total em R$ de set/2026.,216,14428
+agg_uf_ano,valor_real_por_familia,"decimal(38,10)",medida não aditiva,Média mensal do valor real por família no ano.,216,14428
+agg_uf_ano,meses,bigint,atributo,Meses com dado no ano (2026 vai até setembro).,216,14428
+agg_uf_ano,nome_uf,string,atributo,Nome da UF.,216,14428
+agg_uf_ano,regiao,string,atributo,Grande região (IBGE).,216,14428
+agg_uf_ano,pct_pobreza_linha_nacional,double,atributo,"% da população abaixo da linha de pobreza nacional, PNAD Contínua (ODS 1.2.1, SIDRA 5877).",216,14428
+agg_uf_ano,pct_pobreza_linha_internacional,double,atributo,"% da população abaixo da linha de pobreza internacional, PNAD Contínua (ODS 1.1.1, SIDRA 5817).",216,14428
+agg_municipio_ano,sk_municipio,int,chave,"Chave substituta do município, na ordem do código IBGE.",44562,1373352
+agg_municipio_ano,cod_ibge,int,atributo,Código IBGE do município (7 dígitos).,44562,1373352
+agg_municipio_ano,uf,string,atributo,Sigla da UF.,44562,1373352
+agg_municipio_ano,regiao,string,atributo,Grande região (IBGE).,44562,1373352
+agg_municipio_ano,ano,int,atributo,Ano.,44562,1373352
+agg_municipio_ano,familias_media_mensal,double,medida não aditiva,Média das famílias por mês no ano.,44562,1373352
+agg_municipio_ano,populacao,bigint,atributo,População do município no ano.,44562,1373352
+agg_municipio_ano,familias_100mil_hab,double,medida não aditiva,Média da cobertura mensal no ano.,44562,1373352
+agg_municipio_ano,valor_real_total,"decimal(38,2)",medida aditiva,valor_total em R$ de set/2026.,44562,1373352
+agg_municipio_ano,valor_real_por_familia,"decimal(38,12)",medida não aditiva,Média mensal do valor real por família no ano.,44562,1373352
+agg_municipio_ano,meses,bigint,atributo,Meses com dado no ano (2026 vai até setembro).,44562,1373352
+populacao_municipio_ano,cod_ibge,int,atributo,Código IBGE do município (7 dígitos).,44562,240877
+populacao_municipio_ano,ano,int,atributo,Ano.,44562,240877
+populacao_municipio_ano,populacao,bigint,atributo,População do ano (estimativa do IBGE; 2022 e 2023 interpolados entre 2021 e 2024).,44562,240877
+populacao_municipio_ano,fonte,string,atributo,Origem do número: estimativa do IBGE ou interpolação entre 2021 e 2024.,44562,240877
