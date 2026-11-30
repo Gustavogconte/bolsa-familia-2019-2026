@@ -136,19 +136,27 @@ def executar_tarefa(args) -> None:
     total = sum(m["linhas"] for m in meses)
     fracoes = [float(f) for f in args.fracoes.split(",")]
     spark = sessao_spark(args.tecnologia == "spark-local") if args.tecnologia.startswith("spark") else None
+    passou = ""  # depois de passar do limite num tamanho, os maiores não rodam (como o pandas depois da falha)
     for fracao in fracoes:
         escolhidos = escolher(meses, fracao)
         tamanho = rotulo(fracao, escolhidos, total)
+        bytes_disco = sum(m["bytes"] for m in escolhidos)
+        if passou:
+            registrar(experimento="E1", tecnologia=NOMES[args.tecnologia], variacao="agregado mês × UF",
+                      tamanho=tamanho, execucao=1, fria=True, status="limite", bytes_disco=bytes_disco,
+                      erro=f"não executado: passou dos 30 min com {passou}")
+            continue
         if args.tecnologia == "duckdb":
             funcao = tarefa_duckdb(escolhidos)
         elif args.tecnologia == "pandas":
             funcao = tarefa_pandas(escolhidos)
         else:
             funcao = tarefa_spark(spark, escolhidos, args.tecnologia == "spark-local")
-        bytes_disco = sum(m["bytes"] for m in escolhidos)
-        medir(funcao, experimento="E1", tecnologia=NOMES[args.tecnologia], variacao="agregado mês × UF",
-              tamanho=tamanho, execucoes=args.execucoes, spark=spark, bytes_disco=bytes_disco,
-              observacao="lê o HDFS" if args.tecnologia == "spark-yarn" else "lê a cópia local da silver")
+        linhas = medir(funcao, experimento="E1", tecnologia=NOMES[args.tecnologia], variacao="agregado mês × UF",
+                       tamanho=tamanho, execucoes=execucoes(args, fracao), spark=spark, bytes_disco=bytes_disco,
+                       observacao="lê o HDFS" if args.tecnologia == "spark-yarn" else "lê a cópia local da silver")
+        if any(l["status"] == "limite" for l in linhas):
+            passou = tamanho.split(" (")[0] + " da silver"
     if spark is not None:
         spark.stop()
 
@@ -157,9 +165,14 @@ def executar_tarefa(args) -> None:
 # Orquestração
 # ---------------------------------------------------------------------------------------------------------------
 
-def comando(tecnologia: str, fracoes: list[float], execucoes: int) -> list[str]:
+def execucoes(args, fracao: float) -> int:
+    """Nos tamanhos de 50% e 100% o E1 roda menos vezes (a fria e duas quentes), para a rodada caber numa noite."""
+    return args.execucoes_grandes if fracao >= 0.5 else args.execucoes
+
+
+def comando(tecnologia: str, fracoes: list[float], execucoes: int, execucoes_grandes: int) -> list[str]:
     base = [__file__, "tarefa", "--tecnologia", tecnologia, "--fracoes", ",".join(map(str, fracoes)),
-            "--execucoes", str(execucoes)]
+            "--execucoes", str(execucoes), "--execucoes-grandes", str(execucoes_grandes)]
     if tecnologia == "spark-local":
         return ["spark-submit", "--master", "local[12]", "--driver-memory", "4g",
                 "--conf", "spark.sql.shuffle.partitions=48", *base]
@@ -200,8 +213,8 @@ def orquestrar(args) -> None:
         print(f"--- {NOMES[tecnologia]}", flush=True)
         if tecnologia != "pandas":
             # um processo para todos os tamanhos; o limite de 30 min por execução fica dentro do processo
-            erro = rodar_vigiado(comando(tecnologia, fracoes, args.execucoes), None,
-                                 limite_s=len(fracoes) * args.execucoes * LIMITE_S)
+            erro = rodar_vigiado(comando(tecnologia, fracoes, args.execucoes, args.execucoes_grandes), None,
+                                 limite_s=sum(execucoes(args, f) for f in fracoes) * LIMITE_S)
             if erro:
                 print(f"{NOMES[tecnologia]}: {erro}", flush=True)
             continue
@@ -215,8 +228,8 @@ def orquestrar(args) -> None:
                           execucao=1, fria=True, status="falha", erro=f"não executado: {falhou} num tamanho menor",
                           bytes_disco=sum(m["bytes"] for m in escolhidos))
                 continue
-            erro = rodar_vigiado(comando("pandas", [fracao], args.execucoes), LIMITE_PANDAS,
-                                 limite_s=args.execucoes * LIMITE_S)
+            erro = rodar_vigiado(comando("pandas", [fracao], args.execucoes, args.execucoes_grandes), LIMITE_PANDAS,
+                                 limite_s=execucoes(args, fracao) * LIMITE_S)
             if erro:
                 falhou = erro
                 registrar(experimento="E1", tecnologia="pandas", variacao="agregado mês × UF", tamanho=tamanho,
@@ -234,6 +247,7 @@ def main() -> None:
     parser.add_argument("--tecnologia")
     parser.add_argument("--fracoes")
     parser.add_argument("--execucoes", type=int, default=5)
+    parser.add_argument("--execucoes-grandes", type=int, default=3, help="execuções nos tamanhos de 50%% e 100%%")
     args = parser.parse_args()
     if args.modo == "copiar":
         copiar_silver()

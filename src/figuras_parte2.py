@@ -303,11 +303,12 @@ def fig16() -> Path | None:
         ultimo = m.iloc[-1]
         ax.annotate(tec, (ultimo.linhas_mi, ultimo.segundos), xytext=(6, 0), textcoords="offset points",
                     va="center", fontsize=9, color=TINTA_2)
-        falhas = r[(r.tecnologia == tec) & (r.status != "ok")]
-        if not falhas.empty:
-            x = falhas["linhas_mi"].min()
-            ax.scatter([x], [m["segundos"].max()], marker="x", color=cor, s=60, zorder=4)
-            ax.annotate("falhou (memória)", (x, m["segundos"].max()), xytext=(6, 6), textcoords="offset points",
+        falhas = r[(r.tecnologia == tec) & (r.status != "ok")].sort_values("linhas_mi")
+        if not falhas.empty:  # o primeiro tamanho sem resultado, marcado na altura do último ponto
+            x = falhas["linhas_mi"].iloc[0]
+            motivo = "passou de 30 min" if falhas["status"].iloc[0] == "limite" else "faltou memória"
+            ax.scatter([x], [m["segundos"].iloc[-1]], marker="x", color=cor, s=60, zorder=4)
+            ax.annotate(motivo, (x, m["segundos"].iloc[-1]), xytext=(6, -12), textcoords="offset points",
                         fontsize=8, color=TINTA_2)
     ax.set_xscale("log")
     ax.set_yscale("log")
