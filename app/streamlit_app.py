@@ -42,9 +42,9 @@ def br(valor: float, casas: int = 0) -> str:
 
 
 def estilo(fig: go.Figure, altura: int = 380) -> go.Figure:
-    fig.update_layout(template="plotly_white", height=altura, margin=dict(l=8, r=8, t=36, b=8),
+    fig.update_layout(template="plotly_white", height=altura, margin=dict(l=8, r=8, t=40, b=8),
                       font=dict(family="system-ui, -apple-system, Segoe UI, sans-serif", color=TINTA, size=13),
-                      legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, title=None),
+                      legend=dict(orientation="h", yanchor="top", y=-0.12, x=0, title=None),
                       hoverlabel=dict(bgcolor="white", font_color=TINTA))
     fig.update_xaxes(showgrid=False, linecolor="#c2c2c2", tickfont_color=TINTA_2, title_font_color=TINTA_2)
     fig.update_yaxes(gridcolor=GRADE, zeroline=False, tickfont_color=TINTA_2, title_font_color=TINTA_2,

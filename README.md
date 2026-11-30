@@ -1,14 +1,106 @@
 # Bolsa Família, Auxílio Brasil e Novo Bolsa Família (2019 a 2026) - Portal da Transparência
 
-Projeto da disciplina Introdução a Big Data e Data Analytics, Etapa 1 (coleta, análise exploratória, limpeza,
-visualizações e relatório). O recorte são as três fases do programa federal de transferência de renda, Bolsa
-Família, Auxílio Brasil e Novo Bolsa Família, de jan/2019 a set/2026, com 1,65 bilhão de pagamentos baixados do
-Portal da Transparência do Governo Federal (CGU). A coleta é automatizada e reprodutível e grava os dados em Parquet,
-junto com os metadados da coleta, o dicionário de dados e a segunda fonte para integração (população do IBGE, tabela
-de municípios SIAFI ↔ IBGE e malhas para o mapa). O relatório está em `reports/relatorio_etapa1.docx` (e `.pdf`).
+Projeto da disciplina Introdução a Big Data e Data Analytics (UTFPR). O recorte são as três fases do programa federal
+de transferência de renda, Bolsa Família, Auxílio Brasil e Novo Bolsa Família, de jan/2019 a set/2026, com 1,65 bilhão
+de pagamentos baixados do Portal da Transparência do Governo Federal (CGU). A Parte 1 (coleta, análise exploratória,
+limpeza, visualizações e relatório) fez tudo numa máquina, com DuckDB. A Parte 2 levou a mesma base para um cluster
+Hadoop com Spark, montou um data warehouse em camadas, serviu a gold em dois bancos na nuvem (Supabase e MongoDB
+Atlas) e mediu o desempenho de cada escolha.
+
+- **Painel:** <https://bolsa-familia-2019-2026.streamlit.app> (Streamlit Community Cloud, lendo o Supabase ou o
+  MongoDB Atlas).
+- **Relatório integrado:** `reports/relatorio_final.docx` (e `.pdf`); o da Parte 1 continua em
+  `reports/relatorio_etapa1.docx`.
+- **Notebooks:** 01 a 03 (Parte 1) e 04 a 06 (Parte 2), todos executados, com as saídas.
 
 O Portal publica o Bolsa Família desde jan/2013, mas a coleta começa em jan/2019, que é o início do recorte. Os meses
 publicados de cada base e os links dos dicionários estão em [`docs/fontes.md`](docs/fontes.md).
+
+## Parte 2: Spark, data warehouse, nuvem e painel
+
+O caminho dos dados é: bronze no HDFS (`hdfs/ingestao_bronze.py`) → silver em PySpark (`spark/silver.py`) → gold em
+esquema estrela com catálogo Hive (`spark/gold.py`) → camada de serviço no Supabase e no MongoDB Atlas
+(`supabase/carga.py` e `mongodb/carga.py`) → painel (`app/streamlit_app.py`). O cluster roda em Docker Compose: um
+NameNode, um ResourceManager, dois workers (DataNode e NodeManager), o Spark History Server, o PostgreSQL do catálogo
+Hive e o Jupyter, que é o driver do Spark. As decisões, o modelo dimensional, os experimentos e o andamento estão em
+[`docs/plano_parte2.md`](docs/plano_parte2.md).
+
+```
+docker/          imagem do cluster (Hadoop 3.4.3, Spark 4.0.5, Python 3.12) e configurações
+docker-compose.yml   os sete serviços; memória e núcleos vêm do .env
+hdfs/            ingestao_bronze.py (bronze, referências, CSV originais, replicação e fsck)
+spark/           silver.py, gold.py, comum.py e teste_cluster.py
+warehouse/       consultas.sql (as 10 consultas), executar_consultas.py, dicionario_gold.py, comparar_resultados.py
+supabase/        schema.sql, indices.sql, consultas.sql, carga.py e consultas.py
+mongodb/         carga.py e pipelines.py (as 10 consultas como pipelines de agregação)
+benchmarks/      comum.py (protocolo), servico.py (E9–E12), e1_escala.py, spark_experimentos.py (E2–E8),
+                 resultados.csv (uma linha por execução)
+app/             painel Streamlit, requirements.txt e malhas simplificadas do mapa
+```
+
+### Como reproduzir a Parte 2
+
+Requisitos: Docker Desktop com WSL 2 e pelo menos 12 GB e 8 CPUs para o Docker (no Windows, `%USERPROFILE%\.wslconfig`
+com `[wsl2]`, `memory=13GB` e `processors=12`), cerca de 100 GB livres e a bronze da Parte 1 em `data/bronze/`. Os
+tempos abaixo são do PC usado no trabalho (Ryzen 5 5600, 16 GB).
+
+1. Copiar `.env.example` para `.env` e preencher o perfil do cluster (há um bloco para notebook e outro para o PC), o
+   `SAL_ID_FAMILIA` (texto aleatório de 16 caracteres ou mais, que não pode mudar depois de gerar a gold), a senha do
+   metastore e, para a camada de serviço, as URLs do Supabase e do MongoDB Atlas (usuário de carga e usuário só
+   leitura do painel).
+2. Subir o cluster e testar (a primeira vez constrói a imagem):
+
+```bash
+docker compose up -d
+docker compose exec jupyter hdfs dfsadmin -safemode wait
+docker compose exec jupyter spark-submit spark/teste_cluster.py
+```
+
+3. Bronze, silver e gold (6 h 10 min no total; rodar à noite):
+
+```bash
+docker compose exec jupyter python hdfs/ingestao_bronze.py pagamentos --paralelos 4      # 14 min
+docker compose exec jupyter python hdfs/ingestao_bronze.py referencias
+docker compose exec jupyter python hdfs/ingestao_bronze.py csv-originais
+docker compose exec jupyter python hdfs/ingestao_bronze.py replicar --fator 2
+docker compose exec jupyter python hdfs/ingestao_bronze.py fsck
+docker compose exec jupyter spark-submit spark/silver.py --lote 3 --explicar             # 152 min
+docker compose exec jupyter spark-submit spark/silver.py --validar
+docker compose exec jupyter spark-submit spark/gold.py tudo                              # 196 min
+```
+
+4. Consultas e documentação da gold, e a camada de serviço:
+
+```bash
+docker compose exec jupyter spark-submit warehouse/executar_consultas.py               # as 10 na gold inteira
+docker compose exec jupyter spark-submit warehouse/executar_consultas.py --recorte     # no recorte da nuvem
+docker compose exec jupyter spark-submit warehouse/dicionario_gold.py
+docker compose exec jupyter spark-submit supabase/carga.py tudo                        # esquema, COPY, índices, usuário
+docker compose exec jupyter spark-submit mongodb/carga.py tudo                         # coleções, índices, $merge
+docker compose exec jupyter python supabase/consultas.py
+docker compose exec jupyter python mongodb/pipelines.py
+docker compose exec jupyter python warehouse/comparar_resultados.py                    # Spark × Supabase × MongoDB
+```
+
+5. Experimentos (5 execuções por configuração, uma linha por execução em `benchmarks/resultados.csv`):
+
+```bash
+docker compose exec jupyter spark-submit benchmarks/servico.py e10                     # e11, e12
+docker compose exec jupyter spark-submit supabase/carga.py e9
+docker compose exec jupyter spark-submit mongodb/carga.py e9
+docker compose exec jupyter python benchmarks/e1_escala.py                             # algumas horas
+docker compose exec jupyter spark-submit benchmarks/spark_experimentos.py e3           # e4 a e8
+docker compose exec jupyter python benchmarks/spark_experimentos.py e2
+docker compose exec jupyter python src/figuras_parte2.py                               # figuras em reports/figuras
+```
+
+6. Painel local: criar `.streamlit/secrets.toml` a partir de `app/secrets.toml.exemplo` e rodar
+   `streamlit run app/streamlit_app.py` (com `pip install -r app/requirements.txt`). Na apresentação, a reserva é
+   o ngrok: `ngrok http 8501` publica o painel local num endereço temporário.
+
+## Parte 1
+
+As seções abaixo são da Parte 1: a coleta, a análise exploratória e a limpeza em DuckDB, numa máquina só.
 
 ## Estrutura
 

@@ -22,7 +22,8 @@ from zoneinfo import ZoneInfo
 import psutil
 
 RAIZ = Path(__file__).resolve().parents[1]
-RESULTADOS = RAIZ / "benchmarks" / "resultados.csv"
+# BENCHMARKS_CSV desvia o registro para outro arquivo (testes rápidos dos scripts, sem misturar com as medidas)
+RESULTADOS = Path(os.environ.get("BENCHMARKS_CSV") or RAIZ / "benchmarks" / "resultados.csv")
 TMP = RAIZ / "benchmarks" / "_tmp"
 LIMITE_S = 30 * 60
 CAMPOS = ["experimento", "tecnologia", "variacao", "tamanho", "execucao", "fria", "status", "segundos",
