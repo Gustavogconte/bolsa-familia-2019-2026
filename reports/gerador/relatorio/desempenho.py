@@ -175,13 +175,17 @@ def escrever_spark(doc, r, q):
     if len(e4):
         def v4(var, col="s"):
             return e4.loc[var, col] if var in e4.index else NAN
+        fria4 = r[(r.experimento == "E4") & (r.fria.astype(str).str.lower() == "true")].set_index("variacao")
         doc.p(f"""No E4, ler os três CSV originais do Portal (4,7 GB) e contar por UF leva
         {br(v4('CSV, schema explícito (StructType)'), 0)} segundos com o schema declarado,
         {br(v4('CSV, inferSchema'), 0)} com inferSchema e {br(v4('CSV, inferSchema com amostra de 10%'), 0)} com
         inferSchema numa amostra de 10%. A inferência lê os arquivos uma vez a mais só para descobrir os tipos
         ({br(v4('CSV, inferSchema', 'mb') / 1024, 1)} GB lidos, contra
-        {br(v4('CSV, schema explícito (StructType)', 'mb') / 1024, 1)} GB). No Parquet da bronze o schema vem do
-        rodapé dos arquivos, e a mesma contagem leva {br(v4('Parquet, schema do rodapé'), 0)} segundos.""")
+        {br(v4('CSV, schema explícito (StructType)', 'mb') / 1024, 1)} GB), e a amostra não diminui essa leitura,
+        só o trabalho de deduzir os tipos. As execuções quentes leem os CSV do cache de páginas do sistema; a primeira,
+        fria, levou {br(fria4.loc['CSV, schema explícito (StructType)', 'segundos'], 0)} segundos. No Parquet da bronze
+        o schema vem do rodapé dos arquivos e a mesma contagem leva {br(v4('Parquet, schema do rodapé'), 0)} segundos,
+        lendo {br(v4('Parquet, schema do rodapé', 'mb'), 0)} MB, contra 4,7 GB dos CSV.""")
 
     # ---- E5
     e5 = q[q.experimento == "E5"].groupby("variacao").agg(s=("segundos", "median"),
@@ -232,12 +236,18 @@ def escrever_spark(doc, r, q):
     fria8 = r[(r.experimento == "E8") & (r.fria.astype(str).str.lower() == "true")].set_index("variacao")["segundos"]
     cache_mb = r[(r.experimento == "E8") & r.variacao.str.startswith("com cache")]["bytes_disco"].median() / 2**20
     com = "com cache() (a 1ª execução preenche)"
+    entrada8 = q[q.experimento == "E8"].groupby("variacao")["entrada_mb"].median()
     if len(e8) == 2:
+        ganho = e8["sem cache"] / e8[com]
+        efeito = (f"""O ganho foi de {br(100 * (ganho - 1), 0)}%: ler {br(entrada8.get('sem cache', NAN), 0)} MB
+            de Parquet já é rápido, e quase todo o tempo é o agendamento dos jobs, que o cache não evita."""
+                  if ganho < 1.5 else f"""O cache deixou a consulta {br(ganho, 1)} vezes mais rápida.""")
         doc.p(f"""No E8, repetir uma consulta sobre o primeiro trimestre de 2025 da fato leva {br(e8['sem cache'], 1)}
         segundos lendo o Parquet e {br(e8[com], 1)} com cache(), depois que a primeira execução preenche o cache
-        ({br(fria8.get(com, NAN), 1)} segundos e {br(cache_mb, 0)} MB na memória dos executores). O cache só compensa
-        quando os mesmos dados são lidos várias vezes na mesma aplicação, e ocupa memória que, com 1 GB por executor,
-        faz falta no shuffle.""")
+        ({br(fria8.get(com, NAN), 1)} segundos). {efeito} E o cache ocupa {br(cache_mb, 0)} MB na memória dos
+        executores, {br(cache_mb / entrada8.get('sem cache', NAN), 1)} vezes o Parquet que ele guarda, uma memória que,
+        com 1 GB por executor, faz falta no shuffle: só compensa quando os mesmos dados são lidos muitas vezes na mesma
+        aplicação e a leitura é cara.""")
     doc.figura("fig20_tecnicas.png", "Quanto cada técnica poupa: mediana sem a técnica dividida pela mediana com ela",
                FONTE_BENCH, 0.9)
 
