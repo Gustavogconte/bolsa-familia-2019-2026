@@ -49,11 +49,14 @@ def e10_supabase(execucoes: int) -> None:
                   variacao=f"{cod}, cliente", tamanho=TAMANHO, execucoes=execucoes)
 
             def servidor(s=sql):
-                plano = "\n".join(r[0] for r in conn.execute("EXPLAIN (ANALYZE, BUFFERS) " + s).fetchall())
+                # TIMING OFF: só o tempo total; cronometrar cada nó do plano encarece as agregações de muitas linhas
+                # (no teste a C10 saía mais lenta no servidor do que no cliente)
+                plano = "\n".join(r[0] for r in conn.execute("EXPLAIN (ANALYZE, TIMING OFF) " + s).fetchall())
                 ms = sum(float(x) for x in re.findall(r"(?:Planning|Execution) Time: ([\d.]+) ms", plano))
                 return {"segundos_servidor": round(ms / 1000, 4), "linhas": ""}
             medir(servidor, experimento="E10", tecnologia="Supabase", variacao=f"{cod}, servidor (EXPLAIN ANALYZE)",
-                  tamanho=TAMANHO, execucoes=execucoes, observacao="segundos inclui a rede; segundos_servidor não")
+                  tamanho=TAMANHO, execucoes=execucoes,
+                  observacao="EXPLAIN (ANALYZE, TIMING OFF); segundos inclui a rede; segundos_servidor não")
 
 
 def e10_mongodb(execucoes: int) -> None:

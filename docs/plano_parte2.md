@@ -296,8 +296,15 @@ custa 0,6 byte. A gold ganha onde há agregado pronto (E12), não na leitura da 
 E9 no MongoDB: com lotes de 1.000 documentos cada carga levou 24 e 39 min (as duas execuções que ficaram), contra 343 s
 com lotes de 10.000. Um insert pequeno leva ~30 ms com `w: 1` e ~40 ms com `w: "majority"` (o padrão do Atlas), então
 o custo não é a confirmação das réplicas; o M0 é compartilhado e a vazão caiu ao longo das cargas seguidas. O E9 do
-MongoDB ficou com 3 execuções por configuração (lotes de 10.000, ordenado e não ordenado) e roda em paralelo com o
-Spark, porque depois de ler a fato só usa a rede; o E10 vai para o fim da rodada, depois da recarga com os índices.
+MongoDB ficou com 3 execuções por configuração (lotes de 10.000, ordenado e não ordenado).
+
+Rodar o E9 do MongoDB em paralelo com o Spark não deu certo: os 1,7 GB do processo (os documentos em Python e a JVM do
+Spark local que os leu) puseram a VM do Docker no swap (3,4 GB usados, tarefas paradas esperando memória 8% do tempo),
+e o E3 saiu ~40% mais lento que no teste. Interrompi o E3, apaguei as linhas dele e a rodada (`noite4.sh`) começa só
+depois do E9 do MongoDB: E10 primeiro, com o MongoDB recarregado e com os índices, depois E3, E4, E5, E8, E6, E7, E2 e
+E1. Dois ajustes de protocolo para caber numa noite: no E1, uma tecnologia que passa dos 30 min num tamanho não roda
+os maiores (como o pandas depois de faltar memória), e os tamanhos de 50% e 100% rodam 3 vezes (a fria e duas
+quentes).
 
 ## Para continuar no PC
 
