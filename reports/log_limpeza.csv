@@ -5,7 +5,7 @@ Nov/2021 publicado nas duas bases (o arquivo do Bolsa Família repete os pagamen
 Duplicados exatos (a mesma linha inteira mais de uma vez);Remover, mantendo uma;Mesma parcela registrada duas vezes, e nenhum campo diferencia as cópias;3.975 removidas
 NIS ausente;Manter a linha com NIS nulo, fora da contagem de famílias;Não dá para atribuir a família, mas o valor foi pago e entra nos totais;15.601
 CPF ausente (o CPF vem mascarado, ***.123.456-**);Tirar a coluna de CPF da silver e manter a marca cpf_ausente;O CPF mascarado não é chave nem variável de análise, e tirar a coluna diminui os dados pessoais guardados (LGPD);190.307.921
-Mesmo NIS e mesmo mês de referência mais de uma vez no mês;Manter e marcar chave_repetida;Pode ser complemento legítimo, e as famílias são contadas por NIS distinto;1.208.763
+Mesmo NIS e mesmo mês de referência mais de uma vez no mês;Manter e marcar chave_repetida;Pode ser complemento legítimo, e as famílias são contadas por NIS distinto;1.206.136
 Pagamento retroativo (referência anterior ao mês pago);Manter, marcar retroativo e guardar meses_atraso;É pagamento real, e a gold separa o valor do mês do valor retroativo;8.202.217
 Valores extremos da parcela;Manter e marcar valor_extremo quando o valor é menor que R$ 20 ou de R$ 3.000 para cima;Regra explícita, porque são raros, plausíveis (ajustes e acumulados) e não mudam a mediana;17.495
 Município identificado pelo código SIAFI, não pelo código IBGE;Trocar pelo código IBGE e trazer nome, UF e região do IBGE (tabela SIAFI ↔ IBGE);O código IBGE liga a base à população e à malha do mapa;0 sem correspondência

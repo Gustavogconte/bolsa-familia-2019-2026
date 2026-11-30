@@ -99,10 +99,12 @@ def processar_mes(con, periodo, bases):
     # 2) junta as bases do mês. Do Bolsa Família de nov/2021 só ficam as linhas de família e mês de
     #    referência que não estão no Auxílio Brasil. O valor fica de fora da chave: em 4,9 mil famílias ele
     #    muda de um arquivo para o outro, quase sempre de R$ 1 a R$ 35 a mais no do Bolsa Família
+    #    BY NAME: com os rótulos trocados, a view do Bolsa Família de nov/2021 tem as colunas de mês em outra ordem, e o
+    #    UNION ALL posicional desfazia a troca nas colunas de data (erro achado ao conferir com a silver do Spark)
     primeira = bases[0]
     juntas = f"SELECT '{primeira}' AS base, * FROM v_{primeira}"
     for base in bases[1:]:
-        juntas += (f" UNION ALL SELECT '{base}' AS base, b.* FROM v_{base} b"
+        juntas += (f" UNION ALL BY NAME SELECT '{base}' AS base, b.* FROM v_{base} b"
                    f" ANTI JOIN v_{primeira} a ON a.nis = b.nis AND a.mes_referencia = b.mes_referencia")
     linhas_juntas = con.execute(f"SELECT count(*) FROM ({juntas})").fetchone()[0]
     n["repetidas_entre_bases"] = n["linhas_bronze"] - linhas_juntas
