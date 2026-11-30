@@ -430,9 +430,8 @@ def fig20() -> Path | None:
     """Uma figura-resumo dos experimentos de técnica: quanto cada escolha poupa (razão entre as medianas)."""
     pares = [  # (experimento, rótulo, variação lenta, variação rápida, filtro opcional na variação)
         ("E5", "join com municípios e população", "sort-merge join", "broadcast join"),
-        ("E6", "filtro de um mês", "um mês (jul/2025), sem partição", "um mês (jul/2025), particionada por ano/mês"),
-        ("E6", "filtro de uma UF", "uma UF (RR), todos os meses, sem partição",
-         "uma UF (RR), todos os meses, particionada por ano/mês"),
+        ("E6", "partição por mês num filtro de mês", "um mês (jul/2025), sem partição",
+         "um mês (jul/2025), particionada por ano/mês"),
         ("E8", "consulta repetida", "sem cache", "com cache() (a 1ª execução preenche)"),
         ("E12", "C10 no Spark", "C10 na fato, cliente", "C10 no agregado, cliente"),
         ("E4", "ler os CSV com schema explícito", "CSV, inferSchema", "CSV, schema explícito (StructType)"),

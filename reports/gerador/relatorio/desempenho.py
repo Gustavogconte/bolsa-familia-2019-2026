@@ -205,18 +205,27 @@ def escrever_spark(doc, r, q):
             return e6.loc[f"{c}, {lay}", col] if f"{c}, {lay}" in e6.index else NAN
         mes, uf, ano = "um mês (jul/2025)", "uma UF (RR), todos os meses", "tudo, por ano"
         p_, s_ = "particionada por ano/mês", "sem partição"
-        gravar_copia = f" (gravá-la levou {br(float(copia.segundos.iloc[0]) / 60, 0)} minutos)" if len(copia) else ""
-        doc.p(f"""No E6, comparei a silver particionada por ano e mês com uma cópia sem partição, em que as linhas
-        de cada mês e UF ficam espalhadas por 96 arquivos{gravar_copia}. Filtrar um mês leva {br(v6(mes, p_), 1)}
-        segundos na particionada, que só abre a pasta do mês ({br(v6(mes, p_, 'mb'), 0)} MB lidos), e
-        {br(v6(mes, s_), 0)} na cópia ({br(v6(mes, s_, 'mb') / 1024, 1)} GB lidos). Filtrar uma UF em todos os meses
-        não aproveita a partição: {br(v6(uf, p_), 0)} segundos na particionada e {br(v6(uf, s_), 0)} na cópia. Somar
-        tudo por ano leva {br(v6(ano, p_), 0)} e {br(v6(ano, s_), 0)} segundos. A partição tem de seguir o filtro mais
-        comum, que nesta base é o mês.""")
+        ano_txt = (f"{br(v6(ano, p_), 0)} segundos nas duas" if br(v6(ano, p_), 0) == br(v6(ano, s_), 0)
+                   else f"{br(v6(ano, p_), 0)} e {br(v6(ano, s_), 0)} segundos")
+        copia_txt = (f"""(a cópia levou {br(float(copia.segundos.iloc[0]) / 60, 0)} minutos e
+            {br(float(copia.shuffle_escrita_mb.iloc[0]) / 1024, 0)} GB de shuffle)""" if len(copia) else "")
+        doc.p(f"""No E6, comparei a silver particionada por ano e mês com uma cópia sem partição, gravada com
+        repartition(96) para espalhar as linhas de cada mês por 96 arquivos {copia_txt}. O resultado não foi o que eu
+        esperava. Filtrar um mês leva {br(v6(mes, p_), 1)} segundos na particionada, que só abre a pasta do mês e lê
+        {br(v6(mes, p_, 'mb'), 0)} MB, e {br(v6(mes, s_), 1)} na cópia, que lê {br(v6(mes, s_, 'mb'), 0)} MB: cada
+        arquivo da cópia junta pedaços de cerca de 170 mil linhas de um mesmo mês (o repartition distribui as linhas
+        de cada arquivo de entrada em sequência), e o Parquet guarda o mínimo e o máximo de cada coluna por grupo de
+        linhas e por página, o que deixa o filtro pular as páginas dos outros meses. Filtrar uma UF em todos os meses
+        não aproveita nem a partição nem essas estatísticas e lê mais de 2 GB nas duas ({br(v6(uf, p_), 0)} e
+        {br(v6(uf, s_), 0)} segundos, com muita variação na cópia), e somar tudo por ano leva {ano_txt}. Neste volume,
+        o formato já poupa quase toda a leitura que a partição pouparia, e o tempo que sobra é de agendamento; a
+        partição por mês vale pelo que organiza, já que gravar ou refazer um mês é trocar uma pasta sem tocar nas
+        outras.""")
 
     # ---- E7
     e7 = q[q.experimento == "E7"].copy()
-    if len(e7):
+    completo7 = {"C01", "C02", "C07", "C09", "C10"} <= set(e7.variacao.str.slice(0, 3))
+    if len(e7) and completo7:
         e7["c"] = e7.variacao.str.slice(0, 3)
         e7["camada"] = e7.variacao.str.extract(r"na (\w+)$")[0]
         t7 = e7.pivot_table(index="c", columns="camada", values="segundos", aggfunc="median")
