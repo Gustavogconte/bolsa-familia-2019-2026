@@ -471,7 +471,59 @@ def fig21() -> Path | None:
     return salvar(fig, "fig21_e9_carga")
 
 
-TODAS = {f.__name__: f for f in [fig10, fig11, fig12, fig13, fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21]}
+def fig22() -> Path:
+    """Arquitetura: o caminho dos dados, da fonte ao painel."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(10, 5))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 50)
+    ax.axis("off")
+    ax.grid(False)
+
+    def caixa(x, y, w, h, titulo, texto, cor=AZUL, fundo="#eef5fd"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", linewidth=1.4,
+                                    edgecolor=cor, facecolor=fundo))
+        ax.text(x + w / 2, y + h - 1.6, titulo, ha="center", va="top", fontsize=9.5, fontweight="bold", color=TINTA)
+        ax.text(x + w / 2, y + h - 5.4, texto, ha="center", va="top", fontsize=7.8, color=TINTA_2, linespacing=1.35)
+
+    def seta(x0, y0, x1, y1):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=12, color=TINTA_2,
+                                     linewidth=1.2))
+
+    topo, altura = 22, 23
+    caixa(0.5, topo, 13, altura, "Fontes", "Portal da\nTransparência:\n94 arquivos\nmensais (CSV)\n\nIBGE: população,\n"
+          "Censo, malhas,\nPNAD, IPCA", cor=CINZA, fundo="#f5f5f5")
+    caixa(17, topo, 15, altura, "Bronze (HDFS)", "Parquet-texto\n1,65 bi de linhas\n14,9 GB, fator 2\n"
+          "hdfs fsck saudável\n\nhdfs/\ningestao_bronze.py")
+    caixa(35.5, topo, 15, altura, "Silver (PySpark)", "1,63 bi de linhas\ntipos, marcas,\nmunicípio IBGE\n"
+          "11,1 GB, ano/mês\n\nspark/silver.py")
+    caixa(54, topo, 15, altura, "Gold (Spark SQL)", "esquema estrela\nfato + 5 dimensões\n9 agregados\n"
+          "catálogo Hive (dw)\n\nspark/gold.py")
+    caixa(72.5, 34.5, 13, 10.5, "Supabase", "PostgreSQL 17\nSQL e índices", cor=LARANJA, fundo="#fef1ea")
+    caixa(72.5, 21.5, 13, 10.5, "MongoDB Atlas", "documentos\npipelines", cor=AGUA, fundo="#e6f8f4")
+    caixa(89, 27.5, 10.5, 12, "Painel", "Streamlit\nCommunity\nCloud", cor=TINTA_2, fundo="#f5f5f5")
+    meio = topo + altura / 2
+    for x0, x1 in [(14.3, 16.6), (32.4, 35.1), (50.9, 53.6)]:
+        seta(x0, meio, x1, meio)
+    seta(69.4, meio + 2, 72.1, 39)
+    seta(69.4, meio - 2, 72.1, 27)
+    seta(85.9, 39, 88.6, 35.5)
+    seta(85.9, 27, 88.6, 31)
+    ax.text(79, 19.3, "agregados inteiros +\nrecorte da fato\n(1 família em 3.000)", ha="center", va="top",
+            fontsize=7.5, color=TINTA_2)
+    ax.add_patch(FancyBboxPatch((0.5, 1.5), 69, 15.5, boxstyle="round,pad=0.4,rounding_size=1.2", linewidth=1,
+                                edgecolor=EIXO, facecolor="white", linestyle="--"))
+    ax.text(35, 15.6, "Cluster em Docker Compose (PC: Ryzen 5 5600, 12 CPUs e 12,7 GiB para o Docker)",
+            ha="center", va="top", fontsize=8.5, fontweight="bold", color=TINTA)
+    ax.text(35, 11.6, "NameNode · ResourceManager (YARN) · 2 workers com DataNode e NodeManager (4 GB e 6 vcores cada)\n"
+            "Spark History Server · PostgreSQL do catálogo Hive · Jupyter (driver do Spark)\n"
+            "Hadoop 3.4.3 · Spark 4.0.5 · 4 executores de 2 núcleos e 1 GB", ha="center", va="top", fontsize=7.6,
+            color=TINTA_2, linespacing=1.5)
+    ax.set_title("Arquitetura da Parte 2: o caminho dos dados", loc="left")
+    fig.tight_layout()
+    return salvar(fig, "fig22_arquitetura")
+
+TODAS = {f.__name__: f for f in [fig10, fig11, fig12, fig13, fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21, fig22]}
 
 if __name__ == "__main__":
     for nome in sys.argv[1:] or TODAS:

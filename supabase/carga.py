@@ -7,6 +7,7 @@
     docker compose exec jupyter spark-submit supabase/carga.py usuario     usuário só leitura do painel (URL no .env)
     docker compose exec jupyter spark-submit supabase/carga.py tamanhos    tamanho de cada tabela e índice
     docker compose exec jupyter spark-submit supabase/carga.py e9          experimento E9: COPY × JDBC, 5 execuções
+    docker compose exec jupyter spark-submit supabase/carga.py e9b         E9: COPY sem chaves e índices, e criá-los depois
 
 A conexão vem de SUPABASE_DB_URL_CARGA no .env (usuário postgres, pelo Session pooler). Os dados saem das tabelas do
 banco `dw` do catálogo Hive: dimensões e agregados inteiros e, da fato, o recorte (fato_pagamento_recorte), que no
@@ -233,6 +234,52 @@ def cmd_e9(args, spark=None) -> None:
         conn.execute("ANALYZE dw.fato_pagamento, dw.agg_municipio_mes")
 
 
+def cmd_e9b(args, spark=None) -> None:
+    """E9, complemento: o COPY da fato sem as chaves estrangeiras e os índices (como na carga inicial) e o tempo de
+    criá-los depois. O e9 mede a recarga com tudo criado: no PostgreSQL cada chave estrangeira é conferida linha a
+    linha por um gatilho, e cada índice é atualizado a cada linha. Roda o Spark em modo local, sem disputar o YARN."""
+    spark = spark or sessao("supabase-e9b", local=True)
+    texto = (PASTA / "indices.sql").read_text(encoding="utf-8")
+    criar_fk = re.search(r"ALTER TABLE dw\.fato_pagamento\s.*?;", texto, flags=re.S).group(0)
+    criar_ix = re.findall(r"CREATE INDEX ix_fato_\w+ ON dw\.fato_pagamento[^;]*;", texto)
+    nomes_fk = re.findall(r"ADD CONSTRAINT (fk_fato_\w+)", criar_fk)
+    nomes_ix = [re.search(r"CREATE INDEX (\w+)", c).group(1) for c in criar_ix]
+    tamanho = "fato_pagamento (550294 linhas)"
+    with conectar() as conn:
+        def tirar():
+            for nome in nomes_fk:
+                conn.execute(sql.SQL("ALTER TABLE dw.fato_pagamento DROP CONSTRAINT IF EXISTS {}").format(
+                    sql.Identifier(nome)))
+            for nome in nomes_ix:
+                conn.execute(sql.SQL("DROP INDEX IF EXISTS dw.{}").format(sql.Identifier(nome)))
+
+        def criar():
+            conn.execute(criar_fk)
+            for comando in criar_ix:
+                conn.execute(comando)
+
+        tirar()
+
+        def carga_sem():
+            r = copiar_tabela(conn, spark, "fato_pagamento", "fato_pagamento_recorte")
+            return {"linhas": contar(conn, "fato_pagamento"), "bytes_disco": r["bytes_csv"],
+                    "observacao": f"leitura da gold {r['segundos_leitura']} s; sem as {len(nomes_fk)} chaves "
+                                  f"estrangeiras e os {len(nomes_ix)} índices da fato"}
+        medir(carga_sem, experimento="E9", tecnologia="Supabase", variacao="COPY sem chaves estrangeiras nem índices",
+              tamanho=tamanho, execucoes=args.execucoes)
+
+        def depois():
+            tirar()
+            inicio = time.perf_counter()
+            criar()
+            return {"linhas": contar(conn, "fato_pagamento"),
+                    "observacao": f"{len(nomes_fk)} chaves estrangeiras e {len(nomes_ix)} índices, com a tabela cheia; "
+                                  f"{time.perf_counter() - inicio:.1f} s só na criação"}
+        medir(depois, experimento="E9", tecnologia="Supabase", variacao="criar as chaves e os índices depois do COPY",
+              tamanho=tamanho, execucoes=args.execucoes)
+        conn.execute("ANALYZE dw.fato_pagamento")
+
+
 def cmd_tudo(args) -> None:
     spark = sessao("supabase-carga")
     for passo in (cmd_esquema, cmd_copiar, cmd_indices, cmd_usuario, cmd_tamanhos):
@@ -243,12 +290,12 @@ def cmd_tudo(args) -> None:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Camada de serviço no Supabase")
-    parser.add_argument("passo", choices=["tudo", "esquema", "copiar", "indices", "usuario", "tamanhos", "e9"])
+    parser.add_argument("passo", choices=["tudo", "esquema", "copiar", "indices", "usuario", "tamanhos", "e9", "e9b"])
     parser.add_argument("--tabelas", help="tabelas do Supabase separadas por vírgula (padrão: todas)")
     parser.add_argument("--execucoes", type=int, default=5, help="e9: execuções por configuração (padrão 5)")
     args = parser.parse_args()
     {"tudo": cmd_tudo, "esquema": cmd_esquema, "copiar": cmd_copiar, "indices": cmd_indices, "usuario": cmd_usuario,
-     "tamanhos": cmd_tamanhos, "e9": cmd_e9}[args.passo](args)
+     "tamanhos": cmd_tamanhos, "e9": cmd_e9, "e9b": cmd_e9b}[args.passo](args)
 
 
 if __name__ == "__main__":
