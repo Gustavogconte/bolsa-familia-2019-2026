@@ -279,6 +279,26 @@ consulta por causa do agendamento dos jobs. E9 no Supabase: recarregar a fato co
 scripts E1–E8 passam por um teste rápido (1 execução, dados pequenos, `BENCHMARKS_CSV` desviado para
 `benchmarks/_tmp/`) antes da rodada noturna.
 
+**30/11, testes rápidos e rodada dos experimentos.** Os testes dos scripts E1–E8 (09:06 às 10:20) passaram, com três
+correções: o E4 passou a criar um leitor de CSV novo em cada variação (o `DataFrameReader` guarda o schema da variação
+anterior), a memória do Spark local vem do pico do driver e o tempo no cluster é o intervalo dos jobs, não a soma das
+durações (jobs do mesmo grupo correm em paralelo). No E6, a cópia sem partição da silver passou do limite de 30 min: o
+`repartition(96)` ordena as linhas de cada tarefa antes de distribuir (para que uma tarefa refeita gere a mesma saída),
+e com 1 GB por executor essa ordenação de 1,6 bilhão de linhas derramou 76 GB em disco em 23 min, antes de a gravação
+começar. A cópia é só o preparo do experimento, então passou a gravar sem essa ordenação, com limite próprio de 90 min.
+
+No E7, a C07 e a C10 deram o mesmo resultado na silver e na gold, mas a silver foi mais rápida (29 contra 39 s e 164
+contra 184 s). O motivo está nos arquivos: em jul/2025 a fato da gold tem 205 MB e a silver 129 MB, e quase toda a
+diferença é o `id_familia`, um hash de 64 bits do NIS que não comprime (8 bytes por linha, 145 MB), contra 2,3 bytes por
+linha do NIS na silver; a C10 na gold ainda lê o `sk_municipio` (1,6 byte por linha) para chegar à UF, que na silver
+custa 0,6 byte. A gold ganha onde há agregado pronto (E12), não na leitura da fato.
+
+E9 no MongoDB: com lotes de 1.000 documentos cada carga levou 24 e 39 min (as duas execuções que ficaram), contra 343 s
+com lotes de 10.000. Um insert pequeno leva ~30 ms com `w: 1` e ~40 ms com `w: "majority"` (o padrão do Atlas), então
+o custo não é a confirmação das réplicas; o M0 é compartilhado e a vazão caiu ao longo das cargas seguidas. O E9 do
+MongoDB ficou com 3 execuções por configuração (lotes de 10.000, ordenado e não ordenado) e roda em paralelo com o
+Spark, porque depois de ler a fato só usa a rede; o E10 vai para o fim da rodada, depois da recarga com os índices.
+
 ## Para continuar no PC
 
 1. Instalar o Docker Desktop (com WSL 2) e o Git.

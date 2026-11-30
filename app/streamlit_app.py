@@ -287,8 +287,8 @@ with aba_desempenho:
     else:
         ok = res[res["status"] == "ok"].copy()
         quentes = ok[~ok["fria"].astype(str).str.lower().eq("true")]
-        st.caption(f"{len(res)} execuções registradas em benchmarks/resultados.csv (5 por configuração; a primeira, "
-                   "fria, fica fora das medianas abaixo). Máquina: Ryzen 5 5600, 16 GB, Docker com 12 CPUs.")
+        st.caption(f"{len(res)} execuções registradas em benchmarks/resultados.csv (em geral 5 por "
+                   "configuração; a primeira, fria, fica fora das medianas abaixo). Máquina: Ryzen 5 5600, 16 GB, Docker com 12 CPUs.")
 
         e10 = quentes[(quentes.experimento == "E10") & quentes.variacao.str.endswith("cliente")].copy()
         if not e10.empty:
@@ -309,19 +309,63 @@ with aba_desempenho:
             e1["linhas_mi"] = e1["tamanho"].str.extract(r"([\d.]+) mi de linhas").astype(float)
             med = e1.groupby(["tecnologia", "linhas_mi"], as_index=False)["segundos"].median()
             fig = px.line(med, x="linhas_mi", y="segundos", color="tecnologia", markers=True, log_x=True, log_y=True,
-                          color_discrete_sequence=["#257de0", "#f47230", "#00b894", "#f2a600"],
+                          color_discrete_map={"PySpark no YARN": "#257de0", "PySpark local": "#f47230",
+                                              "DuckDB": "#00b894", "pandas": "#ee7fac"},
+                          category_orders={"tecnologia": ["PySpark no YARN", "PySpark local", "DuckDB", "pandas"]},
                           labels={"linhas_mi": "milhões de linhas (log)", "segundos": "segundos (mediana, log)",
                                   "tecnologia": ""})
-            fig.update_traces(line_width=2, marker_size=8)
+            fig.update_traces(line_width=2, marker_size=8,
+                              hovertemplate="%{x:,.0f} mi de linhas: %{y:,.1f} s<extra></extra>")
             st.plotly_chart(estilo(fig), width="stretch")
+            falhas = res[(res.experimento == "E1") & (res.status != "ok")]
+            if not falhas.empty:
+                st.caption("Sem ponto no gráfico: " + "; ".join(
+                    f"{t} em {g['tamanho'].iloc[0].split(' (')[0]} ({g['status'].iloc[0]})"
+                    for t, g in falhas.sort_values("inicio").groupby("tecnologia", sort=False)) + ".")
 
-        outros = quentes[quentes.experimento.isin(["E9", "E11", "E12", "E2", "E3", "E4", "E5", "E6", "E7", "E8"])]
-        if not outros.empty:
+        descricoes = {
+            "E2": "Escalabilidade: o mesmo agregado com 1 a 4 executores no YARN.",
+            "E3": "Formatos: gravar uma vez e ler e agregar 3 meses da silver em cada formato.",
+            "E4": "Leitura dos CSV originais com schema explícito ou inferido, e do Parquet da bronze.",
+            "E5": "Junção da silver de 2024 com municípios e população: broadcast × sort-merge.",
+            "E6": "Partição por ano e mês: filtros na silver particionada e numa cópia sem partição.",
+            "E7": "As consultas lendo a silver ou a gold, com o mesmo resultado.",
+            "E8": "A mesma consulta repetida, com e sem cache().",
+            "E9": "Carga do recorte da fato no Supabase (COPY, JDBC) e no MongoDB (insert_many).",
+            "E11": "As consultas no servidor com e sem os índices secundários.",
+            "E12": "A C10 lendo a fato ou um agregado pronto.",
+        }
+        presentes = [e for e in descricoes if e in set(res.experimento)]
+        if presentes:
             st.subheader("Demais experimentos")
-            resumo = (outros.groupby(["experimento", "tecnologia", "variacao", "tamanho"], as_index=False)
-                      .agg(execucoes=("segundos", "size"), mediana_s=("segundos", "median"),
-                           desvio_s=("segundos", "std")))
-            st.dataframe(resumo, hide_index=True, width="stretch")
+            exp = st.selectbox("Experimento", presentes, format_func=lambda e: f"{e}. {descricoes[e]}")
+            todas = res[res.experimento == exp]
+            q = quentes[quentes.experimento == exp]
+            coluna = "segundos_servidor" if exp == "E11" else "segundos"
+            resumo = (todas.groupby(["tecnologia", "variacao", "tamanho"], sort=False, as_index=False)
+                      .agg(execucoes=("segundos", "size"), status=("status", lambda s: ", ".join(sorted(set(s))))))
+            quentes_med = (q.groupby(["tecnologia", "variacao", "tamanho"], sort=False, as_index=False)
+                           .agg(mediana_s=(coluna, "median"), desvio_s=(coluna, "std")))
+            fria = (todas[todas.fria.astype(str).str.lower().eq("true")]
+                    .groupby(["tecnologia", "variacao", "tamanho"], sort=False, as_index=False)
+                    .agg(fria_s=("segundos", "first")))
+            resumo = resumo.merge(quentes_med, how="left").merge(fria, how="left")
+            resumo["mediana_s"] = resumo["mediana_s"].fillna(resumo["fria_s"])  # medidas de uma execução só
+            resumo["rotulo"] = (resumo["tecnologia"] + ": " + resumo["variacao"]).str.slice(0, 70)
+            graf = resumo.dropna(subset=["mediana_s"])
+            if not graf.empty:
+                fig = px.bar(graf, x="mediana_s", y="rotulo", orientation="h", log_x=graf["mediana_s"].max()
+                             / max(graf["mediana_s"].min(), 1e-6) > 50,
+                             labels={"mediana_s": "segundos no servidor (mediana)" if exp == "E11"
+                                     else "segundos (mediana das execuções quentes)", "rotulo": ""},
+                             color_discrete_sequence=["#257de0"])
+                fig.update_traces(hovertemplate="%{y}: %{x:,.3f} s<extra></extra>")
+                fig.update_yaxes(autorange="reversed")
+                st.plotly_chart(estilo(fig, altura=max(260, 34 * len(graf) + 90)), width="stretch")
+            st.dataframe(resumo.drop(columns="rotulo"), hide_index=True, width="stretch",
+                         column_config={"mediana_s": st.column_config.NumberColumn(format="%.3f"),
+                                        "desvio_s": st.column_config.NumberColumn(format="%.3f"),
+                                        "fria_s": st.column_config.NumberColumn(format="%.3f")})
 
 # ---------------------------------------------------------------------------------------------------------------
 # Sobre

@@ -11,6 +11,7 @@ ordem fixa), azul sequencial para magnitude e azul × vermelho com cinza no meio
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -24,9 +25,9 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm  # noqa: E40
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
-FIGURAS = RAIZ / "reports" / "figuras"
+FIGURAS = Path(os.environ.get("FIGURAS_DIR") or RAIZ / "reports" / "figuras")  # outra pasta: prévia
 GOLD = RAIZ / "warehouse" / "resultados"
-RESULTADOS = RAIZ / "benchmarks" / "resultados.csv"
+RESULTADOS = Path(os.environ.get("BENCHMARKS_CSV") or RAIZ / "benchmarks" / "resultados.csv")
 
 AZUL, LARANJA, AGUA, AMARELO, MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
 VERMELHO, CINZA, CINZA_CLARO = "#ec4647", "#9c9c9c", "#efefef"
@@ -51,6 +52,20 @@ def br(x: float, casas: int = 0) -> str:
 
 def milhar(casas: int = 0):
     return FuncFormatter(lambda x, _: br(x, casas))
+
+
+def numero_log(v, _=None) -> str:
+    """Rótulo de eixo em escala log sem notação científica: 0,05; 0,5; 5; 50; 5.000."""
+    if v <= 0:
+        return ""
+    casas = 0 if v >= 1 else (1 if v >= 0.1 else (2 if v >= 0.01 else 3))
+    return br(v, casas)
+
+
+def eixo_log(ax, eixo: str = "y") -> None:
+    alvo = ax.yaxis if eixo == "y" else ax.xaxis
+    alvo.set_major_formatter(FuncFormatter(numero_log))
+    alvo.set_minor_formatter(FuncFormatter(lambda v, _: ""))
 
 
 def rotulo_mes(periodo) -> str:
@@ -296,6 +311,8 @@ def fig16() -> Path | None:
                         fontsize=8, color=TINTA_2)
     ax.set_xscale("log")
     ax.set_yscale("log")
+    eixo_log(ax, "x")
+    eixo_log(ax, "y")
     ax.grid(axis="x")
     ax.set_xlabel("milhões de linhas da silver (escala log)")
     ax.set_ylabel("segundos (mediana de 4 execuções quentes, log)")
@@ -323,6 +340,8 @@ def fig17() -> Path | None:
     for x, s in speedup.items():
         b.annotate(f"{br(s, 2)}× ({br(100 * s / x * speedup.index.min())}%)", (x, s), xytext=(0, 8),
                    textcoords="offset points", ha="center", fontsize=8, color=TINTA_2)
+    a.yaxis.set_major_formatter(milhar(0))
+    b.yaxis.set_major_formatter(milhar(1))
     b.set_title("Speedup (e eficiência)")
     b.set_xlabel("executores")
     b.set_xticks(speedup.index)
@@ -341,19 +360,25 @@ def fig18() -> Path | None:
     ler = r[r.variacao.str.endswith("ler e agregar") & (r.status == "ok")
             & ~r.fria.astype(str).str.lower().eq("true")].copy()
     ler["formato"] = ler["variacao"].str.replace(", ler e agregar", "")
-    ordem = list(gravar["formato"])
-    tam = gravar.set_index("formato")["bytes_disco"].reindex(ordem) / 2**20
+    ordem = list(dict.fromkeys(gravar["formato"]))
+    tam = gravar.groupby("formato")["bytes_disco"].median().reindex(ordem) / 2**20
+    # a gravação é medida uma vez por formato (a primeira e única execução, fria)
+    t_gravar = gravar[gravar.status == "ok"].groupby("formato")["segundos"].median().reindex(ordem)
     tempo = ler.groupby("formato")["segundos"].median().reindex(ordem)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.5, 3.8), sharey=True)
+    fig, (a, c, b) = plt.subplots(1, 3, figsize=(10, 3.8), sharey=True)
     y = np.arange(len(ordem))[::-1]
     a.barh(y, tam, color=AZUL, height=0.6)
     a.set_yticks(y, ordem)
     a.set_title("Espaço no HDFS (MB)")
+    c.barh(y, t_gravar, color=AZUL, height=0.6)
+    c.set_title("Gravar (s, 1 execução)")
     b.barh(y, tempo, color=AZUL, height=0.6)
     b.set_title("Ler e agregar (s, mediana)")
-    for ax, valores, casas in [(a, tam, 0), (b, tempo, 1)]:
+    for ax, valores, casas in [(a, tam, 0), (c, t_gravar, 1), (b, tempo, 1)]:
         ax.grid(axis="x")
         ax.grid(axis="y", visible=False)
+        ax.xaxis.set_major_formatter(milhar(0))
+        ax.set_xlim(right=max(valores) * 1.28)
         for yi, v in zip(y, valores):
             ax.text(v, yi, f" {br(v, casas)}", va="center", fontsize=8, color=TINTA_2)
     fig.suptitle("E3. Formatos de arquivo: 3 meses da silver", x=0.01, ha="left", fontweight="bold", color=TINTA)
@@ -408,7 +433,8 @@ def fig20() -> Path | None:
          "uma UF (RR), todos os meses, particionada por ano/mês"),
         ("E8", "consulta repetida", "sem cache", "com cache() (a 1ª execução preenche)"),
         ("E12", "C10 no Spark", "C10 na fato, cliente", "C10 no agregado, cliente"),
-        ("E4", "ler os CSV", "CSV, inferSchema", "CSV, schema explícito (StructType)"),
+        ("E4", "ler os CSV com schema explícito", "CSV, inferSchema", "CSV, schema explícito (StructType)"),
+        ("E3", "Parquet zstd em vez de CSV", "CSV, ler e agregar", "Parquet zstd, ler e agregar"),
     ]
     linhas = []
     for exp, rotulo, lenta, rapida in pares:
@@ -436,14 +462,20 @@ def fig20() -> Path | None:
     d = d.sort_values("vezes")
     fig, ax = plt.subplots(figsize=(8.5, 0.45 * len(d) + 1.2))
     y = np.arange(len(d))
-    ax.barh(y, d["vezes"], color=AZUL, height=0.6)
+    # a barra parte de 1×: o que fica mais lento cresce para a esquerda
+    ax.barh(y, d["vezes"] - 1, left=1, color=[AZUL if v >= 1 else VERMELHO for v in d["vezes"]], height=0.6)
     ax.axvline(1, color=EIXO, linewidth=1)
+    ax.set_xlim(left=min(0.5, d["vezes"].min() * 0.7))
     ax.set_xscale("log")
     ax.set_yticks(y, d["caso"])
     ax.grid(axis="x")
     ax.grid(axis="y", visible=False)
     for yi, v, s, c in zip(y, d["vezes"], d["sem"], d["com"]):
-        ax.text(v, yi, f" {br(v, 1)}× ({br(s, 2)} s → {br(c, 2)} s)", va="center", fontsize=8, color=TINTA_2)
+        ax.text(max(v, 1), yi, f" {br(v, 1)}× ({br(s, 2)} s → {br(c, 2)} s)", va="center", fontsize=8,
+                color=TINTA_2)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: numero_log(v) + "×"))
+    ax.xaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+    ax.set_xlim(right=d["vezes"].max() * 4)
     ax.set_xlabel("quantas vezes mais rápido (mediana, escala log)")
     ax.set_title("Quanto cada técnica poupa")
     fig.tight_layout()
@@ -458,12 +490,19 @@ def fig21() -> Path | None:
     r["tabela"] = r["tamanho"].str.extract(r"^(\w+)")
     med = r.groupby(["tecnologia", "variacao", "tabela"])["segundos"].median().reset_index()
     med = med[med.tabela == "fato_pagamento"].sort_values("segundos")
-    fig, ax = plt.subplots(figsize=(8.5, 3.6))
+    nomes = {"COPY": "COPY, tabela com chaves e índices", "JDBC, 1 conexão": "JDBC, 1 conexão, com chaves e índices",
+             "JDBC, 4 conexões": "JDBC, 4 conexões, com chaves e índices",
+             "COPY sem chaves estrangeiras nem índices": "COPY, tabela sem chaves nem índices",
+             "criar as chaves e os índices depois do COPY": "criar as chaves e os índices depois"}
+    med["variacao"] = med["variacao"].replace(nomes)
+    fig, ax = plt.subplots(figsize=(8.5, 0.42 * len(med) + 1.3))
     y = np.arange(len(med))
     cores = med["tecnologia"].map({"Supabase": LARANJA, "MongoDB": AGUA})
     ax.barh(y, med["segundos"], color=cores, height=0.6)
     ax.set_yticks(y, med["tecnologia"] + ": " + med["variacao"])
     ax.set_xscale("log")
+    eixo_log(ax, "x")
+    ax.set_xlim(right=med["segundos"].max() * 3)
     ax.grid(axis="x")
     ax.grid(axis="y", visible=False)
     for yi, v in zip(y, med["segundos"]):
