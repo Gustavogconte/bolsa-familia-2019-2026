@@ -312,6 +312,17 @@ O E9 do MongoDB terminou às 11:06 com as 6 cargas: lotes de 10.000 ordenados em
 (`carga.py indices`) e a coleção de agregados refeita (`carga.py agregado`, 825 documentos) antes de o E10 consultar
 o MongoDB.
 
+**30/11, resultados da rodada (até o E6).** E10, refeito com `EXPLAIN (ANALYZE, TIMING OFF)`: ida e volta de ~22 ms;
+agregados em 22 a 34 ms nos dois bancos; na fato do recorte, 0,03 a 0,31 s no Supabase, 0,5 a 0,9 s no MongoDB e 0,4 a
+0,9 s no Spark, que leva 0,26 a 1,2 s em qualquer consulta. E3 (3 meses da silver): 5,2 GB em CSV, 812 MB com gzip, 523
+MB em Parquet snappy, 439 MB em Parquet zstd e 469 MB em ORC zstd; ler e agregar leva 87 s no CSV, 57 s no CSV gzip
+(o disco é o gargalo), 43 a 44 s no Parquet e 37 s no ORC. E4: 11 s com o schema declarado, 23 s com inferSchema (lê
+os CSV duas vezes; a amostra de 10% não diminui a leitura) e 7 s no Parquet. E5: broadcast em 13 s contra 112 s do
+sort-merge (2,8 GB de shuffle). E8: o cache ganhou 6% (3,5 contra 3,3 s), porque o tempo é agendamento, e ocupa 4,6
+vezes o Parquet na memória. E6: a cópia sem partição levou 48 min (63 GB de shuffle, sem derramar em disco) e o filtro
+de um mês leva o mesmo tempo nas duas (~4,5 s): a cópia lê 56 MB contra 12 MB da particionada, porque cada arquivo
+junta pedaços de ~170 mil linhas de um mesmo mês e as estatísticas por página do Parquet pulam os outros meses.
+
 ## Para continuar no PC
 
 1. Instalar o Docker Desktop (com WSL 2) e o Git.
