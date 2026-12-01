@@ -233,7 +233,7 @@ def escrever_spark(doc, r, q):
         no_limite = set(e7r[e7r.status == "limite"].variacao)
 
         def tempo(x):
-            return f"{br(x / 60, 0)} min" if x >= 120 else f"{br(x, 0 if x >= 10 else 1)} s"
+            return f"{br(x / 60, 0)} min" if x >= 600 else f"{br(x, 0 if x >= 10 else 1)} s"
 
         def par(c):
             g = t7.loc[c, "gold"] if c in t7.index else NAN
@@ -243,8 +243,8 @@ def escrever_spark(doc, r, q):
         c09g, c09s = t7.loc["C09", "gold"], t7.loc["C09", "silver"]
         c10g, c10s = t7.loc["C10", "gold"], t7.loc["C10", "silver"]
         c10_txt = ("a silver ganha" if c10s < c10g else "a gold ganha por pouco")
-        doc.p(f"""No E7, cinco consultas rodaram na silver e na gold, com o mesmo resultado nas duas (comparadas célula a
-        célula): {"; ".join(par(c) for c in ["C01", "C02", "C07", "C09", "C10"])}. Onde a gold tem um agregado pronto,
+        doc.p(f"""No E7, cinco consultas rodaram na silver e na gold, e as quatro que terminaram nas duas deram o mesmo
+        resultado, comparado célula a célula: {"; ".join(par(c) for c in ["C01", "C02", "C07", "C09", "C10"])}. Onde a gold tem um agregado pronto,
         a diferença é enorme: na C01 e na C02 ela lê umas poucas linhas, e a silver varre 1,6 bilhão. Nas que leem a
         fato, as duas ficam perto. A C07, dois meses agrupados por família, leva o mesmo tempo. A C09 é mais rápida na
         gold ({tempo(c09g)} contra {tempo(c09s)}) porque os totais e as famílias de cada mês vêm do agregado, e só a
