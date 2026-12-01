@@ -468,26 +468,39 @@ s = conteudo("Resultados", `${br(pico.mil / 1000, 2)} milhão de famílias saír
 texto(s, "Famílias que saíram do programa em cada mês (mil)", 0.55, 1.45, 5.6, 0.28, { fontSize: 11, bold: true });
 s.addChart(pres.charts.BAR, [{ name: "saídas (mil)", labels: saidas.map(m => m.rotulo), values: saidas.map(m => m.mil) }],
   base({
-    x: 0.45, y: 1.72, w: 5.75, h: 3.35, barDir: "col", barGapWidthPct: 35,
+    x: 0.45, y: 1.72, w: 5.75, h: 2.4, barDir: "col", barGapWidthPct: 35,
     chartColors: saidas.map(m => (m === pico ? COR.laranja : COR.cinza)),
     catAxisLabelFrequency: 3, catAxisLabelFontSize: 10, valAxisLabelFormatCode: MILHAR, valAxisMinVal: 0,
   }));
-texto(s, `${pico.rotulo}: ${br(pico.mil)} mil`, 4.0, 1.9, 1.7, 0.3, { fontSize: 11, bold: true, color: COR.laranja });
+s.addText([{ text: `${pico.rotulo}: ${br(pico.mil)} mil`, options: { bold: true, color: COR.laranja, fontSize: 11, breakLine: true } },
+  { text: "fim dos 24 meses da Regra de Proteção", options: { color: COR.tinta2, fontSize: 10 } }],
+  { x: 4.0, y: 1.82, w: 2.3, h: 0.45, margin: 0, valign: "top", isTextBox: true });
 const fx = N.saidas_faixa.filter(f => !f.faixa.includes("ou mais"));
 texto(s, "Parte de cada faixa que saiu em jul/2025, pelo valor recebido em junho", 6.55, 1.45, 2.9, 0.5,
   { fontSize: 11, bold: true });
 s.addChart(pres.charts.BAR, [{ name: "% da faixa (x10)", labels: fx.map(f => f.faixa), values: fx.map(f => UMA_CASA(f.pct)) }], base({
-  x: 6.45, y: 1.95, w: 3.05, h: 2.35, barDir: "bar", catAxisOrientation: "maxMin", barGapWidthPct: 35,
+  x: 6.45, y: 1.95, w: 3.05, h: 2.15, barDir: "bar", catAxisOrientation: "maxMin", barGapWidthPct: 35,
   chartColors: fx.map(f => (f.pct > 10 ? COR.laranja : COR.cinza)), showValue: true, dataLabelPosition: "outEnd",
   dataLabelFormatCode: '0","0"%"', dataLabelFontSize: 10.5, catAxisLabelFontSize: 10, catAxisLabelColor: COR.tinta,
   valAxisHidden: true, valGridLine: { style: "none" }, valAxisMinVal: 0, valAxisMaxVal: 400,
 }));
-texto(s, "Quem estava na Regra de Proteção recebia metade do benefício, e o prazo de 24 meses acabou em julho de 2025.",
-  6.55, 4.35, 2.9, 0.72, { fontSize: 10.5, color: COR.tinta });
+// o fato por trás do pico, com a fonte
+cartao(s, 0.55, 4.2, 8.9, 0.86, COR.fundo);
+s.addShape(pres.shapes.RECTANGLE, { x: 0.55, y: 4.2, w: 0.08, h: 0.86, fill: { color: COR.laranja }, line: { color: COR.laranja, width: 0 } });
+s.addText([
+  { text: "O que aconteceu: ", options: { bold: true, color: COR.tinta } },
+  { text: "536 mil famílias completaram os 24 meses da Regra de Proteção, que paga metade do benefício a quem melhora " +
+    "a renda, e outras 385 mil passaram de R$ 759 por pessoa. Desde a Portaria MDS nº 1.084, de maio de 2025, quem entra " +
+    "na regra fica no máximo 12 meses.", options: { color: COR.tinta, breakLine: true } },
+  { text: "Fontes: MDS, pela Agência Gov (18/07/2025), e Informe Bolsa Família nº 80 (16/05/2025)",
+    options: { color: COR.apagado, fontSize: 9 } }],
+  { x: 0.78, y: 4.26, w: 8.55, h: 0.76, fontSize: 11, margin: 0, valign: "middle", isTextBox: true, paraSpaceAfter: 2 });
 s.addNotes("Seguindo cada família mês a mês com janelas lag e lead, contei 29 milhões de entradas e 24 milhões de " +
-  "saídas desde 2019. Em julho de 2025 saíram 1,27 milhão de uma vez. Foi o fim do prazo da Regra de Proteção, que " +
-  "pagava metade do benefício por até 24 meses para quem tinha aumentado a renda. Por isso a faixa de R$ 200 a 399 " +
-  "perdeu 27,4% das famílias e a de R$ 600 a 799, só 3,4%.");
+  "saídas desde 2019. Em julho de 2025 saíram 1,27 milhão de uma vez, quando nos outros meses saíam de 60 mil a 540 mil. " +
+  "O MDS explicou o motivo: 536 mil famílias completaram os 24 meses da Regra de Proteção, que mantém metade do " +
+  "benefício para quem melhorou a renda, e 385 mil passaram de meio salário mínimo por pessoa. Por isso a faixa de " +
+  "R$ 200 a 399, que é onde fica quem recebe metade do benefício, perdeu 27,4% das famílias, e a de R$ 600 a 799, " +
+  "só 3,4%. Fontes: nota do MDS na Agência Gov de 18/07/2025 e Informe Bolsa Família nº 80, de 16/05/2025.");
 
 // ---------------------------------------------------------------------------------------------------------------
 // 13. Cobertura e pobreza

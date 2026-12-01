@@ -74,9 +74,10 @@ habitantes. Agregados: `agg_municipio_mes` (o mesmo da gold da Parte 1, que serv
 1. **Valores reais.** Corrigir pelo IPCA (SIDRA 1737) para comparar as fases em reais de set/2026. De dez/2018 a
    set/2026 o índice subiu 50,9%, então os valores de 2019 sobem cerca de metade.
 2. **Entradas e saídas.** Seguir cada `id_familia` mês a mês (funções de janela `lag` e `lead`) para medir quem entra,
-   sai e volta em cada transição e descrever a saída de jul/2025. O MDS explica essa saída (Informe Bolsa Família 80 e
-   Agência Gov): a nova Regra de Proteção valeu a partir da folha de julho, e cerca de 1 milhão de famílias saiu, 536 mil
-   por fim do prazo de 24 meses e 385 mil por renda acima de R$ 759 per capita.
+   sai e volta em cada transição e descrever a saída de jul/2025. O MDS explica essa saída (nota na Agência Gov de
+   18/07/2025): cerca de 1 milhão de famílias saiu por aumento de renda, 536 mil por terem completado os 24 meses da
+   Regra de Proteção e 385 mil por renda acima de R$ 759 per capita. No mesmo mês começou a valer a nova regra
+   (Portaria MDS nº 1.084, de maio de 2025, explicada no Informe Bolsa Família 80), com prazo de 12 meses para quem entra.
 3. **Cobertura × pobreza, e a diferença entre Sul e Nordeste.** Fontes: Censo 2022 por município (SIDRA 10295, renda
    per capita média e mediana; 10296, moradores por classe de renda per capita) e pobreza por UF de 2012 a 2024 (SIDRA
    5877, linha nacional; 5817, linha internacional), coletadas por `src/referencias_parte2.py`. O CadÚnico do MDS ficou

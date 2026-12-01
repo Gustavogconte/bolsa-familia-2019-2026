@@ -19,6 +19,12 @@ REFERENCIAS = [
     https://servicodados.ibge.gov.br/api/v1/localidades e https://geoftp.ibge.gov.br. Acesso em: nov. 2026.""",
     """KELVINS. **municipios-brasileiros**: códigos IBGE e SIAFI dos municípios (licença MIT). Disponível em:
     https://github.com/kelvins/municipios-brasileiros. Acesso em: nov. 2026.""",
+    """BRASIL. Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome. **Informe Bolsa Família
+    nº 80**: Programa Bolsa Família e a nova Regra de Proteção. Brasília, 16 maio 2025. Disponível em:
+    https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/informes/informe-bolsa-familia-80. Acesso em: dez. 2026.""",
+    """AGÊNCIA GOV. **Cerca de 1 milhão de famílias deixam o Bolsa Família em julho por aumentarem a renda**. Brasília,
+    18 jul. 2025. Disponível em: https://agenciagov.ebc.com.br/noticias/202507/cerca-de-1-milhao-de-familias-deixam-o-bolsa-familia-em-julho-por-aumentarem-a-renda.
+    Acesso em: dez. 2026.""",
     """Totais do Auxílio Brasil divulgados pelo Ministério da Cidadania e publicados pela Agência Brasil, pelo Correio
     Braziliense, pelo Brasil 61 e pelo BP Money (endereços em docs/totais_oficiais_auxilio_brasil.csv).""",
     """KIMBALL, R.; ROSS, M. **The Data Warehouse Toolkit**: the definitive guide to dimensional modeling. 3. ed.
@@ -247,8 +253,10 @@ def escrever(doc, desempenho=None):
     doc.figura("fig11_entradas_e_saidas.png", "Famílias que entraram e saíram do programa em cada mês", FONTE_DADOS,
                rotulo="entradas")
     doc.p("""A saída de julho de 2025 tem explicação nas regras: o MDS informou que cerca de 1 milhão de famílias saiu
-    com a mudança da Regra de Proteção, que valeu a partir da folha de julho, 536 mil por fim do prazo de 24 meses e
-    385 mil por renda acima de R$ 759 por pessoa (Informe Bolsa Família 80). Os dados mostram o mesmo pelo valor: das
+    nesse mês por aumento de renda, 536 mil por terem completado os 24 meses da Regra de Proteção e 385 mil por renda
+    acima de R$ 759 por pessoa (nota do MDS na Agência Gov, de 18/07/2025). No mesmo mês começou a valer a nova regra
+    (Portaria MDS nº 1.084, de maio de 2025), em que quem entra fica no máximo 12 meses (Informe Bolsa Família nº 80).
+    Os dados mostram o mesmo pelo valor: das
     famílias que recebiam de R$ 200 a R$ 399 em junho, faixa de quem recebia metade do benefício pela regra de
     proteção, 27,4% saíram (551 mil), contra 3,4% na faixa de R$ 600 a R$ 799, e essa faixa sozinha respondeu por 43%
     das saídas do mês ([[fig:saidas]]).""")
