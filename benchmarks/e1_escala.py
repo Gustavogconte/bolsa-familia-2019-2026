@@ -78,19 +78,22 @@ def rotulo(fracao: float, escolhidos: list[dict], total_linhas: int) -> str:
 def tarefa_duckdb(escolhidos: list[dict]):
     import duckdb
     arquivos = [str(a) for m in escolhidos for a in sorted(Path(m["pasta"]).glob("*.parquet"))]
-    con = duckdb.connect()
-    con.execute("SET threads = 12; SET memory_limit = '4GB'; SET temp_directory = '/tmp/duckdb_tmp'")
     lista = ", ".join(f"'{a}'" for a in arquivos)
-    con.execute(f"CREATE OR REPLACE VIEW silver AS SELECT * FROM read_parquet([{lista}], hive_partitioning = true)")
 
     def rodar():
+        # Conexão nova a cada execução: na rodada de 01/12, com uma conexão só por tamanho, a memória da execução
+        # anterior ficava presa e as execuções 2 a 5 de 10% caíram sem memória em 1 s.
         import threading
+        con = duckdb.connect()
+        con.execute("SET threads = 12; SET memory_limit = '4GB'; SET temp_directory = '/tmp/duckdb_tmp'")
+        con.execute(f"CREATE VIEW silver AS SELECT * FROM read_parquet([{lista}], hive_partitioning = true)")
         relogio = threading.Timer(LIMITE_S, con.interrupt)  # o limite de 30 min do protocolo
         relogio.start()
         try:
             return len(con.execute(SQL).fetchall())
         finally:
             relogio.cancel()
+            con.close()
     return rodar
 
 

@@ -301,10 +301,13 @@ def fig16() -> Path | None:
             continue
         ax.plot(m["linhas_mi"], m["segundos"], color=cor, marker="o", markersize=6, label=tec)
         ultimo = m.iloc[-1]
-        ax.annotate(tec, (ultimo.linhas_mi, ultimo.segundos), xytext=(6, 0), textcoords="offset points",
-                    va="center", fontsize=9, color=TINTA_2)
-        falhas = r[(r.tecnologia == tec) & (r.status != "ok")].sort_values("linhas_mi")
-        if not falhas.empty:  # o primeiro tamanho sem resultado, marcado na altura do último ponto
+        acima = tec == "PySpark local"  # termina perto da linha do YARN: o nome vai acima e à esquerda do ponto
+        ax.annotate(tec, (ultimo.linhas_mi, ultimo.segundos), xytext=(-6, 9) if acima else (6, 0),
+                    textcoords="offset points", ha="right" if acima else "left", va="center", fontsize=9,
+                    color=TINTA_2)
+        tem_ok = r[(r.tecnologia == tec) & (r.status == "ok")]["linhas_mi"]
+        falhas = r[(r.tecnologia == tec) & (r.status != "ok") & ~r["linhas_mi"].isin(tem_ok)].sort_values("linhas_mi")
+        if not falhas.empty:  # o primeiro tamanho sem nenhuma execução que terminou, na altura do último ponto
             x = falhas["linhas_mi"].iloc[0]
             motivo = "passou de 30 min" if falhas["status"].iloc[0] == "limite" else "faltou memória"
             ax.scatter([x], [m["segundos"].iloc[-1]], marker="x", color=cor, s=60, zorder=4)
@@ -316,9 +319,13 @@ def fig16() -> Path | None:
     eixo_log(ax, "y")
     ax.grid(axis="x")
     ax.set_xlabel("milhões de linhas da silver (escala log)")
-    ax.set_ylabel("segundos (mediana de 4 execuções quentes, log)")
+    ax.set_ylabel("segundos (mediana das execuções quentes, log)")
     ax.legend(loc="upper left")
-    ax.set_title("E1. Tempo × tamanho: parcelas, valor e famílias por mês e UF")
+    maior = r["linhas_mi"].max()
+    if set(ok[ok.linhas_mi == maior].tecnologia) == {"PySpark no YARN"}:
+        ax.set_title("E1. Na base inteira, só o Spark no YARN terminou o agregado")
+    else:
+        ax.set_title("E1. Tempo conforme o tamanho: parcelas, valor e famílias por mês e UF")
     fig.tight_layout()
     return salvar(fig, "fig16_e1_tempo_tamanho")
 
@@ -566,7 +573,52 @@ def fig22() -> Path:
     fig.tight_layout()
     return salvar(fig, "fig22_arquitetura")
 
-TODAS = {f.__name__: f for f in [fig10, fig11, fig12, fig13, fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21, fig22]}
+
+def fig23() -> Path:
+    """Modelo dimensional da gold: a fato no meio e as cinco dimensões em volta (detalhes em docs/modelo_dimensional.md)."""
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 52)
+    ax.axis("off")
+    ax.grid(False)
+
+    def caixa(x, y, w, h, titulo, texto, cor=AZUL, fundo="#eef5fd"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", linewidth=1.4,
+                                    edgecolor=cor, facecolor=fundo, zorder=2))
+        ax.text(x + w / 2, y + h - 1.2, titulo, ha="center", va="top", fontsize=9.5, fontweight="bold", color=TINTA,
+                zorder=3)
+        ax.text(x + w / 2, y + h - 4.4, texto, ha="center", va="top", fontsize=8, color=TINTA_2, linespacing=1.4,
+                zorder=3)
+
+    def ligar(x0, y0, x1, y1, texto=None):
+        ax.plot([x0, x1], [y0, y1], color=EIXO, linewidth=1.3, zorder=1)
+        if texto:
+            ax.text((x0 + x1) / 2, (y0 + y1) / 2 + 1.2, texto, ha="center", va="bottom", fontsize=7.5,
+                    color=TINTA_2, zorder=3, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+
+    ligar(25.4, 43.5, 35.6, 33, "mês do\npagamento e\nde referência")
+    ligar(74.6, 43.5, 64.4, 33)
+    ligar(25.4, 18.5, 35.6, 20)
+    ligar(74.6, 18.5, 64.4, 20)
+    ligar(50, 9.9, 50, 13.6)
+    caixa(36, 14, 28, 23, "fato_pagamento (1,63 bi de linhas)",
+          "chaves das cinco dimensões\n(sk_tempo_pagamento, sk_tempo_referencia,\nsk_municipio, sk_programa,\n"
+          "sk_situacao, sk_faixa_valor)\n\nid_familia (dimensão degenerada)\nvalor e valor_real (aditivas)\n"
+          "meses_atraso (não aditiva)", cor=TINTA_2, fundo="#f5f5f5")
+    caixa(1, 37, 24, 13, "dim_tempo (105)", "sk_tempo\nano, mês, fase vigente\npiso do Auxílio Brasil\nIPCA e fator real")
+    caixa(75, 37, 24, 13, "dim_municipio (5.571)",
+          "sk_municipio\ncódigo IBGE e SIAFI, UF, região\nporte e população 2022\nrenda per capita 2022")
+    caixa(1, 13, 24, 11, "dim_programa (3)", "sk_programa\nprograma, lei, piso legal\ninício e fim")
+    caixa(75, 13, 24, 11, "dim_situacao (32)", "sk_situacao\nretroativo, chave repetida,\nvalor extremo, CPF e NIS ausentes")
+    caixa(38, 0.5, 24, 9, "dim_faixa_valor (9)", "sk_faixa_valor\nfaixa, valor mínimo e máximo")
+    ax.set_title("Esquema estrela da gold: uma parcela paga a uma família num mês", loc="left")
+    fig.tight_layout()
+    return salvar(fig, "fig23_modelo_estrela")
+
+
+TODAS = {f.__name__: f for f in [fig10, fig11, fig12, fig13, fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21, fig22,
+                                 fig23]}
 
 if __name__ == "__main__":
     for nome in sys.argv[1:] or TODAS:

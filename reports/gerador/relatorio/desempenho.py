@@ -11,7 +11,7 @@ FONTE_BENCH = "Fonte: Elaborado pelo autor (2026), a partir de benchmarks/result
 
 def br(x: float, casas: int = 1) -> str:
     if x != x:  # NaN: experimento ainda sem resultado
-        return "—"
+        return "-"
     return f"{x:,.{casas}f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
@@ -50,20 +50,20 @@ def tabela_comparacao(doc):
     leve_sp = med(q, "E10", "Spark SQL", "C01, cliente")
     fato = {t: [med(q, "E10", t, f"{c}, cliente") for c in ["C07", "C09", "C10"]] for t in ["Spark SQL", "Supabase", "MongoDB"]}
     faixa = {t: f"{br(min(v), 2)} a {br(max(v), 2)} s" for t, v in fato.items()}
-    carga_sb = (f"{br(copy_sem, 1)} s com COPY antes das chaves e índices; {br(copy_com, 0)} s depois deles"
+    carga_sb = (f"{br(copy_sem, 1)} s com COPY antes das chaves e índices e {br(copy_com, 0)} s depois deles"
                 if copy_sem == copy_sem else f"{br(copy_com, 0)} s com COPY, com chaves e índices")
     doc.tabela("Spark SQL, Supabase e MongoDB Atlas no projeto",
                ["", "Spark SQL (gold no HDFS)", "Supabase (PostgreSQL 17)", "MongoDB Atlas (M0)"],
                [["Papel", "processar a base inteira e guardar o data warehouse", "servir o painel com SQL",
                  "servir o painel com documentos"],
                 ["Modelo", "Parquet particionado, catálogo Hive", "esquema estrela com chaves estrangeiras",
-                 "documentos; UF e região na fato; $jsonSchema"],
+                 "documentos com UF e região dentro da fato, e $jsonSchema"],
                 ["Volume", "17,6 GB só na fato", "209 MB de 500 MB", "167 MB de dados e 32 MB de índices de 512 MB"],
-                ["Carga do recorte da fato (550 mil parcelas)", "—", carga_sb,
+                ["Carga do recorte da fato (550 mil parcelas)", "não se aplica", carga_sb,
                  f"{br(mongo, 0)} s com insert_many (o M0 limita a vazão)"],
                 ["Consulta em agregado (C01)", f"{br(leve_sp, 2)} s, quase tudo agendamento", ms(leve_sb), ms(leve_mg)],
                 ["Consultas na fato do recorte (C07, C09, C10)", faixa["Spark SQL"], faixa["Supabase"], faixa["MongoDB"]],
-                ["Índices", "não há; partições e estatísticas do Parquet", "B-tree, conferidos com EXPLAIN ANALYZE",
+                ["Índices", "não tem, usa as partições e as estatísticas do Parquet", "B-tree, conferidos com EXPLAIN ANALYZE",
                  "B-tree, conferidos com explain()"],
                 ["Agregado pronto", "tabela da gold", "visão materializada (REFRESH)", "coleção atualizada com $merge"]],
                [2000, 2300, 2300, 2300],
@@ -78,7 +78,9 @@ def escrever(doc):
     resultado e uma linha por execução em benchmarks/resultados.csv, com o tempo, o tempo no servidor ou no cluster, a
     memória máxima, a CPU, o tamanho em disco e, no Spark, as tarefas, a entrada e o shuffle lidos da API do Spark UI.
     Tudo rodou no mesmo PC, um experimento de cada vez: quando rodei a carga do MongoDB junto com o Spark, a máquina
-    virtual do Docker entrou no swap e o Spark ficou 40% mais lento, então refiz essas medidas. Para a rodada caber
+    virtual do Docker entrou no swap e o Spark ficou 40% mais lento, então refiz essas medidas. O Windows também
+    travou duas vezes sem memória durante o E2, com a máquina virtual em 12,7 GiB, então refiz o E2 e o E1 inteiros
+    com ela em 10,7 GiB (a coluna maquina do CSV registra isso). Para a rodada caber
     numa noite, os tamanhos de 50% e 100% do E1 rodaram 3 vezes, as cargas do MongoDB, que levam minutos cada, 2 ou 3
     vezes, e as gravações do E3 e do E6, que são preparo, uma vez só.""")
     escrever_spark(doc, r, q)
@@ -110,25 +112,45 @@ def escrever_spark(doc, r, q):
     def em(tec, mi):
         return t.loc[mi, tec] if tec in t and mi in t.index else NAN
 
-    falha_pd = e1[(e1.tecnologia == "pandas") & (e1.status != "ok")].sort_values("mi")
-    pd_txt = ""
-    if len(falha_pd):
-        f0 = falha_pd.iloc[0]
-        motivo = ("passou dos 5 GB de memória que dei a ele" if "5 GB" in f"{f0.erro} {f0.observacao}"
-                  or "Memory" in f"{f0.erro}" else f"terminou com {f0.status}")
-        pd_txt = (f"""O pandas, que carrega as colunas inteiras na memória antes de agrupar, {motivo} a partir de
-        {br(f0.mi, 0)} milhões de linhas ({f0.tamanho.split(' (')[0]} da silver).""")
-    limite_local = e1[(e1.tecnologia == "PySpark local") & (e1.status == "limite")].sort_values("mi")
-    local_txt = (f"""O Spark local passou dos 30 minutos com {br(limite_local.iloc[0].mi, 0)} milhões de
-        linhas.""" if len(limite_local) else f"""O Spark local, com os 12 núcleos numa JVM só, levou
-        {br(em('PySpark local', maior), 0)} segundos na base inteira.""")
+    s = situacao_e1(r)
+    textos = []
+    pdx = s.get("pandas", {})
+    if pdx.get("falha") == pdx.get("falha"):
+        textos.append(f"""O pandas, que carrega as colunas inteiras na memória antes de agrupar,
+        {"passou dos 5 GB que dei a ele" if pdx["motivo"] == "ficou sem memória" else pdx["motivo"]} a partir de
+        {br(pdx["falha"], 0)} milhões de linhas ({pdx["fracao_falha"]} da silver).""")
+    dk = s.get("DuckDB", {})
+    if dk.get("falha") == dk.get("falha"):
+        textos.append(f"""O DuckDB foi o mais rápido até {br(dk["maior_ok"], 0)} milhões de linhas
+        ({br(dk["t_maior_ok"], 0)} segundos, contra {br(em('PySpark no YARN', dk["maior_ok"]), 0)} do Spark no YARN) e
+        {dk["motivo"]} a partir de {dk["fracao_falha"]} da silver, com o limite de 4 GB, porque a contagem de
+        famílias distintas guarda cada par de mês, UF e NIS e isso não coube na memória.""")
+        for fr, n_ok, n in dk.get("parcial", []):
+            textos.append(f"""Com {fr} ele já fica no limite, terminou {n_ok} das {n} execuções e ficou sem memória
+            nas outras {n - n_ok} logo no começo, mesmo abrindo uma conexão nova em cada uma.""")
+    else:
+        textos.append(f"""Na base inteira o DuckDB levou {br(em('DuckDB', maior), 0)} segundos.""")
+    lc = s.get("PySpark local", {})
+    if lc.get("falha") == lc.get("falha"):
+        textos.append(f"""O Spark local fez {br(lc["maior_ok"], 0)} milhões de linhas em
+        {br(lc["t_maior_ok"], 0)} segundos e {lc["motivo"]} na base inteira, provavelmente porque as 12 tarefas
+        dividem os 4 GB de heap de uma JVM só (um terço de GB para cada), enquanto no YARN cada executor tem 1 GB para 2
+        tarefas.""")
+    else:
+        textos.append(f"""O Spark local, com os 12 núcleos numa JVM só, levou {br(em('PySpark local', maior), 0)}
+        segundos na base inteira.""")
+    yn = s.get("PySpark no YARN", {})
+    if yn.get("maior_ok") == maior:
+        metade = t.index[t.index < maior].max()
+        textos.append(f"""O Spark no YARN fez a base inteira em {br(yn["t_maior_ok"], 0)} segundos
+        ({br(yn["t_maior_ok"] / 60, 0)} minutos), e o tempo dele cresce em linha reta com o tamanho
+        ({br(em('PySpark no YARN', metade), 0)} segundos com metade).""")
     doc.p(f"""O E1 ({fig(doc)}) mede o mesmo agregado, parcelas, valor e famílias distintas por mês e UF, em quatro
     motores e em frações da silver de {br(menor, 1)} milhões a {br(maior / 1000, 2)} bilhão de linhas. Com um mês, o
     DuckDB responde em {br(em('DuckDB', menor), 1)} segundos, o pandas em {br(em('pandas', menor), 0)}, o Spark no YARN
     em {br(em('PySpark no YARN', menor), 0)} e o Spark local em {br(em('PySpark local', menor), 0)}: no Spark quase
-    tudo é subir a aplicação e agendar as tarefas. {pd_txt} Na base inteira o DuckDB levou
-    {br(em('DuckDB', maior), 0)} segundos e o Spark no YARN {br(em('PySpark no YARN', maior), 0)}. {local_txt}""")
-    doc.figura("fig16_e1_tempo_tamanho.png", "Tempo × tamanho dos dados: o mesmo agregado em quatro motores",
+    tudo é subir a aplicação e agendar as tarefas. {" ".join(textos)}""")
+    doc.figura("fig16_e1_tempo_tamanho.png", "Tempo conforme o tamanho dos dados, com o mesmo agregado em quatro motores",
                FONTE_BENCH, 0.85)
 
     # ---- E2: executores
@@ -162,11 +184,11 @@ def escrever_spark(doc, r, q):
         Parquet com zstd e {br(tam.get('ORC zstd', NAN), 0)} MB em ORC com zstd. Ler e agregar leva
         {br(tl.get('CSV', NAN), 0)} segundos no CSV e {br(tl.get('Parquet zstd', NAN), 0)} no Parquet zstd: o formato
         colunar lê só as colunas da consulta, já tipadas, e o CSV obriga a ler e converter todas. O gzip encolhe o CSV
-        e a leitura cai para {br(tl.get('CSV gzip', NAN), 0)} segundos, porque aqui o gargalo é o disco; como o gzip
+        e a leitura cai para {br(tl.get('CSV gzip', NAN), 0)} segundos, porque aqui o gargalo é o disco. Como o gzip
         não se divide, cada arquivo vira uma tarefa ({br(tarefas.get('CSV gzip', NAN), 0)}, contra
         {br(tarefas.get('CSV', NAN), 0)} no CSV puro), o que não pesou porque a gravação gerou 24 arquivos, mas um
         arquivo grande seria lido por um núcleo só. Entre os colunares, o {mais_rapido} leu mais rápido
-        ({br(colunares.min(), 0)} segundos) e o Parquet zstd é o menor; fiquei com o Parquet zstd na silver e na gold,
+        ({br(colunares.min(), 0)} segundos) e o Parquet zstd é o menor. Fiquei com o Parquet zstd na silver e na gold,
         porque o DuckDB e o pandas também o leem direto.""")
         doc.figura("fig18_e3_formatos.png", "Formatos de arquivo: espaço, gravação e leitura", FONTE_BENCH, 0.95)
 
@@ -182,7 +204,7 @@ def escrever_spark(doc, r, q):
         inferSchema numa amostra de 10%. A inferência lê os arquivos uma vez a mais só para descobrir os tipos
         ({br(v4('CSV, inferSchema', 'mb') / 1024, 1)} GB lidos, contra
         {br(v4('CSV, schema explícito (StructType)', 'mb') / 1024, 1)} GB), e a amostra não diminui essa leitura,
-        só o trabalho de deduzir os tipos. As execuções quentes leem os CSV do cache de páginas do sistema; a primeira,
+        só o trabalho de deduzir os tipos. As execuções quentes leem os CSV do cache de páginas do sistema, e a primeira,
         fria, levou {br(fria4.loc['CSV, schema explícito (StructType)', 'segundos'], 0)} segundos. No Parquet da bronze
         o schema vem do rodapé dos arquivos e a mesma contagem leva {br(v4('Parquet, schema do rodapé'), 0)} segundos,
         lendo {br(v4('Parquet, schema do rodapé', 'mb'), 0)} MB, contra 4,7 GB dos CSV.""")
@@ -218,7 +240,7 @@ def escrever_spark(doc, r, q):
         linhas e por página, o que deixa o filtro pular as páginas dos outros meses. Filtrar uma UF em todos os meses
         não aproveita nem a partição nem essas estatísticas e lê mais de 2 GB nas duas ({br(v6(uf, p_), 0)} e
         {br(v6(uf, s_), 0)} segundos, com muita variação na cópia), e somar tudo por ano leva {ano_txt}. Neste volume,
-        o formato já poupa quase toda a leitura que a partição pouparia, e o tempo que sobra é de agendamento; a
+        o formato já poupa quase toda a leitura que a partição pouparia, e o tempo que sobra é de agendamento. A
         partição por mês vale pelo que organiza, já que gravar ou refazer um mês é trocar uma pasta sem tocar nas
         outras.""")
 
@@ -239,20 +261,20 @@ def escrever_spark(doc, r, q):
             g = t7.loc[c, "gold"] if c in t7.index else NAN
             s_ = t7.loc[c, "silver"] if c in t7.index and "silver" in t7 else NAN
             silver_txt = "mais de 30 min" if f"{c} na silver" in no_limite else tempo(s_)
-            return f"{c}, {tempo(g)} na gold e {silver_txt} na silver"
+            return f"{c} ({tempo(g)} na gold e {silver_txt} na silver)"
         c09g, c09s = t7.loc["C09", "gold"], t7.loc["C09", "silver"]
         c10g, c10s = t7.loc["C10", "gold"], t7.loc["C10", "silver"]
         c10_txt = ("a silver ganha" if c10s < c10g else "a gold ganha por pouco")
         doc.p(f"""No E7, cinco consultas rodaram na silver e na gold, e as quatro que terminaram nas duas deram o mesmo
-        resultado, comparado célula a célula: {"; ".join(par(c) for c in ["C01", "C02", "C07", "C09", "C10"])}. Onde a gold tem um agregado pronto,
+        resultado, comparado célula a célula: {", ".join(par(c) for c in ["C01", "C02", "C07", "C09"])} e {par("C10")}. Onde a gold tem um agregado pronto,
         a diferença é enorme: na C01 e na C02 ela lê umas poucas linhas, e a silver varre 1,6 bilhão. Nas que leem a
         fato, as duas ficam perto. A C07, dois meses agrupados por família, leva o mesmo tempo. A C09 é mais rápida na
         gold ({tempo(c09g)} contra {tempo(c09s)}) porque os totais e as famílias de cada mês vêm do agregado, e só a
-        parte por família lê a fato; na silver, ela ainda conta famílias distintas mês a mês. Na C10, que soma a fato
+        parte por família lê a fato, enquanto na silver ela ainda conta famílias distintas mês a mês. Na C10, que soma a fato
         inteira, {c10_txt} ({tempo(c10s)} contra {tempo(c10g)}), e a gold lê mais bytes
         ({br(mb7.loc['C10', 'gold'] / 1024, 1)} GB contra {br(mb7.loc['C10', 'silver'] / 1024, 1)} GB). Em julho de
         2025, por exemplo, a fato tem 205 MB contra 129 MB da silver, e quase toda a diferença é o id_familia, um hash de
-        64 bits que não comprime (8 bytes por linha, contra 2,3 do NIS na silver); a chave do município também ocupa
+        64 bits que não comprime (8 bytes por linha, contra 2,3 do NIS na silver), e a chave do município também ocupa
         mais que a sigla da UF. A gold ganha onde o trabalho já foi feito, nos agregados, e não na leitura da fato.""")
 
     # ---- E8
@@ -335,7 +357,7 @@ def escrever_servico(doc, r, q):
     agregados o Supabase responde de {br(min(razao_agg), 0)} a {br(max(razao_agg), 0)} vezes mais rápido que o Spark, e
     nas que leem a fato, de {br(min(razao_fato), 0)} a {br(max(razao_fato), 0)} vezes: para o painel servem os bancos,
     e o Spark fica com o processamento da base inteira, que nos planos grátis nem caberia.""")
-    doc.figura("fig19_e10_bancos.png", "As 10 consultas no recorte: Spark SQL × Supabase × MongoDB", FONTE_BENCH, 0.95)
+    doc.figura("fig19_e10_bancos.png", "As 10 consultas no recorte, no Spark SQL, no Supabase e no MongoDB", FONTE_BENCH, 0.95)
 
     e11 = q[q.experimento == "E11"].copy()
     e11["c"] = e11.variacao.str.slice(0, 3)
@@ -367,37 +389,131 @@ def escrever_servico(doc, r, q):
     ({br(merge, 1)} s para atualizar). É o mesmo princípio da gold: calcular uma vez e consultar muitas.""")
 
 
+def situacao_e1(r) -> dict:
+    """Para cada motor do E1: o maior tamanho que terminou, a mediana nele e o primeiro tamanho que falhou."""
+    e1 = r[r.experimento == "E1"].copy()
+    e1["mi"] = linhas_mi(e1["tamanho"])
+    quentes = e1[(e1.status == "ok") & (e1.fria.astype(str).str.lower() == "false")]
+    saida = {}
+    for tec, g in e1.groupby("tecnologia"):
+        ok = g[g.status == "ok"]
+        maior_ok = ok["mi"].max() if len(ok) else NAN
+        ruins = g[(g.status != "ok") & ~g["mi"].isin(ok["mi"])].sort_values("mi")
+        falha, motivo = NAN, ""
+        if len(ruins):
+            f0 = ruins.iloc[0]
+            falha = f0.mi
+            texto = f"{f0.erro} {f0.observacao}"
+            motivo = "passou dos 30 minutos" if f0.status == "limite" else (
+                "ficou sem memória" if ("emória" in texto or "Memory" in texto) else "falhou")
+        t = quentes[(quentes.tecnologia == tec) & (quentes.mi == maior_ok)]["segundos"].median()
+        # tamanhos em que parte das execuções terminou e parte falhou: (fração, quantas ok, quantas no total)
+        parcial = [(t_.split(" (")[0], int((h.status == "ok").sum()), len(h))
+                   for t_, h in g.groupby("tamanho", sort=False) if 0 < (h.status == "ok").sum() < len(h)]
+        saida[tec] = {"maior_ok": maior_ok, "t_maior_ok": t, "falha": falha, "motivo": motivo, "parcial": parcial,
+                      "fracao_falha": (ruins.iloc[0].tamanho.split(" (")[0] if len(ruins) else "")}
+    saida["_total"] = e1["mi"].max()
+    return saida
+
+
+def resumo(doc):
+    r, q = dados()
+    s = situacao_e1(r)
+    total = s["_total"]
+    so_yarn = all(s.get(t, {}).get("maior_ok", NAN) < total for t in ["pandas", "DuckDB", "PySpark local"])
+    duck = s.get("DuckDB", {})
+    yarn = s.get("PySpark no YARN", {})
+    copy_com = med(q, "E9", "Supabase", "COPY")
+    mg10 = med(q, "E9", "MongoDB", "insert_many, lotes de 10.000")
+    rede = med(q, "E10", "Supabase", "latência (SELECT 1)")
+    doc.h1("Resumo")
+    doc.p("""O objetivo foi acompanhar as famílias atendidas e os valores pagos pelo Bolsa Família, pelo Auxílio Brasil
+    e pelo Novo Bolsa Família em cada município, de janeiro de 2019 a setembro de 2026, com os pagamentos do Portal da
+    Transparência (94 arquivos mensais e 1,65 bilhão de linhas) e a população, a renda e a pobreza do IBGE. Na Parte 2
+    levei a base para um cluster Hadoop e Spark em Docker Compose, organizando os dados em camadas (bronze no HDFS,
+    silver em Parquet particionado por ano e mês e gold em esquema estrela), publiquei um recorte da gold no Supabase
+    e no MongoDB Atlas e montei um painel em Streamlit que lê os dois bancos. Com isso fiz doze experimentos,
+    comparando os motores, os formatos de arquivo, as técnicas do Spark e os dois bancos.""")
+    if so_yarn:
+        proc = (f"""Sobre o processamento distribuído, numa máquina só o DuckDB é o mais rápido enquanto o dado cabe na
+        memória ({br(duck.get('t_maior_ok', NAN), 0)} segundos com {br(duck.get('maior_ok', NAN), 0)} milhões de
+        linhas), mas na base inteira só o Spark no YARN terminou o agregado, em
+        {br(yarn.get('t_maior_ok', NAN) / 60, 0)} minutos, então o Spark vale a pena para montar a silver e a gold, e
+        para consultar o que mais pesa é ter o agregado pronto.""")
+    else:
+        proc = (f"""Sobre o processamento distribuído, numa máquina só o DuckDB fez a base inteira em
+        {br(duck.get('t_maior_ok', NAN), 0)} segundos e o Spark no YARN em {br(yarn.get('t_maior_ok', NAN), 0)}, então
+        num PC o Spark não compensa pela velocidade, e sim por terminar o que não cabe na memória.""")
+    doc.p(f"""Ficaram três conclusões principais. {proc} Sobre o armazenamento, o modelo relacional serviu melhor ao
+    consumo analítico, porque o Supabase carregou o recorte da fato em {br(copy_com, 0)} segundos, contra
+    {br(mg10 / 60, 0)} minutos do MongoDB no plano gratuito, e respondeu mais rápido às consultas sobre a fato,
+    enquanto nos agregados os dois levam praticamente o tempo da rede ({ms(rede)}). Sobre o programa, corrigido pela
+    inflação o Novo Bolsa Família paga 2,7 vezes o que o Bolsa Família pagava, a saída de 1,27 milhão de famílias em
+    julho de 2025 veio da Regra de Proteção e a base do Portal subestima os valores do Auxílio Brasil em até 48%.""")
+
+
 def conclusao(doc):
     r, q = dados()
+    s = situacao_e1(r)
+    total = s["_total"]
     sp_fato = med(q, "E12", "Spark SQL", "C10 na fato, cliente")
     sp_agg = med(q, "E12", "Spark SQL", "C10 no agregado, cliente")
-    e1 = q[q.experimento == "E1"].copy()
-    e1["mi"] = linhas_mi(e1["tamanho"])
-    maior = e1["mi"].max()
-    t1 = e1[e1.mi == maior].groupby("tecnologia")["segundos"].median()
-    duck, yarn = t1.get("DuckDB", NAN), t1.get("PySpark no YARN", NAN)
+    c01_silver = med(q, "E7", "PySpark no YARN", "C01 na silver")
+    c01_gold = med(q, "E7", "PySpark no YARN", "C01 na gold")
     leve = med(q, "E10", "Supabase", "C01, cliente")
-    doc.h1("Conclusão")
-    doc.p(f"""A Parte 2 levou a base inteira, 1,65 bilhão de linhas, por um caminho que pode ser refeito e conferido
-    em cada etapa: a bronze no HDFS com as linhas conferidas contra a origem, a silver em PySpark com as 18 contagens de
-    cada mês batendo com a Parte 1, a gold em esquema estrela com o agregado de município e mês igual ao da Parte 1, e a
-    camada de serviço em dois bancos que dão o mesmo resultado que o Spark nas 10 consultas. O caminho também achou um
-    erro da Parte 1, que estava escondido na ordem das colunas de um UNION ALL, e mostrou que a base do Portal não traz
-    o benefício extraordinário do Auxílio Brasil.""")
-    doc.p(f"""Os experimentos dizem onde cada ferramenta vale a pena neste tamanho de dado. Numa máquina só, o DuckDB
-    fez o agregado da base inteira em {br(duck, 0)} segundos, e o Spark no YARN em {br(yarn, 0)}; o Spark se paga
-    quando os dados e o processamento não cabem numa máquina, que é a situação para a qual ele existe e que um PC com
-    dois workers só simula. Dentro do Spark, as maiores economias vieram de não fazer trabalho à toa: o agregado pronto
-    levou a C10 de {br(sp_fato, 0)} para {br(sp_agg, 0)} segundos, o broadcast evita embaralhar a silver nas junções
-    com as dimensões, e o Parquet com zstd lê na metade do tempo do CSV e pula, pelas estatísticas, o que o filtro não
-    pede, a ponto de a partição por mês não mudar o tempo de um filtro de mês. Na camada de serviço, os bancos
-    grátis respondem ao painel em dezenas de milissegundos ({ms(leve)} numa consulta sobre agregado no Supabase), o
-    PostgreSQL carrega e consulta a fato mais rápido que o MongoDB no plano gratuito, e o índice certo é o que separa
-    uma consulta de 10 segundos de outra de meio segundo no MongoDB.""")
-    doc.p("""Das perguntas, ficam quatro respostas: corrigido pela inflação, o Novo Bolsa Família paga 2,7 vezes o que
-    o Bolsa Família pagava, e não 3,5; a saída de 1,27 milhão de famílias em julho de 2025 veio da Regra de Proteção e
-    se concentra em quem recebia metade do benefício; por pobre, Sul e Nordeste têm a mesma cobertura, e a diferença
-    entre eles é de quantos pobres cada um tem; e os valores do Auxílio Brasil na base do Portal estão subestimados em
-    até 48%. Com mais tempo, eu levaria para a camada de serviço uma fração maior da fato (o recorte ocupa pouco dos
-    dois bancos), daria mais memória por executor para gravar um arquivo por mês sem perder tarefas e acrescentaria os
-    dados do CadÚnico, quando a API voltar, para separar a cobertura por perfil das famílias.""")
+    rede = med(q, "E10", "Supabase", "latência (SELECT 1)")
+    copy_com = med(q, "E9", "Supabase", "COPY")
+    mg10 = med(q, "E9", "MongoDB", "insert_many, lotes de 10.000")
+    fato_sb = [med(q, "E10", "Supabase", f"{c}, cliente") for c in ["C07", "C09", "C10"]]
+    fato_mg = [med(q, "E10", "MongoDB", f"{c}, cliente") for c in ["C07", "C09", "C10"]]
+    e2 = q[q.experimento == "E2"].copy()
+    e2["n"] = e2.variacao.str.extract(r"^(\d+)")[0].astype(float)
+    t2 = e2.groupby("n")["segundos"].median()
+    sp2 = t2.iloc[0] / t2.iloc[-1] if len(t2) >= 2 else NAN
+    duck, yarn, local = s.get("DuckDB", {}), s.get("PySpark no YARN", {}), s.get("PySpark local", {})
+    pdx = s.get("pandas", {})
+
+    doc.h1("Discussão")
+    doc.p("""A Parte 2 levou a base inteira, 1,65 bilhão de linhas, por um caminho que pode ser refeito e conferido
+    em cada etapa, com a bronze no HDFS conferida linha a linha contra a origem, a silver em PySpark com as 18
+    contagens de cada mês batendo com a Parte 1, a gold em esquema estrela com o agregado de município e mês igual ao
+    da Parte 1 e a camada de serviço em dois bancos que dão o mesmo resultado que o Spark nas 10 consultas. No caminho
+    também achei um erro da Parte 1, que estava escondido na ordem das colunas de um UNION ALL, e descobri que a base
+    do Portal não traz o benefício extraordinário do Auxílio Brasil.""")
+
+    falhas = []
+    for nome, d in [("o pandas", pdx), ("o DuckDB", duck), ("o Spark local", local)]:
+        if d and d.get("falha") == d.get("falha"):
+            falhas.append(f"{nome} em {d['fracao_falha']}")
+    if yarn.get("maior_ok", NAN) == total and falhas:
+        quem = ", ".join(falhas[:-1]) + (" e " if len(falhas) > 1 else "") + falhas[-1]
+        dist = (f"""Na base inteira, com a memória que dei a cada motor neste PC (5 GB para o pandas, 4 GB para o
+        DuckDB e para o Spark local e quatro executores de 1 GB no YARN), só o Spark no YARN terminou, em
+        {br(yarn['t_maior_ok'] / 60, 0)} minutos, e pararam sem memória {quem} da silver. Contar famílias distintas
+        por mês e UF obriga a guardar cada par de mês, UF e família, e o Spark no YARN, que divide esse trabalho entre
+        executores com memória própria e grava o shuffle no disco, foi o único que chegou ao fim.""")
+    else:
+        dist = (f"""Na base inteira o DuckDB levou {br(duck.get('t_maior_ok', NAN), 0)} segundos e o Spark no YARN
+        {br(yarn.get('t_maior_ok', NAN), 0)}.""")
+    doc.p(f"""Para esta base e estas consultas, vale a pena usar processamento distribuído quando o dado não cabe
+    numa máquina. Até {br(duck.get('maior_ok', NAN), 0)} milhões de linhas o DuckDB é o mais rápido, sem cluster para
+    subir nem manter, e é o que eu usaria para explorar a silver ou a gold de um período. {dist} O custo do Spark
+    distribuído é montar e manter o cluster, pagar alguns segundos de agendamento em cada consulta pequena e, num PC
+    com dois workers, ganhar pouco com mais executores ({br(sp2, 1)} vezes com quatro, no E2). Já o benefício é
+    terminar o que não cabe na memória e usar o mesmo código quando a base crescer, então recomendo o Spark para
+    montar a silver e a gold, que tocam a base inteira, e as tabelas agregadas para consultar.""")
+    if leve - rede < 0.005:
+        agregado_txt = f"em cerca de {ms(leve)}, que é praticamente o tempo de ida e volta na rede"
+    else:
+        agregado_txt = f"em {ms(leve)}, dos quais {ms(rede)} são a ida e volta na rede"
+    doc.p(f"""O data warehouse foi a decisão que mais compensou, porque a C01 levou {br(c01_gold, 1)} segundo na gold
+    contra {br(c01_silver / 60, 0)} minutos na silver e o agregado pronto levou a C10 de {br(sp_fato, 0)} para
+    {br(sp_agg, 0)} segundos, e o custo é só gravar e manter as tabelas agregadas, que ocupam pouco perto da fato.
+    Entre os bancos, o relacional serviu melhor ao consumo analítico. O Supabase carregou o recorte em
+    {br(copy_com, 0)} segundos com COPY, contra {br(mg10 / 60, 0)} minutos do MongoDB com insert_many, respondeu às
+    consultas sobre a fato em {br(min(fato_sb), 2)} a {br(max(fato_sb), 2)} segundo, contra {br(min(fato_mg), 2)} a
+    {br(max(fato_mg), 2)} no MongoDB, e as 10 consultas ficaram em SQL quase igual ao do Spark. Nos agregados os dois
+    respondem ao painel {agregado_txt}, então para o painel tanto faz o banco. O MongoDB deu mais trabalho (pipelines
+    de agregação e $merge para atualizar o agregado) e depende do índice certo, que separa uma consulta de 10
+    segundos de outra de meio segundo, e o Supabase pausa o projeto depois de 7 dias sem uso. Os dois couberam de
+    graça com esse recorte.""")

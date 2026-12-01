@@ -152,19 +152,19 @@ de `benchmarks/resultados.csv`); tempo de cada consulta e fonte na tela; `st.cac
 
 ## Checklist da entrega
 
-- [ ] `docker-compose.yml` e configuração do cluster documentada (nós, memória, núcleos, versões)
+- [x] `docker-compose.yml` e configuração do cluster documentada (nós, memória, núcleos, versões)
 - [x] bronze no HDFS e `hdfs fsck` registrado
-- [ ] silver em Parquet particionado, validada contra a Parte 1, com `explain()` e Spark UI analisados
+- [x] silver em Parquet particionado, validada contra a Parte 1, com `explain()` e Spark UI analisados
 - [x] gold: diagrama, dicionário, catálogo, 3 ou mais agregados e 10 consultas
 - [x] `supabase/schema.sql`, `supabase/consultas.sql`, EXPLAIN ANALYZE em 3 consultas, usuário só leitura, tamanhos
 - [x] `mongodb/pipelines.py` com 6 ou mais pipelines, índices verificados com `explain()`, `db.stats()`
-- [ ] tabela comparando Spark SQL, Supabase e MongoDB
-- [ ] `benchmarks/resultados.csv` e gráficos
-- [ ] 6 ou mais visualizações analíticas (com mapa e uma interativa) e 4 ou mais de desempenho
+- [x] tabela comparando Spark SQL, Supabase e MongoDB
+- [x] `benchmarks/resultados.csv` e gráficos
+- [x] 6 ou mais visualizações analíticas (com mapa e uma interativa) e 4 ou mais de desempenho
 - [x] painel publicado e `app/requirements.txt`
 - [ ] notebooks 01–06 executados e Parte 1 revisada
 - [x] `.env.example` e README com o passo a passo
-- [ ] relatório integrado (até 20 páginas) e slides de 15 minutos
+- [x] relatório integrado (até 20 páginas) e slides de 15 minutos
 
 ## Andamento
 
@@ -332,10 +332,27 @@ condição, seguido do E1 (`noite6.sh`); as linhas do E2 com 13 GB ficaram em `b
 executores: 535 e ~330 s). Os outros experimentos rodaram com 13 GB; o E1 e o E2 são comparações internas, que não
 dependem disso.
 
+**01/12, noite: E2 e E1 completos, relatório e slides fechados.** Com a VM em 11 GB a rodada `noite6.sh` terminou
+às 18h58 sem cair. E2 (25% da silver, mediana das quentes): 524 s com 1 executor, 307 com 2, 261 com 3 e 229 com 4,
+speedup de 2,3 vezes (57% de eficiência). E1: só o Spark no YARN fez a base inteira (1.077 s, 18 min, e 479 s com
+metade). O pandas passou dos 5 GB a partir de 5%, o Spark local ficou sem memória (heap de 4 GB para 12 tarefas) em
+100% depois de fazer 50% em 516 s, e o DuckDB, com `memory_limit` de 4 GB, foi o mais rápido até 25% (143 s contra 238
+s do YARN), mas caiu sem memória em 50% e 100% e em 3 das 5 execuções de 10%. Como na primeira rodada as execuções 2 a
+5 de 10% tinham caído em 1 s, refiz só o DuckDB (`noite7.sh`) abrindo uma conexão nova a cada execução, e o resultado
+se repetiu (2 de 5 em 10%), então é o limite de memória mesmo, e não a conexão. As linhas antigas do DuckDB ficaram em
+`benchmarks/_tmp/e1_duckdb_conexao_unica.csv`, e a coluna `maquina` das linhas do E1 e do E2 diz 10,7 GiB.
+
+O relatório passou a sair do modelo das atividades (`reports/modelo_relatorio.docx`, com a disciplina preenchida pelo
+gerador) e ganhou Resumo, Discussão (quando vale o processamento distribuído e qual banco serve melhor),
+Limitações e trabalhos futuros, Referências, o diagrama da estrela (fig23) e a captura do painel. O texto do
+relatório, dos slides e dos notebooks foi revisado no estilo de escrita do usuário (sem ponto e vírgula, travessão e
+negrito no meio do texto, sem citar o enunciado). O relatório ficou com 20 páginas e os slides com 15.
+
 ## Para continuar no PC
 
 1. Instalar o Docker Desktop (com WSL 2) e o Git.
-2. Criar `C:\Users\<usuário>\.wslconfig` com `[wsl2]`, `memory=13GB` e `processors=12`, e rodar `wsl --shutdown`.
+2. Criar `C:\Users\<usuário>\.wslconfig` com `[wsl2]`, `memory=11GB` e `processors=12`, e rodar `wsl --shutdown`
+   (com 13 GB o Windows travou duas vezes sem memória durante os experimentos).
 3. Copiar a pasta do projeto do pendrive (com `data/`) e atualizar o código com `git pull` na branch `parte2`.
 4. Usar o `.env` que veio no pendrive (o sal do `id_familia` tem de ser o mesmo) e trocar o perfil do cluster para o
    do PC (bloco comentado no `.env.example`).

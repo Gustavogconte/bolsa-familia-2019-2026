@@ -9,16 +9,16 @@ INTRO = """
 # Desempenho e visualizações
 
 Nesse notebook estão os 12 experimentos de desempenho da Parte 2 e as visualizações analíticas novas. Os experimentos
-rodaram com os scripts de `benchmarks/` e gravaram uma linha por execução em `benchmarks/resultados.csv`; aqui eu leio
+rodaram com os scripts de `benchmarks/` e gravaram uma linha por execução em `benchmarks/resultados.csv`, e aqui eu leio
 esse arquivo, resumo cada experimento e mostro as figuras (geradas por `src/figuras_parte2.py`, que também salva em
 `reports/figuras/`).
 
 Protocolo: 5 execuções por configuração, a primeira fria (analisada à parte), mediana e desvio-padrão das outras
-quatro, limite de 30 minutos por execução e falhas registradas como resultado. Exceções, para a rodada caber numa
-noite: no E1 os tamanhos de 50% e 100% rodaram 3 vezes e uma tecnologia que passou dos 30 minutos não rodou os
-tamanhos maiores; no E9 do MongoDB, em que cada carga levou minutos no plano grátis, foram 2 ou 3 execuções; a
-gravação de cada formato no E3 e a cópia sem partição do E6 foram medidas uma vez. Todas as medidas são do mesmo PC
-(Ryzen 5 5600, 6 núcleos e 12 threads, 16 GB; Docker com 12 CPUs e 12,7 GiB).
+quatro, limite de 30 minutos por execução e falhas registradas como resultado. Para a rodada caber numa noite, no E1
+os tamanhos de 50% e 100% rodaram 3 vezes, no E9 do MongoDB, em que cada carga levou minutos no plano grátis, foram 2
+ou 3 execuções, e a gravação de cada formato no E3 e a cópia sem partição do E6 foram medidas uma vez. Todas as
+medidas são do mesmo PC (Ryzen 5 5600, 6 núcleos e 12 threads e 16 GB), com o Docker em 12 CPUs e 12,7 GiB, e 10,7 GiB
+no E1 e no E2.
 """
 
 RESUMO = """
@@ -99,11 +99,11 @@ publicado (https://bolsa-familia-2019-2026.streamlit.app) tem as outras versões
 FECHO = """
 ## O que fica
 
-Os experimentos dizem onde cada tecnologia vale a pena neste projeto. Numa máquina só, o DuckDB é o mais rápido e o
-pandas para quando os dados não cabem na memória; o Spark paga dezenas de segundos para subir e agendar, mas é o que
-distribui o trabalho, e no cluster as maiores economias vêm de não fazer trabalho à toa: agregados prontos, broadcast
-das dimensões e Parquet com zstd, que pula pelas estatísticas o que o filtro não pede (a ponto de a partição por mês
-não mudar o tempo de um filtro de mês). Na camada de serviço, os bancos grátis respondem ao painel em dezenas de
-milissegundos nos agregados, com índices onde a consulta filtra a fato e um agregado pronto (visão materializada ou
+Os experimentos dizem onde cada tecnologia vale a pena neste projeto. Numa máquina só, o DuckDB é o mais rápido
+enquanto o dado cabe na memória, mas na base inteira só o Spark no YARN terminou o agregado, e o pandas, o DuckDB e o
+Spark local ficaram sem memória pelo caminho. Dentro do Spark, as maiores economias vêm de não refazer trabalho, com
+os agregados prontos, o broadcast das dimensões e o Parquet com zstd, que pula pelas estatísticas o que o filtro não
+pede (a ponto de a partição por mês não mudar o tempo de um filtro de mês). Na camada de serviço, os bancos grátis
+respondem ao painel em dezenas de milissegundos nos agregados, com índices onde a consulta filtra a fato e um agregado pronto (visão materializada ou
 coleção com `$merge`) para a consulta mais pesada.
 """

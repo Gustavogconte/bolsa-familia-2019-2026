@@ -14,7 +14,7 @@ md("""
 
 Nesse notebook está a camada de serviço da Parte 2: a gold do data warehouse copiada para dois bancos na nuvem, o
 Supabase (PostgreSQL 17) e o MongoDB Atlas (cluster M0), os dois em São Paulo. Os agregados e as dimensões vão
-inteiros; da tabela fato vai um recorte de 1 família em 3.000, sorteada pelo hash do `id_familia` (550.294 parcelas
+inteiros, e da tabela fato vai um recorte de 1 família em 3.000, sorteada pelo hash do `id_familia` (550.294 parcelas
 de 10.846 famílias, em todas as UFs e nos 93 meses), porque os planos grátis têm 500 MB (Supabase) e 512 MB (M0). O
 NIS nunca sai do cluster: na fato ele já é o `id_familia`, um hash com sal.
 
@@ -94,7 +94,7 @@ md("""
 ## 2. Usuários só leitura
 
 O painel conecta com o usuário `painel` nos dois bancos. No Supabase ele só tem `SELECT` no esquema `dw`, as
-transações dele são só leitura e cada consulta tem 30 s de limite; no Atlas ele tem o papel `readAnyDatabase`. Uma
+transações dele são só leitura e cada consulta tem 30 s de limite, e no Atlas ele tem o papel `readAnyDatabase`. Uma
 tentativa de escrita falha nos dois:
 """)
 
@@ -186,7 +186,7 @@ print("\\n".join(l for l in plano.splitlines() if re.search(r"Scan|Join|Aggregat
 
 md("""
 No MongoDB, o `explain("executionStats")` mostra o mesmo: a C09 entra na fato por um `$lookup` correlacionado (um
-por mês do Auxílio Brasil), e cada um usa o índice `ix_fato_ano_mes`; a C07 usa o `ix_fato_familia`; e a C10, que
+por mês do Auxílio Brasil), e cada um usa o índice `ix_fato_ano_mes`. Já a C07 usa o `ix_fato_familia`, e a C10, que
 agrega a fato inteira, lê a coleção toda (COLLSCAN), como deve.
 """)
 
@@ -208,18 +208,18 @@ md("""
 | | Spark SQL (gold no HDFS) | Supabase (PostgreSQL 17) | MongoDB Atlas (M0) |
 |---|---|---|---|
 | Papel no projeto | processamento e data warehouse da base inteira (1,63 bilhão de parcelas) | serviço do painel: SQL, junções e visões | serviço do painel: documentos e pipelines |
-| Modelo | tabelas Parquet particionadas, catálogo Hive | relacional, esquema estrela com chaves estrangeiras | documentos; UF e região dentro da fato; `$jsonSchema` |
+| Modelo | tabelas Parquet particionadas, catálogo Hive | relacional, esquema estrela com chaves estrangeiras | documentos com UF e região dentro da fato, e `$jsonSchema` |
 | Linguagem | Spark SQL | SQL (quase o mesmo do Spark) | pipelines de agregação (`$group`, `$lookup`, `$facet`, `$setWindowFields`) |
 | Volume | 17,6 GB só na fato | 209 MB dos 500 MB grátis | 167 MB de dados e 32 MB de índices dos 512 MB |
-| Carga do recorte da fato | — | 15 s com `COPY` antes das chaves e índices; 55 s depois deles | 5 a 7 min com `insert_many` em lotes de 10 mil (o M0 limita a vazão) |
+| Carga do recorte da fato | não se aplica | 15 s com `COPY` antes das chaves e índices e 55 s depois deles | 5 a 7 min com `insert_many` em lotes de 10 mil (o M0 limita a vazão) |
 | Consulta leve (agregados) | 0,26 a 1,2 s (agendamento dos jobs) | 22 a 25 ms, praticamente a ida e volta da rede | 22 a 34 ms |
 | Consulta na fato do recorte (C04, C07, C09, C10) | 0,4 a 0,9 s | 0,03 a 0,31 s | 0,5 a 0,9 s |
-| Índices | não há; partição por ano/mês e estatísticas do Parquet | B-tree, conferidos com `EXPLAIN ANALYZE` | B-tree, conferidos com `explain()` |
+| Índices | não tem, usa a partição por ano e mês e as estatísticas do Parquet | B-tree, conferidos com `EXPLAIN ANALYZE` | B-tree, conferidos com `explain()` |
 | Agregado pronto | tabelas da gold | visão materializada (`REFRESH`) | coleção atualizada com `$merge` |
 
-Os números de tempo vêm do experimento E10 (mediana de 4 execuções quentes; detalhes no notebook 06). Para o painel, os
-dois bancos respondem bem abaixo de um segundo; o Spark fica para o processamento pesado, onde os bancos grátis nem
-caberiam.
+Os números de tempo vêm do experimento E10 (mediana de 4 execuções quentes, com os detalhes no notebook 06). Para o
+painel, os dois bancos respondem bem abaixo de um segundo, e o Spark fica para o processamento pesado, onde os bancos
+grátis nem caberiam.
 """)
 
 code("""

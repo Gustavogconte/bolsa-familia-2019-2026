@@ -16,7 +16,7 @@ docker compose exec jupyter python reports/gerador/notebooks/nb06.py        # no
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/06_desempenho_visualizacoes.ipynb
 ```
 
-O relatório parte de `reports/relatorio_etapa1.docx` e mantém o cabeçalho da UTFPR, a tabela de identificação, os
-estilos e o rodapé; o PDF sai do Word (Salvar como PDF). `BENCHMARKS_CSV`, `FIGURAS_DIR`, `RELATORIO_SAIDA` e
+O relatório parte de `reports/modelo_relatorio.docx`, o modelo das atividades, e mantém o cabeçalho da UTFPR, a tabela
+de identificação (o gerador preenche a disciplina), os estilos e o rodapé; o PDF sai do Word (Salvar como PDF). `BENCHMARKS_CSV`, `FIGURAS_DIR`, `RELATORIO_SAIDA` e
 `SLIDES_SAIDA` desviam a entrada e a saída, para gerar uma prévia com resultados parciais sem tocar nos arquivos da
 entrega.

@@ -1,4 +1,4 @@
-"""Gera reports/relatorio_final.docx a partir do .docx da Parte 1 (cabeçalho da UTFPR, estilos, fontes e rodapé).
+"""Gera reports/relatorio_final.docx a partir do modelo das atividades (cabeçalho da UTFPR, estilos e rodapé).
 
     docker compose exec jupyter python reports/gerador/relatorio/gerar.py
 
@@ -20,7 +20,8 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[3]
 AQUI = Path(__file__).resolve().parent
-MODELO = RAIZ / "reports" / "relatorio_etapa1.docx"
+MODELO = RAIZ / "reports" / "modelo_relatorio.docx"
+DISCIPLINA = "Introdução a Big Data e Data Analytics"
 SAIDA = Path(os.environ.get("RELATORIO_SAIDA") or RAIZ / "reports" / "relatorio_final.docx")
 FIG = Path(os.environ.get("FIGURAS_DIR") or RAIZ / "reports" / "figuras")
 LARGURA_MAX_EMU = 5_700_000  # ~15,8 cm, a largura do texto (A4 com margens de 2,54 cm)
@@ -48,6 +49,7 @@ class Doc:
         self.n_fig = 0
         self.n_tab = 0
         self.prox_id = 100
+        self.rotulos: dict[str, int] = {}  # rótulo da figura -> número, para trocar os [[fig:rotulo]] do texto
 
     def titulo(self, t: str):
         self.blocos.append('<w:p><w:pPr><w:spacing w:after="200" w:line="276" w:lineRule="auto" w:before="240"/>'
@@ -66,6 +68,11 @@ class Doc:
         self.blocos.append('<w:p><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/><w:jc w:val="both"/>'
                            f'</w:pPr>{runs(" ".join(t.split()))}</w:p>')
 
+    def referencia(self, t: str):
+        """Referência no padrão ABNT: alinhada à esquerda, sem justificar."""
+        self.blocos.append('<w:p><w:pPr><w:spacing w:after="120" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>'
+                           f'</w:pPr>{runs(" ".join(t.split()))}</w:p>')
+
     def legenda(self, t: str):
         self.blocos.append('<w:p><w:pPr><w:keepNext/><w:spacing w:after="40" w:line="276" w:lineRule="auto"/>'
                            f'<w:jc w:val="center"/></w:pPr>{runs(t, 20)}</w:p>')
@@ -74,9 +81,13 @@ class Doc:
         self.blocos.append('<w:p><w:pPr><w:spacing w:after="200" w:line="276" w:lineRule="auto"/><w:jc w:val="center"/>'
                            f'</w:pPr>{runs(t, 18)}</w:p>')
 
-    def figura(self, arquivo: str, legenda: str, fonte: str | None = None, largura: float = 1.0) -> int:
-        """Figura com legenda em cima e fonte embaixo, como na Parte 1. `largura` é a fração da largura do texto."""
+    def figura(self, arquivo: str, legenda: str, fonte: str | None = None, largura: float = 1.0,
+               rotulo: str | None = None) -> int:
+        """Figura com legenda em cima e fonte embaixo, como na Parte 1. `largura` é a fração da largura do texto.
+        Com `rotulo`, o texto cita a figura como [[fig:rotulo]] e o número entra no fim, na ordem em que ela aparece."""
         self.n_fig += 1
+        if rotulo:
+            self.rotulos[rotulo] = self.n_fig
         caminho = FIG / arquivo
         w, h = Image.open(caminho).size
         cx = int(LARGURA_MAX_EMU * largura)
@@ -134,6 +145,18 @@ class Doc:
                            f'<w:u w:val="single"/></w:rPr><w:t>{esc(url)}</w:t></w:r></w:hyperlink></w:p>')
 
 
+def preencher_disciplina(tabela: str) -> str:
+    """O modelo vem com o campo Disciplina vazio: põe o nome no run vazio da célula ao lado."""
+    i = tabela.index("Disciplina:")
+    fim_celula = tabela.index("</w:tc>", tabela.index("</w:tc>", i) + 1)
+    if re.search(r"<w:t[ >]", tabela[tabela.index("</w:tc>", i):fim_celula]):
+        return tabela  # já preenchido (só <w:t>, que é o texto; <w:tcPr> e <w:top> não contam)
+    vazio = '<w:rPr><w:rtl w:val="0"/></w:rPr></w:r>'
+    j = tabela.index(vazio, i)
+    return (tabela[:j] + f'<w:rPr><w:rtl w:val="0"/></w:rPr><w:t xml:space="preserve">{esc(DISCIPLINA)}</w:t></w:r>'
+            + tabela[j + len(vazio):])
+
+
 def carregar(nome: str):
     spec = importlib.util.spec_from_file_location(nome, AQUI / f"{nome}.py")
     mod = importlib.util.module_from_spec(spec)
@@ -146,6 +169,13 @@ def montar() -> None:
     texto = carregar("texto")
     texto.escrever(doc, carregar("desempenho") if (AQUI / "desempenho.py").exists() else None)
 
+    # troca as citações [[fig:rotulo]] pelo número da figura
+    def numero_fig(m):
+        if m.group(1) not in doc.rotulos:
+            raise KeyError(f"figura sem rótulo: {m.group(1)}")
+        return f"Figura {doc.rotulos[m.group(1)]}"
+    doc.blocos = [re.sub(r"\[\[fig:([a-z0-9_]+)\]\]", numero_fig, b) for b in doc.blocos]
+
     tmp = Path(tempfile.mkdtemp())
     with zipfile.ZipFile(MODELO) as z:
         z.extractall(tmp)
@@ -153,7 +183,8 @@ def montar() -> None:
     ini, fim = d.index("<w:body>") + len("<w:body>"), d.index("</w:body>")
     corpo = d[ini:fim]
     blocos = re.findall(r"<w:p[ >].*?</w:p>|<w:tbl>.*?</w:tbl>|<w:sectPr.*?</w:sectPr>", corpo, flags=re.S)
-    novo = blocos[0] + blocos[1] + "".join(doc.blocos) + blocos[-1]  # parágrafo inicial, identificação, corpo, seção
+    tabela = preencher_disciplina(blocos[1])
+    novo = blocos[0] + tabela + "".join(doc.blocos) + blocos[-1]  # parágrafo inicial, identificação, corpo, seção
     (tmp / "word" / "document.xml").write_text(d[:ini] + novo + d[fim:], encoding="utf-8")
 
     # relações: tira as figuras da Parte 1 e põe as novas
@@ -170,6 +201,12 @@ def montar() -> None:
                      f'relationships/image" Target="{destino}"/>')
     r = r.replace("</Relationships>", "".join(novas) + "</Relationships>")
     rels.write_text(r, encoding="utf-8")
+    tipos = tmp / "[Content_Types].xml"  # o modelo só declara PNG
+    t = tipos.read_text(encoding="utf-8")
+    for ext, tipo in [("jpg", "image/jpeg"), ("jpeg", "image/jpeg")]:
+        if any(c.suffix.lower() == f".{ext}" for _, c in doc.imagens) and f'Extension="{ext}"' not in t:
+            t = t.replace("<Default ", f'<Default ContentType="{tipo}" Extension="{ext}"/><Default ', 1)
+    tipos.write_text(t, encoding="utf-8")
     core = tmp / "docProps" / "core.xml"
     if core.exists():
         c = core.read_text(encoding="utf-8")

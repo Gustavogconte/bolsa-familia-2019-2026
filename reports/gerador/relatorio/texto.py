@@ -3,9 +3,38 @@
 FONTE_DADOS = "Fonte: Elaborado pelo autor (2026), com dados do Portal da Transparência (CGU) e do IBGE."
 FONTE_AUTOR = "Fonte: Elaborado pelo autor (2026)."
 
+REFERENCIAS = [
+    """BRASIL. Controladoria-Geral da União. **Portal da Transparência do Governo Federal**: download de dados (Bolsa
+    Família - Pagamentos, Auxílio Brasil e Novo Bolsa Família). Disponível em:
+    https://portaldatransparencia.gov.br/download-de-dados. Acesso em: nov. 2026.""",
+    """BRASIL. Lei nº 14.284, de 29 de dezembro de 2021. Institui o Programa Auxílio Brasil. **Diário Oficial da
+    União**, Brasília, 30 dez. 2021.""",
+    """BRASIL. Lei nº 14.601, de 19 de junho de 2023. Institui o Programa Bolsa Família. **Diário Oficial da União**,
+    Brasília, 20 jun. 2023.""",
+    """IBGE. **Sistema IBGE de Recuperação Automática (SIDRA)**: tabelas 6579 (estimativas da população), 4709 (Censo
+    2022, população residente), 10295 e 10296 (Censo 2022, rendimento domiciliar per capita), 5877 (proporção da
+    população abaixo da linha de pobreza nacional) e 1737 (IPCA). Disponível em: https://sidra.ibge.gov.br. Acesso
+    em: nov. 2026.""",
+    """IBGE. **API de Localidades** e **Malhas municipais 2025**. Disponível em:
+    https://servicodados.ibge.gov.br/api/v1/localidades e https://geoftp.ibge.gov.br. Acesso em: nov. 2026.""",
+    """KELVINS. **municipios-brasileiros**: códigos IBGE e SIAFI dos municípios (licença MIT). Disponível em:
+    https://github.com/kelvins/municipios-brasileiros. Acesso em: nov. 2026.""",
+    """Totais do Auxílio Brasil divulgados pelo Ministério da Cidadania e publicados pela Agência Brasil, pelo Correio
+    Braziliense, pelo Brasil 61 e pelo BP Money (endereços em docs/totais_oficiais_auxilio_brasil.csv).""",
+    """KIMBALL, R.; ROSS, M. **The Data Warehouse Toolkit**: the definitive guide to dimensional modeling. 3. ed.
+    Indianapolis: Wiley, 2013.""",
+    """Documentação do Apache Spark (https://spark.apache.org/docs/latest), do Apache Hadoop
+    (https://hadoop.apache.org/docs/stable), do Apache Parquet (https://parquet.apache.org/docs), do DuckDB
+    (https://duckdb.org/docs), do PostgreSQL (https://www.postgresql.org/docs), do Supabase
+    (https://supabase.com/docs), do MongoDB Atlas (https://www.mongodb.com/docs) e do Streamlit
+    (https://docs.streamlit.io). Acesso em: nov. 2026.""",
+]
+
 
 def escrever(doc, desempenho=None):
     doc.titulo("RELATÓRIO FINAL - BOLSA FAMÍLIA, AUXÍLIO BRASIL E NOVO BOLSA FAMÍLIA (2019 A 2026)")
+    if desempenho is not None and hasattr(desempenho, "resumo"):
+        desempenho.resumo(doc)
 
     # ------------------------------------------------------------------------------------------------------------
     doc.h1("Contexto e perguntas")
@@ -53,7 +82,7 @@ def escrever(doc, desempenho=None):
     referência (mês da parcela) trocados, o que percebi porque nos outros 93 arquivos é a competência que vale o mês
     do arquivo em 100% das linhas. E para a taxa por habitante interpolei a população de 2022 e 2023 entre as
     estimativas de 2021 e 2024, porque o IBGE não estimou esses anos e o Censo 2022, cerca de 5% abaixo das
-    estimativas, criava um salto falso. A Tabela 2 resume as decisões; o log completo está em
+    estimativas, criava um salto falso. A Tabela 2 resume as decisões, e o log completo está em
     reports/log_limpeza.md.""")
     doc.tabela("Principais decisões de limpeza", ["Problema", "Decisão", "Linhas afetadas"],
                [["Nov/2021 publicado nas duas bases", "Manter o Auxílio Brasil e, do Bolsa Família, só família e mês "
@@ -61,7 +90,7 @@ def escrever(doc, desempenho=None):
                 ["Rótulos de competência e referência trocados no Bolsa Família de nov/2021",
                  "Trocar as duas colunas nesse arquivo", "14.508.113 (em 1.812 os meses mudam)"],
                 ["População de 2022 e 2023 sem estimativa do IBGE",
-                 "Interpolar entre 2021 e 2024; o Censo 2022 fica como conferência", "11.142 município × ano"],
+                 "Interpolar entre 2021 e 2024, com o Censo 2022 como conferência", "11.142 município × ano"],
                 ["Duplicados exatos", "Remover, mantendo uma", "3.975 removidas"],
                 ["CPF ausente (vem mascarado)", "Tirar o CPF da silver e manter a marca cpf_ausente", "190.307.921"],
                 ["Mesma família e mês de referência repetidos no mês", "Manter e marcar chave_repetida",
@@ -70,25 +99,26 @@ def escrever(doc, desempenho=None):
                 ["Valor menor que R$ 20 ou de R$ 3.000 para cima", "Manter e marcar valor_extremo", "17.495"]],
                [3300, 3900, 1700], direita={2},
                fonte="Fonte: Elaborado pelo autor (2026), a partir do log de limpeza.")
-    doc.p("""**Revisão da Parte 1.** Reescrever a limpeza em PySpark e comparar as contagens mês a mês com as do DuckDB
-    achou um erro na Parte 1. No DuckDB o UNION ALL junta as colunas pela posição, e a visão do Bolsa Família de
+    doc.p("""Reescrever a limpeza em PySpark e comparar as contagens mês a mês com as do DuckDB da Parte 1 achou um
+    erro nela. No DuckDB o UNION ALL junta as colunas pela posição, e a visão do Bolsa Família de
     novembro de 2021 (a dos rótulos trocados) tinha as colunas de mês em outra ordem. Com isso a troca dos rótulos foi
     desfeita nas colunas de data dessas linhas: as 1.812 parcelas retroativas do mês ficaram com o mês do pagamento
     entre maio e outubro de 2021, e 2.627 linhas foram marcadas como chave repetida por engano. Linhas, famílias,
     valores e a gold não mudavam, porque usam o mês do arquivo e os meses de atraso, que estavam certos. Corrigi com
-    UNION ALL BY NAME em src/limpeza.py e reprocessei o mês; a chave repetida passou de 1.208.763 para 1.206.136
-    linhas, e as respostas da Parte 1 continuam as mesmas.""")
+    UNION ALL BY NAME em src/limpeza.py e reprocessei o mês. Com isso a chave repetida passou de 1.208.763 para
+    1.206.136 linhas, e as respostas da Parte 1 continuam as mesmas.""")
 
     # ------------------------------------------------------------------------------------------------------------
     doc.h1("Arquitetura e processamento em Spark")
     doc.p("""O cluster roda em Docker Compose, a partir de uma imagem única com Hadoop 3.4.3, Spark 4.0.5 e Python
-    3.12 (Figura 1): um NameNode e um ResourceManager, dois workers com DataNode e NodeManager, o Spark History
+    3.12 ([[fig:arquitetura]]): um NameNode e um ResourceManager, dois workers com DataNode e NodeManager, o Spark History
     Server, o PostgreSQL do catálogo Hive e o Jupyter, que é o driver do Spark. A memória e os núcleos de cada serviço
     vêm do arquivo .env, para o mesmo docker-compose.yml servir no notebook em que escrevi e testei o código, com 1 a
     3 meses, e no PC em que rodei a base inteira e os experimentos (Ryzen 5 5600, com 6 núcleos e 12 threads, e
-    16 GB; o Docker ficou com 12 CPUs e 12,7 GiB). Cada worker oferece 4 GB e 6 vcores ao YARN, o que dá 4 executores
+    16 GB; o Docker ficou com 12 CPUs e 12,7 GiB, e 10,7 GiB no E1 e no E2). Cada worker oferece 4 GB e 6 vcores ao YARN, o que dá 4 executores
     de 2 núcleos e 1 GB, o máximo que o PC comporta.""")
-    doc.figura("fig22_arquitetura.png", "Arquitetura: o caminho dos dados, da fonte ao painel", FONTE_AUTOR, 0.98)
+    doc.figura("fig22_arquitetura.png", "Arquitetura: o caminho dos dados, da fonte ao painel", FONTE_AUTOR, 0.98,
+               rotulo="arquitetura")
     doc.p("""A ingestão (hdfs/ingestao_bronze.py) levou a bronze da Parte 1 para o HDFS, um arquivo Parquet por base e
     mês com as colunas de linhagem (arquivo de origem, mês do arquivo e data de ingestão), conferindo as linhas de cada
     mês contra a origem. Os 94 pares base × mês entraram em 14 minutos, 4 em paralelo, com 1.647.824.350 linhas
@@ -116,14 +146,16 @@ def escrever(doc, desempenho=None):
     grão de uma parcela paga a uma família num mês (Tabela 3). A fato tem as chaves substitutas das dimensões de tempo
     (mês do pagamento e mês de referência), município, programa, situação e faixa de valor, o id_familia como dimensão
     degenerada, o valor e o valor real (medidas aditivas) e os meses de atraso (não aditiva). A dimensão de situação é
-    uma dimensão de marcas (junk dimension): as cinco marcas da limpeza viram 32 combinações numa chave só. A dimensão
+    uma dimensão de marcas (junk dimension), que junta as cinco marcas da limpeza em 32 combinações numa chave só. A dimensão
     de tempo traz o IPCA e o fator que leva um valor para reais de setembro de 2026, e a de município, o porte e a renda
-    do Censo 2022. As 15 tabelas ficam registradas no banco dw do catálogo Hive, e o diagrama e o dicionário de dados
-    são gerados a partir do catálogo (docs/modelo_dimensional.md e docs/dicionario_gold.md).""")
+    do Censo 2022. As 15 tabelas ficam registradas no banco dw do catálogo Hive, e o diagrama ([[fig:estrela]]) e o
+    dicionário de dados são gerados a partir do catálogo (docs/modelo_dimensional.md e docs/dicionario_gold.md).""")
+    doc.figura("fig23_modelo_estrela.png", "Modelo dimensional da gold (esquema estrela)", FONTE_AUTOR, 0.95,
+               rotulo="estrela")
     doc.tabela("Tabelas da gold no banco dw do catálogo Hive", ["Tabela", "Linhas", "No HDFS", "Conteúdo"],
                [["fato_pagamento", "1.633.465.096", "17,6 GB", "uma parcela por família e mês, particionada por ano e mês"],
                 ["dim_tempo, dim_municipio, dim_programa, dim_situacao, dim_faixa_valor", "105; 5.571; 3; 32; 9",
-                 "0,2 MB", "mês com IPCA e piso; município com porte e renda; programa; marcas; faixas de valor"],
+                 "0,2 MB", "mês com IPCA e piso, município com porte e renda, programa, marcas e faixas de valor"],
                 ["agg_municipio_mes", "518.022", "27 MB", "famílias, valores e taxa por município e mês (grão da gold da Parte 1)"],
                 ["agg_uf_mes, agg_brasil_mes", "2.511; 93", "1 MB", "o mesmo por UF e Brasil, com valores reais"],
                 ["agg_dinamica_mes", "2.511", "0,04 MB", "famílias que entram, voltam, ficam e saem, por UF e mês"],
@@ -149,7 +181,7 @@ def escrever(doc, desempenho=None):
     doc.h1("Camada de serviço e painel")
     doc.p("""Para servir a gold num painel publicado, copiei o data warehouse para dois bancos na nuvem, os dois em São
     Paulo e nos planos grátis: o Supabase (PostgreSQL 17, 500 MB) e o MongoDB Atlas (cluster M0, 512 MB). Os
-    agregados e as dimensões vão inteiros; da fato vai um recorte de 1 família em 3.000, sorteada pelo hash do
+    agregados e as dimensões vão inteiros, e da fato vai um recorte de 1 família em 3.000, sorteada pelo hash do
     id_familia (10.846 famílias e 550.294 parcelas, em todas as UFs e nos 93 meses), que segue as mesmas famílias no
     tempo. No Supabase, supabase/carga.py cria o esquema dw com as mesmas tabelas e tipos da gold, copia cada tabela
     com COPY e só depois cria as chaves estrangeiras, os índices e uma visão materializada. Criar as chaves
@@ -158,7 +190,7 @@ def escrever(doc, desempenho=None):
     esquema dw, transações só leitura e 30 segundos de limite por consulta.""")
     doc.p("""No MongoDB, mongodb/carga.py carrega 12 coleções. O documento da fato leva a UF e a região do município,
     porque quase toda consulta agrupa por elas, e os valores em Decimal128, para os centavos não virarem
-    arredondamento de ponto flutuante; uma validação de esquema ($jsonSchema) recusa documentos sem os campos
+    arredondamento de ponto flutuante. Uma validação de esquema ($jsonSchema) recusa documentos sem os campos
     obrigatórios. O agg_municipio_mes ficou só no Supabase: o MongoDB guarda o nome de cada campo em cada documento (a
     fato ocupa 281 bytes por documento, contra cerca de 85 por linha no PostgreSQL), e essa tabela passaria da metade
     dos 512 MB sem que nenhuma consulta precise dela. As 10 consultas viraram pipelines de agregação
@@ -176,20 +208,22 @@ def escrever(doc, desempenho=None):
     https://bolsa-familia-2019-2026.streamlit.app, lê o Supabase ou o MongoDB, à escolha na barra lateral, com os
     usuários só leitura, cujas credenciais ficam nos secrets do Streamlit. Os filtros de período, região, UF e programa
     entram na consulta (WHERE no SQL, $match no MongoDB), cada gráfico mostra a fonte e o tempo da consulta, e os
-    resultados ficam 15 minutos em cache. As abas são a visão geral (famílias, valores e cobertura), as análises (mapa
-    da cobertura por município, cobertura × pobreza, entradas e saídas, saídas de julho de 2025 e Auxílio Brasil ×
-    totais oficiais) e o desempenho, que lê os resultados dos experimentos. Na apresentação, a reserva é o mesmo painel
-    rodando no PC e publicado pelo ngrok.""")
+    resultados ficam 15 minutos em cache. As abas são a visão geral (famílias, valores e cobertura, [[fig:painel]]), as
+    análises (mapa da cobertura por município, cobertura e pobreza, entradas e saídas, saídas de julho de 2025 e Auxílio
+    Brasil contra os totais oficiais) e o desempenho, que lê os resultados dos experimentos. Na apresentação, a reserva
+    é o mesmo painel rodando no PC e publicado pelo ngrok.""")
+    doc.figura("painel_visao_geral.jpg", "Painel no Streamlit Community Cloud, aba de visão geral", FONTE_AUTOR, 0.9,
+               rotulo="painel")
 
     # ------------------------------------------------------------------------------------------------------------
     doc.h1("Resultados")
     doc.h2("Cobertura e valores: as perguntas da Parte 1")
     doc.p("""A cobertura passou de 6.559 famílias por 100 mil habitantes em 2019 para 9.641 em 2024 e caiu para 8.783
-    em 2026, até setembro (Figura 2). O salto veio com o Auxílio Brasil, que trouxe 3,27 milhões de famílias em janeiro
+    em 2026, até setembro ([[fig:familias]]). O salto veio com o Auxílio Brasil, que trouxe 3,27 milhões de famílias em janeiro
     de 2022 e 2,32 milhões em agosto de 2022. O Nordeste tem a maior cobertura (15.758 em 2025), seguido do Norte
-    (13.307), e o Sul a menor (4.279); em 2025 o Maranhão atendeu 16.833 famílias por 100 mil habitantes, 6,7 vezes
+    (13.307), e o Sul a menor (4.279). Em 2025 o Maranhão atendeu 16.833 famílias por 100 mil habitantes, 6,7 vezes
     Santa Catarina (2.526). De 2019 a 2025 a cobertura cresceu em todas as regiões, mais no Sul (55%), no Sudeste
-    (53%) e no Centro-Oeste (52%) do que no Nordeste (29%), e 88% dos municípios aumentaram a cobertura (Figura 3).
+    (53%) e no Centro-Oeste (52%) do que no Nordeste (29%), e 88% dos municípios aumentaram a cobertura ([[fig:mapa]]).
     Os municípios pequenos têm cobertura maior na maior parte das regiões: no Nordeste a mediana dos municípios de até
     10 mil habitantes é 20.726, contra 10.141 nos de mais de 500 mil, e no Sul a diferença é pequena (4.380 contra
     4.337 nos de 100 a 500 mil).""")
@@ -199,38 +233,39 @@ def escrever(doc, desempenho=None):
     como os valores nominais sugerem. Dentro do Bolsa Família o valor real caiu de cerca de R$ 280 para R$ 240 entre
     2019 e 2021, porque o benefício não teve reajuste no período.""")
     doc.figura("fig10_familias_e_valor_real.png", "Famílias atendidas e valor médio real por família, por mês",
-               FONTE_DADOS, 0.92)
+               FONTE_DADOS, 0.92, rotulo="familias")
     doc.figura("fig15_mapa_variacao_cobertura_2019_2025.png", "Variação da cobertura por município, 2025 contra 2019",
-               FONTE_DADOS, 0.62)
+               FONTE_DADOS, 0.62, rotulo="mapa")
 
     doc.h2("Entradas e saídas de famílias")
     doc.p("""Seguindo cada id_familia mês a mês, de fevereiro de 2019 a setembro de 2026 entraram 29,0 milhões de
-    famílias (novas ou de volta) e saíram 24,1 milhões (Figura 4). Os picos de entrada foram janeiro de 2022 (3,27
+    famílias (novas ou de volta) e saíram 24,1 milhões ([[fig:entradas]]). Os picos de entrada foram janeiro de 2022 (3,27
     milhões, quando a fila do Auxílio Brasil foi zerada) e agosto de 2022 (2,32 milhões), e os de saída foram março de
     2023 (1,33 milhão), na passagem para o Novo Bolsa Família, e julho de 2025 (1,27 milhão). Em 2020 e 2021 quase não
     há entradas nem saídas: o programa ficou praticamente parado durante a pandemia, enquanto o auxílio emergencial
     era pago à parte.""")
-    doc.figura("fig11_entradas_e_saidas.png", "Famílias que entraram e saíram do programa em cada mês", FONTE_DADOS)
+    doc.figura("fig11_entradas_e_saidas.png", "Famílias que entraram e saíram do programa em cada mês", FONTE_DADOS,
+               rotulo="entradas")
     doc.p("""A saída de julho de 2025 tem explicação nas regras: o MDS informou que cerca de 1 milhão de famílias saiu
     com a mudança da Regra de Proteção, que valeu a partir da folha de julho, 536 mil por fim do prazo de 24 meses e
     385 mil por renda acima de R$ 759 por pessoa (Informe Bolsa Família 80). Os dados mostram o mesmo pelo valor: das
     famílias que recebiam de R$ 200 a R$ 399 em junho, faixa de quem recebia metade do benefício pela regra de
     proteção, 27,4% saíram (551 mil), contra 3,4% na faixa de R$ 600 a R$ 799, e essa faixa sozinha respondeu por 43%
-    das saídas do mês (Figura 5).""")
+    das saídas do mês ([[fig:saidas]]).""")
     doc.figura("fig12_saidas_jul2025_por_faixa.png", "Famílias que saíram em julho de 2025, pelo valor recebido em "
-               "junho", FONTE_DADOS, 0.8)
+               "junho", FONTE_DADOS, 0.8, rotulo="saidas")
 
-    doc.h2("Cobertura e pobreza: Sul × Nordeste")
+    doc.h2("Cobertura e pobreza: Sul e Nordeste")
     doc.p("""A cobertura acompanha a pobreza. Entre os 5.570 municípios, a correlação de Spearman entre a cobertura de
     2025 e a fração de moradores com renda per capita de até 1/4 de salário mínimo no Censo 2022 é de 0,86, e com a
     renda per capita média, de −0,90. Por região, o Nordeste atende 3,4 vezes mais famílias por habitante que o Sul
-    (16.309 contra 4.739 por 100 mil em 2024), mas também tem 3,4 vezes mais pessoas pobres (44,7% contra 13,0%
+    (16.309 contra 4.739 por 100 mil em 2024), só que tem também 3,4 vezes mais pessoas pobres (44,7% contra 13,0%
     abaixo da linha de pobreza nacional da PNAD). Por pobre, as regiões quase se igualam: 36,5 famílias atendidas para
-    cada 100 pessoas pobres no Nordeste, 36,4 no Sul, 37,1 no Sudeste e 36,8 no Centro-Oeste (Figura 6; a medida
+    cada 100 pessoas pobres no Nordeste, 36,4 no Sul, 37,1 no Sudeste e 36,8 no Centro-Oeste ([[fig:pobreza]], a medida
     mistura famílias e pessoas de propósito, para comparar o alcance entre regiões). O Norte é a exceção, com 33,8, e
     Roraima, Acre e Amapá ficam abaixo das UFs do Nordeste com a mesma pobreza. A diferença entre Sul e Nordeste é de
     quantos pobres cada região tem, e não de quanto o programa alcança os pobres de cada uma.""")
-    doc.figura("fig13_cobertura_pobreza_uf.png", "Cobertura e pobreza por UF em 2024", FONTE_DADOS, 0.8)
+    doc.figura("fig13_cobertura_pobreza_uf.png", "Cobertura e pobreza por UF em 2024", FONTE_DADOS, 0.8, rotulo="pobreza")
 
     doc.h2("Auxílio Brasil: a base do Portal e os totais oficiais")
     doc.p("""A Parte 1 viu que o valor por família do Auxílio Brasil na base fica muito abaixo do piso legal. Para medir
@@ -241,9 +276,10 @@ def escrever(doc, desempenho=None):
     De dezembro de 2021 a junho de 2022 o valor por família na base fica em torno de R$ 215, contra o piso de R$ 400,
     e em janeiro e fevereiro de 2022 falta 48% do total divulgado (R$ 3,7 bilhões na base contra R$ 7,1 e 7,2 bilhões).
     Em julho de 2022 o valor por família sobe para R$ 409: nesse mês o extraordinário aparece na base. De agosto de
-    2022 a janeiro de 2023, com o piso de R$ 600, faltam de 34% a 38% (Figura 7).""")
+    2022 a janeiro de 2023, com o piso de R$ 600, faltam de 34% a 38% ([[fig:auxilio]]).""")
     doc.figura("fig14_auxilio_brasil_base_x_oficial.png", "Auxílio Brasil: valor por família, piso legal e totais "
-               "divulgados", FONTE_DADOS + " Totais oficiais em docs/totais_oficiais_auxilio_brasil.csv.", 0.9)
+               "divulgados", FONTE_DADOS + " Totais oficiais em docs/totais_oficiais_auxilio_brasil.csv.", 0.9,
+               rotulo="auxilio")
     doc.p("""A base de pagamentos do Portal não traz o benefício extraordinário na maior parte dos meses do Auxílio
     Brasil, então os valores dessa fase estão subestimados e não se comparam diretamente com os das outras fases. As
     famílias não têm esse problema: em fevereiro de 2022 a base tem 17,3 milhões de famílias com parcela do mês,
@@ -252,9 +288,11 @@ def escrever(doc, desempenho=None):
     # ------------------------------------------------------------------------------------------------------------
     if desempenho is not None:
         desempenho.escrever(doc)
+        if hasattr(desempenho, "conclusao"):
+            desempenho.conclusao(doc)
 
     # ------------------------------------------------------------------------------------------------------------
-    doc.h1("Limitações")
+    doc.h1("Limitações e trabalhos futuros")
     doc.p("""A base não tem idade, sexo nem o tamanho da família, então a análise fica no nível de município, mês e
     valor. Os valores do Auxílio Brasil estão subestimados, e a tabela de totais oficiais cobre 7 dos 16 meses, com
     números arredondados (quase sempre "mais de"). A população de 2022 e 2023 é interpolada, e a pobreza vem da PNAD
@@ -262,6 +300,12 @@ def escrever(doc, desempenho=None):
     experimentos rodaram num PC só, com os dois DataNodes no mesmo disco, então medem o Spark num cluster pequeno e não
     a escala de um cluster de verdade. E a camada de serviço guarda um recorte de 1 família em 3.000 da fato, então as
     consultas sobre a fato nos bancos respondem sobre esse recorte.""")
+    doc.p("""Com mais tempo, eu levaria para a camada de serviço uma fração maior da fato, já que o recorte ocupa pouco
+    dos dois bancos, e daria mais memória por executor, para gravar um arquivo por mês sem perder tarefas. Também
+    rodaria os experimentos num cluster com máquinas separadas, para medir o Spark com discos e rede de verdade, e
+    acrescentaria os dados do CadÚnico quando a API voltar, para separar a cobertura pelo perfil das famílias.""")
 
-    if desempenho is not None and hasattr(desempenho, "conclusao"):
-        desempenho.conclusao(doc)
+    # ------------------------------------------------------------------------------------------------------------
+    doc.h1("Referências e fontes de dados")
+    for ref in REFERENCIAS:
+        doc.referencia(ref)

@@ -15,7 +15,7 @@ md("""
 Nesse notebook está a parte de processamento da Parte 2: o cluster Hadoop (HDFS e YARN) com Spark em Docker Compose,
 a ingestão da bronze no HDFS, a silver reescrita em PySpark e a gold em esquema estrela, registrada no catálogo Hive.
 O trabalho pesado roda nos scripts (`hdfs/ingestao_bronze.py`, `spark/silver.py` e `spark/gold.py`), porque a base
-inteira leva horas; aqui eu mostro o cluster, os números de cada camada, as validações contra a Parte 1, os planos de
+inteira leva horas. Aqui eu mostro o cluster, os números de cada camada, as validações contra a Parte 1, os planos de
 execução e as métricas do Spark, e rodo algumas consultas da gold.
 
 O notebook roda dentro do contêiner `jupyter`, que é o driver do Spark: a sessão abaixo sobe uma aplicação no YARN com
@@ -52,7 +52,8 @@ O `docker-compose.yml` sobe sete serviços a partir de uma imagem só (Hadoop 3.
 `namenode` e o `resourcemanager` (mestres), dois workers com DataNode e NodeManager, o `historyserver` do Spark, o
 PostgreSQL do catálogo Hive (`metastore-db`) e o `jupyter`, que é o driver. A memória e os núcleos vêm do `.env`, para
 o mesmo compose servir no notebook (i7, 16 GB) e no PC (Ryzen 5 5600, 16 GB), onde rodou a base inteira. No PC, o
-Docker Desktop tem 12 CPUs e 12,7 GiB (`.wslconfig` com 13 GB).
+Docker Desktop tem 12 CPUs e 12,7 GiB (`.wslconfig` com 13 GB), e o E1 e o E2 rodaram com 10,7 GiB (`.wslconfig`
+com 11 GB), depois que o Windows travou duas vezes sem memória.
 """)
 
 code("""
@@ -166,7 +167,7 @@ print("\\n".join((raiz / "reports" / "plano_silver.txt").read_text(encoding="utf
 
 md("""
 Para olhar as métricas que o Spark UI mostra, rodo uma consulta na silver (parcelas e famílias por UF em jul/2025) e
-leio os estágios pela API REST do próprio Spark UI (a mesma de `http://localhost:4040`; as rodadas completas ficam no
+leio os estágios pela API REST do próprio Spark UI (a mesma de `http://localhost:4040`, e as rodadas completas ficam no
 History Server, em `http://localhost:18080`).
 """)
 
@@ -214,7 +215,7 @@ pd.DataFrame(resumo).sort_values("MB no HDFS", ascending=False)
 md("""
 A validação da gold compara o `agg_municipio_mes` com a gold da Parte 1, que tinha o mesmo grão: 518.022 linhas
 município × mês e zero diferenças nos 8 campos (`reports/validacao_gold.md`). As 10 consultas do data warehouse estão
-em `warehouse/consultas.sql`; três delas, rodadas aqui na gold inteira (as outras estão em `reports/consultas_gold.md`,
+em `warehouse/consultas.sql`, e abaixo rodo três delas na gold inteira (as outras estão em `reports/consultas_gold.md`,
 com o tempo de cada uma):
 """)
 
@@ -228,7 +229,7 @@ for cod in ["C01", "C05", "C08"]:
 """)
 
 md("""
-As consultas que leem só agregados respondem em 1 a 10 s, quase todo esse tempo de agendamento; as que leem a fato
+As consultas que leem só agregados respondem em 1 a 10 s, quase todo esse tempo de agendamento, e as que leem a fato
 levam de 46 s (C07, dois meses) a 4 min (C09 agrupa 16 meses por família). O experimento E7 compara essas consultas
 com as mesmas calculadas direto na silver.
 """)
