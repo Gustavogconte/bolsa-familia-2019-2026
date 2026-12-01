@@ -99,10 +99,11 @@ publicado (https://bolsa-familia-2019-2026.streamlit.app) tem as outras versões
 FECHO = """
 ## O que fica
 
-Os experimentos dizem onde cada tecnologia vale a pena neste projeto. Numa máquina só, o DuckDB é o mais rápido em
-qualquer tamanho e o pandas para quando os dados não cabem na memória; o Spark paga dezenas de segundos para subir e
-agendar, mas é o que distribui o trabalho, e no cluster as maiores economias vêm de não fazer trabalho à toa:
-agregados prontos, partição pelo filtro mais comum, broadcast das dimensões e Parquet com zstd. Na camada de serviço,
-os bancos grátis respondem ao painel em décimos de segundo, com índices onde a consulta filtra a fato e um agregado
-pronto (visão materializada ou coleção com `$merge`) para a consulta mais pesada.
+Os experimentos dizem onde cada tecnologia vale a pena neste projeto. Numa máquina só, o DuckDB é o mais rápido e o
+pandas para quando os dados não cabem na memória; o Spark paga dezenas de segundos para subir e agendar, mas é o que
+distribui o trabalho, e no cluster as maiores economias vêm de não fazer trabalho à toa: agregados prontos, broadcast
+das dimensões e Parquet com zstd, que pula pelas estatísticas o que o filtro não pede (a ponto de a partição por mês
+não mudar o tempo de um filtro de mês). Na camada de serviço, os bancos grátis respondem ao painel em dezenas de
+milissegundos nos agregados, com índices onde a consulta filtra a fato e um agregado pronto (visão materializada ou
+coleção com `$merge`) para a consulta mais pesada.
 """

@@ -224,21 +224,36 @@ def escrever_spark(doc, r, q):
 
     # ---- E7
     e7 = q[q.experimento == "E7"].copy()
-    completo7 = {"C01", "C02", "C07", "C09", "C10"} <= set(e7.variacao.str.slice(0, 3))
-    if len(e7) and completo7:
+    e7r = r[r.experimento == "E7"]
+    if len(e7) and "C10" in set(e7.variacao.str.slice(0, 3)):
         e7["c"] = e7.variacao.str.slice(0, 3)
         e7["camada"] = e7.variacao.str.extract(r"na (\w+)$")[0]
         t7 = e7.pivot_table(index="c", columns="camada", values="segundos", aggfunc="median")
         mb7 = e7.pivot_table(index="c", columns="camada", values="entrada_mb", aggfunc="median")
-        linhas7 = "; ".join(f"{c}, {br(t7.loc[c, 'silver'], 0)} s na silver e {br(t7.loc[c, 'gold'], 0)} s na gold"
-                            for c in t7.index if {"silver", "gold"} <= set(t7.columns))
-        doc.p(f"""No E7, cinco consultas rodaram na silver e na gold, com o mesmo resultado nas duas: {linhas7}. As que
-        leem agregados prontos na gold (C01 e C02) ficam muito mais rápidas nela, mas nas que leem a fato a silver
-        ganha, porque a fato da gold lê mais bytes (na C10, {br(mb7.loc['C10', 'gold'] / 1024, 1)} GB contra
-        {br(mb7.loc['C10', 'silver'] / 1024, 1)} GB). Em julho de 2025, por exemplo, a fato tem 205 MB contra 129 MB
-        da silver, e quase toda a diferença é o id_familia, um hash de 64 bits que não comprime (8 bytes por linha,
-        contra 2,3 do NIS na silver); a chave do município também ocupa mais que a sigla da UF. A gold ganha onde o
-        trabalho já foi feito, nos agregados.""")
+        no_limite = set(e7r[e7r.status == "limite"].variacao)
+
+        def tempo(x):
+            return f"{br(x / 60, 0)} min" if x >= 120 else f"{br(x, 0 if x >= 10 else 1)} s"
+
+        def par(c):
+            g = t7.loc[c, "gold"] if c in t7.index else NAN
+            s_ = t7.loc[c, "silver"] if c in t7.index and "silver" in t7 else NAN
+            silver_txt = "mais de 30 min" if f"{c} na silver" in no_limite else tempo(s_)
+            return f"{c}, {tempo(g)} na gold e {silver_txt} na silver"
+        c09g, c09s = t7.loc["C09", "gold"], t7.loc["C09", "silver"]
+        c10g, c10s = t7.loc["C10", "gold"], t7.loc["C10", "silver"]
+        c10_txt = ("a silver ganha" if c10s < c10g else "a gold ganha por pouco")
+        doc.p(f"""No E7, cinco consultas rodaram na silver e na gold, com o mesmo resultado nas duas (comparadas célula a
+        célula): {"; ".join(par(c) for c in ["C01", "C02", "C07", "C09", "C10"])}. Onde a gold tem um agregado pronto,
+        a diferença é enorme: na C01 e na C02 ela lê umas poucas linhas, e a silver varre 1,6 bilhão. Nas que leem a
+        fato, as duas ficam perto. A C07, dois meses agrupados por família, leva o mesmo tempo. A C09 é mais rápida na
+        gold ({tempo(c09g)} contra {tempo(c09s)}) porque os totais e as famílias de cada mês vêm do agregado, e só a
+        parte por família lê a fato; na silver, ela ainda conta famílias distintas mês a mês. Na C10, que soma a fato
+        inteira, {c10_txt} ({tempo(c10s)} contra {tempo(c10g)}), e a gold lê mais bytes
+        ({br(mb7.loc['C10', 'gold'] / 1024, 1)} GB contra {br(mb7.loc['C10', 'silver'] / 1024, 1)} GB). Em julho de
+        2025, por exemplo, a fato tem 205 MB contra 129 MB da silver, e quase toda a diferença é o id_familia, um hash de
+        64 bits que não comprime (8 bytes por linha, contra 2,3 do NIS na silver); a chave do município também ocupa
+        mais que a sigla da UF. A gold ganha onde o trabalho já foi feito, nos agregados, e não na leitura da fato.""")
 
     # ---- E8
     e8 = q[q.experimento == "E8"].groupby("variacao")["segundos"].median()
@@ -373,8 +388,9 @@ def conclusao(doc):
     fez o agregado da base inteira em {br(duck, 0)} segundos, e o Spark no YARN em {br(yarn, 0)}; o Spark se paga
     quando os dados e o processamento não cabem numa máquina, que é a situação para a qual ele existe e que um PC com
     dois workers só simula. Dentro do Spark, as maiores economias vieram de não fazer trabalho à toa: o agregado pronto
-    levou a C10 de {br(sp_fato, 0)} para {br(sp_agg, 0)} segundos, a partição por mês deixa um filtro de mês ler só a
-    pasta do mês, e o broadcast evita embaralhar a silver nas junções com as dimensões. Na camada de serviço, os bancos
+    levou a C10 de {br(sp_fato, 0)} para {br(sp_agg, 0)} segundos, o broadcast evita embaralhar a silver nas junções
+    com as dimensões, e o Parquet com zstd lê na metade do tempo do CSV e pula, pelas estatísticas, o que o filtro não
+    pede, a ponto de a partição por mês não mudar o tempo de um filtro de mês. Na camada de serviço, os bancos
     grátis respondem ao painel em dezenas de milissegundos ({ms(leve)} numa consulta sobre agregado no Supabase), o
     PostgreSQL carrega e consulta a fato mais rápido que o MongoDB no plano gratuito, e o índice certo é o que separa
     uma consulta de 10 segundos de outra de meio segundo no MongoDB.""")

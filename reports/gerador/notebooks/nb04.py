@@ -190,8 +190,8 @@ pd.DataFrame(tabela).sort_values("estágio")
 md("""
 O filtro de mês vira `PartitionFilters` no `Scan parquet`: o Spark lê só a pasta `ano=2025/mes=7` (~130 MB), e não a
 silver inteira. A agregação acontece em duas fases (parcial em cada tarefa, final depois do shuffle), então só
-algumas centenas de KB cruzam a rede. O experimento E6 mede quanto o particionamento poupa nessa e em outras
-consultas.
+algumas centenas de KB cruzam a rede. O experimento E6 (notebook 06) compara com uma cópia sem partição: o filtro de
+mês leva o mesmo tempo nela, porque as estatísticas por página do Parquet também pulam os outros meses.
 
 ## 5. A gold e o data warehouse
 
