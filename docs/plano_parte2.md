@@ -162,7 +162,7 @@ de `benchmarks/resultados.csv`); tempo de cada consulta e fonte na tela; `st.cac
 - [x] `benchmarks/resultados.csv` e gráficos
 - [x] 6 ou mais visualizações analíticas (com mapa e uma interativa) e 4 ou mais de desempenho
 - [x] painel publicado e `app/requirements.txt`
-- [ ] notebooks 01–06 executados e Parte 1 revisada
+- [x] notebooks 01–06 executados e Parte 1 revisada
 - [x] `.env.example` e README com o passo a passo
 - [x] relatório integrado (até 20 páginas) e slides de 15 minutos
 

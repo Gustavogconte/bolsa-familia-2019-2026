@@ -21,6 +21,29 @@ execução e as métricas do Spark, e rodo algumas consultas da gold.
 O notebook roda dentro do contêiner `jupyter`, que é o driver do Spark: a sessão abaixo sobe uma aplicação no YARN com
 os executores nos dois workers. Antes, é preciso subir o cluster (`docker compose up -d`) e esperar o NameNode sair do
 safe mode.
+
+```
+[Portal da Transparência] 94 arquivos mensais (CSV), baixados e convertidos na Parte 1
+        │  hdfs/ingestao_bronze.py (4 meses em paralelo, linhas conferidas contra a origem)
+        ▼
+[Bronze]  /datalake/bronze/bolsa_familia     um Parquet por base e mês, com as colunas de linhagem
+        │  spark/silver.py (as 16 regras da limpeza da Parte 1, em lotes de 3 meses)
+        ▼
+[Silver]  /datalake/silver/pagamentos        Parquet zstd particionado por ano e mês
+        │  spark/gold.py (esquema estrela e agregados, registrados no catálogo Hive)
+        ▼
+[Gold]    /datalake/gold (banco dw)          fato, 5 dimensões e 9 agregados
+        │  supabase/carga.py e mongodb/carga.py (agregados inteiros e um recorte da fato)
+        ▼
+[Serviço] Supabase (esquema dw) e MongoDB Atlas (dw_bolsa_familia)  ──▶  painel no Streamlit
+```
+
+| Camada | Tecnologia | Localização |
+|---|---|---|
+| Bronze | HDFS (fator de replicação 2) | `/datalake/bronze/bolsa_familia` |
+| Silver | Spark, Parquet zstd | `/datalake/silver/pagamentos` |
+| Gold | Spark SQL e catálogo Hive | `/datalake/gold`, banco `dw` |
+| Serviço | Supabase e MongoDB Atlas | esquema `dw` e banco `dw_bolsa_familia` (notebook 05) |
 """)
 
 code("""
@@ -232,6 +255,26 @@ md("""
 As consultas que leem só agregados respondem em 1 a 10 s, quase todo esse tempo de agendamento, e as que leem a fato
 levam de 46 s (C07, dois meses) a 4 min (C09 agrupa 16 meses por família). O experimento E7 compara essas consultas
 com as mesmas calculadas direto na silver.
+""")
+
+md("""
+## 6. Resumo do pipeline
+
+Para fechar, o funil de linhas da bronze até a camada de serviço. A bronze tem 14,4 milhões de linhas a mais que a
+silver porque a limpeza tira as linhas repetidas entre as bases (nov/2021 aparece nas duas) e as duplicadas exatas, e
+a gold tem uma linha por parcela da silver. Na nuvem vai só um recorte de 1 família em 3.000.
+""")
+
+code("""
+recorte = pd.read_csv(raiz / "data" / "metadados" / "supabase_tamanhos.csv").set_index("tabela")
+funil = pd.DataFrame([
+    ("Bronze (HDFS)", ing.linhas_hdfs.sum(), "Parquet por base e mês, conferido contra a origem"),
+    ("Silver (Parquet)", silver.count(), "depois das 16 regras da limpeza"),
+    ("Gold (fato_pagamento)", spark.table("dw.fato_pagamento").count(), "uma linha por parcela"),
+    ("Serviço (recorte da fato)", int(recorte.loc["fato_pagamento", "linhas_estimadas"]), "1 família em 3.000"),
+], columns=["camada", "linhas", "observação"])
+funil["linhas"] = funil["linhas"].map(lambda n: f"{n:,}".replace(",", "."))
+funil
 """)
 
 code("""
