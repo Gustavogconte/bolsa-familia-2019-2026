@@ -36,6 +36,7 @@ def main():
             s = s[s.variacao.str.startswith(comeca)]
         return float(s[col].median()) if len(s) else float("nan")
 
+    recortar_mapa()
     n = {"tamanhos": {f.name: list(Image.open(f).size) for f in FIG.iterdir() if f.suffix in (".png", ".jpg")}}
     copy_sem = med("E9", "Supabase", "COPY sem chaves estrangeiras nem índices")
     copy_com = med("E9", "Supabase", "COPY")
@@ -64,8 +65,112 @@ def main():
 
     # E1, técnicas e conclusões: preenchidos depois da rodada noturna (ver escrever_textos)
     n.update(textos_spark(r, q, med))
+    n.update(dados_graficos(r, med))
     (AQUI / "numeros.json").write_text(json.dumps(n, ensure_ascii=False, indent=1), encoding="utf-8")
     print("numeros.json gravado")
+
+
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def rotulo_mes(periodo) -> str:
+    p = str(periodo)
+    return f"{MESES[int(p[4:6]) - 1]}/{p[2:4]}"
+
+
+def recortar_mapa():
+    """O mapa da Parte 1 sem o título embutido (no slide o título é o do próprio slide)."""
+    origem = FIG / "fig07_mapa_taxa_municipios_2025.png"
+    if origem.exists():
+        im = Image.open(origem)
+        w, h = im.size
+        im.crop((0, int(h * 0.06), w, h)).save(FIG / "slide_mapa_cobertura_2025.png")
+
+
+def dados_graficos(r, med):
+    """Séries dos gráficos nativos dos slides: a gold (warehouse/resultados), os experimentos e a série mensal do
+    Supabase (a mesma da figura 10)."""
+    import sys
+    sys.path.insert(0, str(RAIZ))
+    gold = RAIZ / "warehouse" / "resultados"
+    g = {}
+
+    # famílias e valor real por família, mês a mês, com a fase vigente
+    from src.figuras_parte2 import serie_brasil
+    serie = serie_brasil()
+    g["serie_mes"] = [{"periodo": str(x.periodo), "fase": x.fase_vigente,
+                       "familias_mi": round(float(x.familias) / 1e6, 2),
+                       "valor_real": round(float(x.valor_real_familia))} for x in serie.itertuples()]
+
+    # saídas por mês desde 2024 e, em julho de 2025, por faixa do valor recebido em junho
+    c6 = pd.read_csv(gold / "C06.csv", dtype={"periodo": str})
+    c6 = c6[c6.periodo >= "202401"]
+    g["saidas_mes"] = [{"periodo": p, "rotulo": rotulo_mes(p), "mil": round(v / 1000)}
+                       for p, v in zip(c6.periodo, c6.saidas)]
+    c7 = pd.read_csv(gold / "C07.csv")
+    c7 = c7[c7.familias_em_junho >= 1000]  # as três primeiras faixas têm menos de 20 famílias
+    g["saidas_faixa"] = [{"faixa": f.replace(",99", ""), "pct": float(pc), "mil": round(sa / 1000)}
+                         for f, pc, sa in zip(c7.valor_em_junho, c7.pct_da_faixa_que_saiu, c7.sairam_em_julho)]
+
+    # cobertura por região em 2024: por habitante e por pessoa pobre
+    c8 = pd.read_csv(gold / "C08.csv")
+    tot = c8[c8.uf_ou_total == "total"].set_index("regiao")
+    g["regioes"] = [{"regiao": reg, "cobertura": float(tot.loc[reg, "cobertura"]),
+                     "por_100_pobres": float(tot.loc[reg, "familias_por_100_pobres"]),
+                     "pct_pobres": float(tot.loc[reg, "pct_pobres"])}
+                    for reg in ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"]]
+
+    # Auxílio Brasil: valor na base contra o total divulgado, nos meses com total oficial
+    c9 = pd.read_csv(gold / "C09.csv", dtype={"periodo": str})
+    c9 = c9[c9.valor_oficial_bi.notna()]
+    g["auxilio"] = [{"rotulo": rotulo_mes(p), "base": float(b), "oficial": float(o), "falta_pct": float(f)}
+                    for p, b, o, f in zip(c9.periodo, c9.valor_base_bi, c9.valor_oficial_bi, c9.pct_fora_da_base)]
+
+    # valor médio real por família em cada fase (reais de set/2026)
+    c2 = pd.read_csv(gold / "C02.csv")
+    g["fases_valor"] = [{"fase": f, "real": round(float(v)), "nominal": round(float(n_))}
+                        for f, v, n_ in zip(c2.fase, c2.valor_real_por_familia, c2.valor_por_familia)]
+
+    # E1: até onde cada motor chegou (maior fração com execução que terminou) e o tempo nela
+    e1 = r[r.experimento == "E1"].copy()
+    e1["mi"] = e1["tamanho"].str.extract(r"([\d.]+) mi de linhas")[0].astype(float)
+    e1["fracao"] = e1["tamanho"].str.split(" ").str[0]
+    g["e1_alcance"] = []
+    for tec, nome in [("pandas", "pandas"), ("DuckDB", "DuckDB"), ("PySpark local", "Spark local"),
+                      ("PySpark no YARN", "Spark no YARN")]:
+        ok = e1[(e1.tecnologia == tec) & (e1.status == "ok")]
+        if ok.empty:
+            continue
+        maior = ok["mi"].max()
+        quentes = ok[(ok["mi"] == maior) & (ok.fria.astype(str).str.lower() == "false")]["segundos"].median()
+        g["e1_alcance"].append({"motor": nome, "mi": float(maior), "fracao": ok[ok["mi"] == maior].fracao.iloc[0],
+                                "segundos": float(quentes)})
+
+    # técnicas: quantas vezes mais rápido com a técnica (mediana sem / mediana com)
+    pares = [("E12", "Agregado pronto na gold (C10)", "C10 na fato, cliente", "C10 no agregado, cliente", "segundos",
+              "Spark SQL"),
+             ("E11", "Índices no MongoDB (C09)", "C09, sem índices", "C09, com índices", "segundos_servidor", "MongoDB"),
+             ("E5", "Broadcast join com municípios", "sort-merge join", "broadcast join", "segundos", None),
+             ("E11", "Índices no Supabase (C07)", "C07, sem índices", "C07, com índices", "segundos_servidor", "Supabase"),
+             ("E4", "Schema declarado ao ler CSV", "CSV, inferSchema", "CSV, schema explícito (StructType)", "segundos",
+              None),
+             ("E3", "Parquet no lugar do CSV", "CSV, ler e agregar", "Parquet zstd, ler e agregar", "segundos", None),
+             ("E8", "Cache numa consulta repetida", "sem cache", "com cache() (a 1ª execução preenche)", "segundos",
+              None),
+             ("E6", "Partição por mês", "um mês (jul/2025), sem partição",
+              "um mês (jul/2025), particionada por ano/mês", "segundos", None)]
+    g["tecnicas"] = []
+    for exp, rotulo, lenta, rapida, col, tecnologia in pares:
+        a, b = med(exp, tecnologia, lenta, col=col), med(exp, tecnologia, rapida, col=col)
+        if a == a and b == b and b > 0:
+            g["tecnicas"].append({"tecnica": rotulo, "exp": exp, "vezes": round(a / b, 1), "sem": a, "com": b})
+    g["tecnicas"].sort(key=lambda t: -t["vezes"])
+
+    # E10 e E9: tempo de consulta (cliente) e carga do recorte
+    g["e10"] = {c: {t: med("E10", t, f"{c}, cliente") for t in ["Spark SQL", "Supabase", "MongoDB"]}
+                for c in ["C01", "C07", "C09", "C10"]}
+    g["carga"] = {"Supabase": med("E9", "Supabase", "COPY"), "MongoDB": med("E9", "MongoDB", "insert_many, lotes de 10.000")}
+    return g
 
 
 def textos_spark(r, q, med):
