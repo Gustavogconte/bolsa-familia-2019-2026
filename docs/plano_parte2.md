@@ -323,6 +323,15 @@ vezes o Parquet na memória. E6: a cópia sem partição levou 48 min (63 GB de 
 de um mês leva o mesmo tempo nas duas (~4,5 s): a cópia lê 56 MB contra 12 MB da particionada, porque cada arquivo
 junta pedaços de ~170 mil linhas de um mesmo mês e as estatísticas por página do Parquet pulam os outros meses.
 
+**01/12, duas quedas e a VM em 11 GB.** A rodada de 30/11 caiu às 15h42 no E7 (às 15h05 a VM já matava executores
+por falta de memória, e depois o Docker parou); o E7 foi completado de manhã (C10 nas duas camadas e conferência da
+C09: as quatro consultas que terminam nas duas camadas dão o mesmo resultado). Às 09h11 o Windows travou de vez no
+E2, com 3 executores: com a VM podendo crescer até 13 GB, sobravam ~0,4 GB para o Windows e os programas abertos. A
+VM passou para 11 GB (`.wslconfig`; o anterior ficou em `.wslconfig.13gb.bak`) e o E2 é refeito inteiro nessa
+condição, seguido do E1 (`noite6.sh`); as linhas do E2 com 13 GB ficaram em `benchmarks/_tmp/e2_vm13gb.csv` (1 e 2
+executores: 535 e ~330 s). Os outros experimentos rodaram com 13 GB; o E1 e o E2 são comparações internas, que não
+dependem disso.
+
 ## Para continuar no PC
 
 1. Instalar o Docker Desktop (com WSL 2) e o Git.
