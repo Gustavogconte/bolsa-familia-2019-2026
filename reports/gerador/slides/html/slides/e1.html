@@ -1,0 +1,48 @@
+<section id="e1" class="claro">
+<div class="topo">
+<p class="secao">Desempenho</p>
+<h2 class="titulo">Só o Spark no YARN fez a base inteira</h2>
+</div>
+<div class="duas-colunas">
+<div class="grafico" style="width:1100px; flex:none; gap:36px">
+<p class="rotulo">Maior parte da base em que cada ferramenta terminou o mesmo agregado (milhões de linhas)</p>
+<div style="display:flex; flex-direction:column; gap:36px">
+<div class="linha-barra surge" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome">pandas</p><p class="legenda">sem memória em 5%</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-contexto" style="position:absolute; left:0; top:0; width:7px; height:56px"></div>
+<p class="barra-valor" style="position:absolute; left:23px; top:10px; width:400px">14 mi (1%)</p>
+</div>
+</div>
+<div class="linha-barra surge d1" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome">DuckDB</p><p class="legenda">sem memória em 50%</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-contexto" style="position:absolute; left:0; top:0; width:200px; height:56px; border-radius:0 8px 8px 0"></div>
+<p class="barra-valor" style="position:absolute; left:216px; top:10px; width:400px">405 mi (25%)</p>
+</div>
+</div>
+<div class="linha-barra surge d2" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome">Spark local</p><p class="legenda">sem memória em 100%</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-contexto" style="position:absolute; left:0; top:0; width:398px; height:56px; border-radius:0 8px 8px 0"></div>
+<p class="barra-valor" style="position:absolute; left:414px; top:10px; width:370px">807 mi (50%)</p>
+</div>
+</div>
+<div class="linha-barra surge d3" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome" style="font-weight:700">Spark no YARN</p><p class="legenda">base inteira</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-azul" style="position:absolute; left:0; top:0; width:806px; height:56px"></div>
+<p class="barra-valor" style="position:absolute; left:406px; top:10px; width:380px; text-align:right; color:var(--cartao)">1.634 mi (100%)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lado">
+<div class="dado surge d2"><p class="num c-azul">18 min</p><p class="legenda">para o Spark no YARN agregar a base inteira, 1,63 bilhão de linhas</p></div>
+<div class="dado surge d3"><p class="num">143 s</p><p class="legenda">para o DuckDB com 405 milhões de linhas, o mais rápido até onde coube na memória</p></div>
+<p class="texto c-tinta surge d4">O pandas, o DuckDB e o Spark local pararam por falta de memória.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>É o mesmo agregado (parcelas, valor e famílias distintas por mês e UF) em frações da silver, com 5 execuções por tamanho (3 em 50% e 100%) e a mediana das quentes. Com um mês, o Spark gasta quase tudo só para subir a aplicação, e enquanto o dado cabe na memória o DuckDB é o mais rápido. Contar famílias distintas guarda cada par de mês, UF e família, então o pandas (5 GB), o DuckDB (4 GB) e o Spark local (4 GB de heap para 12 tarefas) ficam sem memória pelo caminho, e o Spark no YARN, que divide o trabalho entre os executores e grava o shuffle no disco, termina a base inteira.</aside>
+</section>

@@ -1,0 +1,30 @@
+<section id="base" class="claro">
+<div class="topo">
+<p class="secao">A base</p>
+<h2 class="titulo">Quantas famílias o programa atendeu e quanto pagou</h2>
+</div>
+<div style="display:flex; flex-direction:column; justify-content:space-between; flex:1">
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:40px">
+<div class="dado surge"><p class="num c-azul">1,65 bi</p><p class="legenda">pagamentos, uma linha por parcela paga</p></div>
+<div class="dado surge d1"><p class="num">93</p><p class="legenda">meses, de janeiro de 2019 a setembro de 2026</p></div>
+<div class="dado surge d2"><p class="num">5.570</p><p class="legenda">municípios, com população e renda do IBGE</p></div>
+<div class="dado surge d3"><p class="num">183 GB</p><p class="legenda">de CSV, que viraram 15,9 GB em Parquet</p></div>
+</div>
+<div class="surge d3" style="display:flex; flex-direction:column; gap:14px">
+<p class="rotulo">As três fases, na proporção dos meses</p>
+<div style="display:flex; gap:8px">
+<div class="faixa-fase bg-azul" style="width:602px"><p class="faixa-nome">Bolsa Família</p></div>
+<div class="faixa-fase bg-laranja" style="width:284px"><p class="faixa-nome">Auxílio Brasil</p></div>
+<div class="faixa-fase bg-verde" style="width:762px"><p class="faixa-nome">Novo Bolsa Família</p></div>
+</div>
+<div style="display:flex; gap:8px">
+<p class="legenda" style="width:602px; flex:none">jan/2019 a out/2021, 34 meses</p>
+<p class="legenda" style="width:284px; flex:none">nov/2021 a fev/2023, 16 meses</p>
+<p class="legenda" style="width:762px; flex:none">mar/2023 a set/2026, 43 meses</p>
+</div>
+</div>
+<p class="texto surge d4" style="max-width:1320px">Na Parte 1, a coleta, a limpeza e a análise foram feitas numa máquina, com DuckDB. Na Parte 2, a mesma base passou por um cluster Spark, virou um data warehouse e foi para dois bancos na nuvem.</p>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>A base são os pagamentos mensais do Portal da Transparência: cada linha é uma parcela paga a uma família num mês, com o NIS, o município e o valor. São 1,65 bilhão de linhas em 93 meses. A segunda fonte é o IBGE, com população, renda, pobreza e o IPCA para corrigir os valores. O programa mudou de nome duas vezes, e as três fases aparecem nessa barra.</aside>
+</section>

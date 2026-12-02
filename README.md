@@ -11,7 +11,8 @@ Atlas) e mediu o desempenho de cada escolha.
   MongoDB Atlas).
 - **Relatório integrado:** `reports/relatorio_final.docx` (e `.pdf`), gerado a partir do modelo das atividades
   (`reports/modelo_relatorio.docx`). O da Parte 1 continua em `reports/relatorio_etapa1.docx`.
-- **Slides (15 minutos):** `reports/apresentacao.pptx` (e `.pdf`).
+- **Slides (15 minutos):** `reports/apresentacao.html` (abre no navegador) e `reports/apresentacao.pdf`. A versão
+  anterior, em PowerPoint, ficou de reserva em `reports/apresentacao.pptx`.
 - **Notebooks:** 01 a 03 (Parte 1) e 04 a 06 (Parte 2), todos executados, com as saídas.
 
 O Portal publica o Bolsa Família desde jan/2013, mas a coleta começa em jan/2019, que é o início do recorte. Os meses
@@ -119,7 +120,7 @@ docker compose exec jupyter python src/figuras_parte2.py                        
 | Totais oficiais do Auxílio Brasil, com a fonte de cada número | `docs/totais_oficiais_auxilio_brasil.csv` |
 | Experimentos E1–E12 (uma linha por execução) | `benchmarks/resultados.csv` |
 | Figuras do relatório | `reports/figuras/` (1 a 9 da Parte 1 e 10 a 23 da Parte 2) |
-| Relatório integrado e slides | `reports/relatorio_final.docx` e `.pdf`, `reports/apresentacao.pptx` e `.pdf` |
+| Relatório integrado e slides | `reports/relatorio_final.docx` e `.pdf`, `reports/apresentacao.html` e `.pdf` (e o `.pptx` de reserva) |
 
 ## Parte 1
 

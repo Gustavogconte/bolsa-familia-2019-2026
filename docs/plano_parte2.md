@@ -349,6 +349,14 @@ Limitações e trabalhos futuros, Referências, o diagrama da estrela (fig23) e 
 relatório, dos slides e dos notebooks foi revisado no estilo de escrita do usuário (sem ponto e vírgula, travessão e
 negrito no meio do texto, sem citar o enunciado). O relatório ficou com 20 páginas e os slides com 15.
 
+**02/12: slides refeitos em HTML.** O relatório, o roteiro e os notebooks foram aprovados, e os slides foram refeitos
+em HTML com o mesmo conteúdo, os mesmos títulos e as mesmas notas, num visual mais caprichado. A capa, o painel e o
+fecho ficaram em azul-marinho, os gráficos são desenhados no próprio HTML com os números de `numeros.json`, o mapa
+ganhou a legenda como texto (`slide_mapa_municipios_2025.png`, sem a barra de cores) e as cores das fases são as
+mesmas do painel. Os arquivos ficam em `reports/gerador/slides/html/`, o `montar_html.py` gera
+`reports/apresentacao.html` e o PDF pelo Edge, e o deck também foi publicado no Claude para apresentar pelo navegador.
+O `.pptx` anterior ficou de reserva.
+
 ## Para continuar no PC
 
 1. Instalar o Docker Desktop (com WSL 2) e o Git.

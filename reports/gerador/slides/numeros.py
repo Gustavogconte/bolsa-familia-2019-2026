@@ -79,12 +79,17 @@ def rotulo_mes(periodo) -> str:
 
 
 def recortar_mapa():
-    """O mapa da Parte 1 sem o título embutido (no slide o título é o do próprio slide)."""
+    """O mapa da Parte 1 sem o título embutido (no slide o título é o do próprio slide), e um recorte só do mapa, sem
+    a barra de cores, para os slides em HTML (lá a legenda é texto)."""
     origem = FIG / "fig07_mapa_taxa_municipios_2025.png"
     if origem.exists():
         im = Image.open(origem)
         w, h = im.size
-        im.crop((0, int(h * 0.06), w, h)).save(FIG / "slide_mapa_cobertura_2025.png")
+        recorte = im.crop((0, int(h * 0.06), w, h))
+        recorte.save(FIG / "slide_mapa_cobertura_2025.png")
+        rw, rh = recorte.size
+        recorte.crop((int(rw * 0.035), int(rh * 0.018), int(rw * 0.636), int(rh * 0.952))).save(
+            FIG / "slide_mapa_municipios_2025.png", optimize=True)
 
 
 def dados_graficos(r, med):

@@ -1,0 +1,47 @@
+<section id="consultas" class="claro">
+<div class="topo">
+<p class="secao">Desempenho</p>
+<h2 class="titulo">Nos agregados, os bancos respondem no tempo da rede</h2>
+</div>
+<div class="duas-colunas">
+<div class="grafico surge" style="width:1100px; flex:none; gap:16px">
+<p class="rotulo">Tempo de cada consulta no recorte, visto pelo cliente (segundos, mediana de 4 execuções)</p>
+<div class="legenda-cores">
+<div class="item-cor"><div class="amostra bg-contexto"></div><p class="eixo c-tinta">Spark SQL, no PC</p></div>
+<div class="item-cor"><div class="amostra bg-azul"></div><p class="eixo c-tinta">Supabase</p></div>
+<div class="item-cor"><div class="amostra bg-verde"></div><p class="eixo c-tinta">MongoDB Atlas</p></div>
+</div>
+<div style="display:flex; flex-direction:column">
+<div style="height:420px; display:flex; align-items:flex-end; gap:118px; border-bottom:2px solid var(--linha)">
+<div style="display:flex; align-items:flex-end; gap:12px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">1,23 s</p><div class="coluna bg-contexto" style="width:88px; height:360px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,02 s</p><div class="coluna bg-azul" style="width:88px; height:7px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,02 s</p><div class="coluna bg-verde" style="width:88px; height:7px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:12px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,40 s</p><div class="coluna bg-contexto" style="width:88px; height:118px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,05 s</p><div class="coluna bg-azul" style="width:88px; height:15px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,90 s</p><div class="coluna bg-verde" style="width:88px; height:264px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:12px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,71 s</p><div class="coluna bg-contexto" style="width:88px; height:208px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,31 s</p><div class="coluna bg-azul" style="width:88px; height:89px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,56 s</p><div class="coluna bg-verde" style="width:88px; height:163px"></div></div>
+</div>
+</div>
+<div style="display:flex; gap:118px; padding-top:14px">
+<p class="eixo c-tinta" style="width:288px; flex:none; text-align:center">Agregado (C01)</p>
+<p class="eixo c-tinta" style="width:288px; flex:none; text-align:center">Fato, 2 meses (C07)</p>
+<p class="eixo c-tinta" style="width:288px; flex:none; text-align:center">Fato inteira (C10)</p>
+</div>
+</div>
+</div>
+<div class="lado">
+<div class="dado surge d1"><p class="num c-azul">22 ms</p><p class="legenda">uma consulta leve nos dois bancos, praticamente a ida e volta na rede até São Paulo</p></div>
+<div class="dado surge d2"><p class="num-m">55 s e 5,4 min</p><p class="legenda">para carregar o recorte da fato no Supabase e no MongoDB</p></div>
+<p class="texto c-tinta surge d3">O Spark leva quase 1 s em qualquer consulta só para agendar os jobs, então fica para o processamento pesado.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Aqui são as mesmas consultas no recorte, nos três. Numa consulta sobre um agregado, os dois bancos respondem em uns 22 ms, que é praticamente a ida e volta pela rede até São Paulo, e o Spark leva mais de 1 segundo, só para agendar os jobs no YARN. Nas consultas que leem a fato, o Supabase foi o mais rápido. Na carga, o Supabase levou 55 segundos com COPY e o MongoDB mais de 5 minutos com insert_many.</aside>
+</section>

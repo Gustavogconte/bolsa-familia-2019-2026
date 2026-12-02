@@ -1,0 +1,31 @@
+<section id="estrela" class="claro">
+<div class="topo">
+<p class="secao">Data warehouse</p>
+<h2 class="titulo">A gold é um esquema estrela com uma linha por parcela</h2>
+</div>
+<div style="display:flex; gap:64px; align-items:center">
+<!-- dim_tempo 0,0,280,100  dim_faixa_valor 300,0  dim_municipio 600,0  fato 295,200,290,120  dim_programa 0,420  dim_situacao 600,420 -->
+<div class="surge" style="position:relative; width:880px; height:520px; flex:none">
+<svg aria-label="Linhas ligando as cinco dimensões à tabela fato" width="880" height="520" viewBox="0 0 880 520" style="position:absolute; left:0; top:0">
+<path d="M440 100 V200" fill="none" stroke="#9AA7B6" stroke-width="3"/>
+<path d="M140 100 V240 H295" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M140 420 V280 H295" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M740 100 V240 H585" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M740 420 V280 H585" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<div class="dim" style="left:0; top:0"><p class="dim-nome">dim_tempo</p><p class="legenda">mês, IPCA e piso</p></div>
+<div class="dim" style="left:300px; top:0"><p class="dim-nome">dim_faixa_valor</p><p class="legenda">9 faixas de valor</p></div>
+<div class="dim" style="left:600px; top:0"><p class="dim-nome">dim_municipio</p><p class="legenda">UF, porte e renda</p></div>
+<div class="dim" style="left:295px; top:200px; width:290px; height:120px; background:var(--marinho); border-color:var(--marinho)"><p class="dim-nome c-claro">fato_pagamento</p><p class="legenda c-claro-2">1,63 bi de parcelas</p></div>
+<div class="dim" style="left:0; top:420px"><p class="dim-nome">dim_programa</p><p class="legenda">as 3 fases</p></div>
+<div class="dim" style="left:600px; top:420px"><p class="dim-nome">dim_situacao</p><p class="legenda">5 marcas da limpeza</p></div>
+</div>
+<div class="cartao surge d2" style="width:720px; flex:none; box-sizing:border-box; gap:24px">
+<p class="subtitulo">10 consultas sobre a gold</p>
+<ul class="lista"><li>famílias por 100 mil habitantes por fase</li><li>ranking das UFs por cobertura</li><li>entradas e saídas de famílias por mês</li><li>cobertura contra pobreza por UF</li><li>Auxílio Brasil contra os totais oficiais</li></ul>
+<p class="texto c-tinta">Nos agregados elas levam de 0,5 a 10 s, e na fato, de 46 s a 4 min.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>O processo de negócio é o pagamento mensal, e o grão é uma parcela paga a uma família num mês. A fato guarda as chaves substitutas das cinco dimensões, o id_familia como dimensão degenerada, o valor e o valor real, que são aditivos, e os meses de atraso, que não são. A dimensão de situação junta as 5 marcas da limpeza em 32 combinações. Em cima disso escrevi 10 consultas, que voltam no Supabase, no MongoDB e nos testes de desempenho.</aside>
+</section>

@@ -1,0 +1,28 @@
+<section id="bancos" class="claro">
+<div class="topo">
+<p class="secao">Nuvem</p>
+<h2 class="titulo">Os dois bancos dão o mesmo resultado, mas o Supabase carrega e consulta mais rápido</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:40px">
+<div class="surge" style="display:grid; grid-template-columns:440px 612px 612px">
+<div class="cel-topo"></div>
+<div class="cel-topo"><div class="medalha bg-azul"></div><p class="subtitulo">Supabase</p></div>
+<div class="cel-topo"><div class="medalha bg-verde"></div><p class="subtitulo">MongoDB Atlas</p></div>
+<div class="cel"><p class="rotulo">Modelo</p></div>
+<div class="cel"><p class="legenda c-tinta">PostgreSQL 17, esquema estrela com chaves estrangeiras</p></div>
+<div class="cel"><p class="legenda c-tinta">documentos, com a UF e a região dentro de cada parcela</p></div>
+<div class="cel"><p class="rotulo">Espaço usado no plano grátis</p></div>
+<div class="cel"><p class="num-p">209 de 500 MB</p><div class="medidor"><div class="bg-azul" style="width:234px; height:12px"></div></div></div>
+<div class="cel"><p class="num-p">199 de 512 MB</p><div class="medidor"><div class="bg-verde" style="width:218px; height:12px"></div></div></div>
+<div class="cel"><p class="rotulo">Carga do recorte da fato</p></div>
+<div class="cel"><div style="display:flex; align-items:baseline; gap:14px"><p class="num-p">55 s</p><p class="legenda">com COPY</p></div></div>
+<div class="cel"><div style="display:flex; align-items:baseline; gap:14px"><p class="num-p">5,4 min</p><p class="legenda">com insert_many</p></div></div>
+<div class="cel"><p class="rotulo">Consultas na fato do recorte</p></div>
+<div class="cel"><p class="num-p">0,05 a 0,31 s</p></div>
+<div class="cel"><p class="num-p">0,55 a 0,90 s</p></div>
+</div>
+<p class="texto surge d2" style="max-width:1400px">Na nuvem vão os agregados inteiros e um recorte de 1 família em 3.000 (550 mil parcelas). As 10 consultas dão o mesmo resultado no Spark, no Supabase e no MongoDB, comparadas célula a célula.</p>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Os planos grátis têm 500 MB no Supabase e 512 MB no MongoDB, e a fato inteira tem 17,6 GB, então mandei os agregados inteiros e um recorte sorteado pelo hash da família, o mesmo nos dois bancos. No Supabase a carga com COPY levou 55 segundos, e no MongoDB, com insert_many em lotes de 10 mil, uns 5 minutos, porque o M0 limita a vazão. No MongoDB a fato é desnormalizada, com a UF e a região dentro do documento, porque quase toda consulta agrupa por elas.</aside>
+</section>

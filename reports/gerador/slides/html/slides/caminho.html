@@ -1,0 +1,28 @@
+<section id="caminho" class="claro">
+<div class="topo">
+<p class="secao">Arquitetura</p>
+<h2 class="titulo">O caminho dos dados, da fonte até o painel</h2>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:40px">
+<div style="display:flex; align-items:stretch">
+<div class="no surge"><p class="etiqueta">Fonte</p><p class="no-nome">Portal da Transparência</p><p class="legenda">94 arquivos mensais em CSV, 183 GB</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d1"><p class="etiqueta c-bronze">Bronze</p><p class="no-nome">HDFS</p><p class="legenda">1,65 bi de linhas, conferidas contra a origem</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d1"><p class="etiqueta c-prata">Silver</p><p class="no-nome">PySpark</p><p class="legenda">1,63 bi de linhas limpas, em Parquet por ano e mês</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d2"><p class="etiqueta c-ouro">Gold</p><p class="no-nome">Spark SQL</p><p class="legenda">esquema estrela com 15 tabelas no Hive</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d3"><p class="etiqueta">Serviço</p><p class="no-nome">Supabase e MongoDB</p><p class="legenda">agregados inteiros e um recorte da fato</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d3"><p class="etiqueta">Painel</p><p class="no-nome">Streamlit</p><p class="legenda">lê os dois bancos, com filtros na consulta</p></div>
+</div>
+<div class="surge d4" style="display:flex; gap:24px">
+<div class="grupo" style="width:257px"><p class="legenda">Parte 1: baixado, convertido e limpo com DuckDB</p></div>
+<div class="grupo" style="width:819px"><p class="grupo-nome">Cluster em Docker Compose no PC</p><p class="legenda">HDFS e YARN com 2 workers, Spark 4.0.5 e Hadoop 3.4.3, 4 executores de 2 núcleos e 1 GB. O NIS nunca sai daqui: na gold ele vira o id_familia, um hash com sal.</p></div>
+<div class="grupo" style="width:538px"><p class="grupo-nome">Nuvem, planos grátis</p><p class="legenda">Os dois em São Paulo, e o painel entra com usuários só de leitura.</p></div>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Os dados saem do Portal, entram no HDFS como bronze, sem mudar nada, só com as colunas de origem e data de ingestão. O Spark limpa e grava a silver em Parquet, particionada por ano e mês. A gold é o data warehouse em esquema estrela. Da gold, uma parte vai para o Supabase e o MongoDB, e o painel lê esses bancos. Tudo até a gold roda no cluster em Docker no meu PC.</aside>
+</section>

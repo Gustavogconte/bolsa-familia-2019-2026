@@ -1,0 +1,25 @@
+<section id="camadas" class="claro">
+<div class="topo">
+<p class="secao">Arquitetura</p>
+<h2 class="titulo">Cada camada foi conferida contra a Parte 1</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:32px">
+<div class="cartao surge" style="gap:22px">
+<div style="display:flex; align-items:center; gap:16px"><div class="medalha bg-bronze"></div><p class="subtitulo">Bronze no HDFS</p></div>
+<div class="dado"><p class="num c-bronze">14 min</p><p class="legenda">tempo da etapa</p></div>
+<ul class="lista"><li>1.647.824.350 linhas conferidas contra a origem</li><li>2 cópias de cada bloco nos dois DataNodes</li><li>fsck sem nenhum bloco faltando</li></ul>
+</div>
+<div class="cartao surge d1" style="gap:22px">
+<div style="display:flex; align-items:center; gap:16px"><div class="medalha bg-prata"></div><p class="subtitulo">Silver em PySpark</p></div>
+<div class="dado"><p class="num c-prata">152 min</p><p class="legenda">tempo da etapa</p></div>
+<ul class="lista"><li>as 16 regras da limpeza da Parte 1</li><li>18 contagens por mês batendo nos 93 meses</li><li>achou um erro da Parte 1 (UNION ALL)</li></ul>
+</div>
+<div class="cartao surge d2" style="gap:22px">
+<div style="display:flex; align-items:center; gap:16px"><div class="medalha bg-ouro"></div><p class="subtitulo">Gold em Spark SQL</p></div>
+<div class="dado"><p class="num c-ouro">196 min</p><p class="legenda">tempo da etapa</p></div>
+<ul class="lista"><li>fato, 5 dimensões e 9 agregados</li><li>agregado de município e mês igual ao da Parte 1</li><li>518.022 linhas sem nenhuma diferença</li></ul>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>A bronze levou 14 minutos para os 94 pares de base e mês, com 4 em paralelo, e cada mês tem a contagem conferida contra o arquivo de origem. A silver reescreve em PySpark as regras de limpeza da Parte 1 e levou 152 minutos em lotes de 3 meses. Comparando as contagens com a Parte 1, achei um erro dela: o UNION ALL do DuckDB junta as colunas pela posição e desfazia a troca dos rótulos em novembro de 2021. A gold levou 196 minutos e o agregado de município e mês bate com o da Parte 1.</aside>
+</section>

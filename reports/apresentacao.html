@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentação - Bolsa Família 2019 a 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Bolsa Família 2019 a 2026. Capa, painel e fecho em azul-marinho, conteúdo em papel claro.
+   As três fases usam as mesmas cores do painel. Nos gráficos, cinza é contexto e azul é o que o slide quer mostrar. */
+body {
+  --marinho: #0F2236;
+  --marinho-2: #1A3452;
+  --marinho-linha: #2E4B6B;
+  --papel: #F2F4F7;
+  --cartao: #FCFDFE;
+  --tinta: #14233A;
+  --tinta-2: #3F4F64;
+  --apagado: #5E6E82;
+  --linha: #D8DEE6;
+  --trilho: #E3E8EE;
+  --contexto: #7F8C9D;
+  --azul: #2463C9;
+  --azul-claro: #E4ECF8;
+  --laranja: #D9601F;
+  --verde: #0A8A6E;
+  --bronze: #8E5527;
+  --prata: #5A6B7E;
+  --ouro: #8A6A0C;
+  --no-escuro: #F2F5F9;
+  --no-escuro-2: #B5C4D6;
+  --azul-no-escuro: #4F8BE6;
+  --laranja-no-escuro: #E57434;
+  --verde-no-escuro: #1FAF8A;
+  --destaque-no-escuro: #8FB5EE;
+  font-family: 'Public Sans', Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--tinta-2);
+}
+
+section { counter-increment: page; }
+
+/* tipos de slide */
+.claro { background: var(--papel); padding: 128px 128px 160px; display: flex; flex-direction: column; gap: 48px; }
+.escuro { background: var(--marinho); color: var(--no-escuro-2); padding: 128px 128px 160px; display: flex; flex-direction: column; gap: 48px; }
+.capa { background: var(--marinho); color: var(--no-escuro-2); padding: 128px; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* topo: seção e título, sempre no mesmo lugar */
+.topo { display: flex; flex-direction: column; gap: 14px; }
+.secao { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: 3px; text-transform: uppercase; color: var(--azul); }
+.titulo { font-family: 'Archivo', Arial, sans-serif; font-size: 60px; font-weight: 650; line-height: 1.1; letter-spacing: -0.5px; color: var(--tinta); }
+.escuro .secao, .capa .secao { color: var(--destaque-no-escuro); }
+.escuro .titulo, .capa .titulo { color: var(--no-escuro); }
+
+/* rodapé */
+.rodape { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; font-size: 24px; line-height: 1.2; color: var(--apagado); }
+.escuro .rodape { color: var(--no-escuro-2); }
+.pg::after { content: counter(page); }
+
+/* texto */
+.num { font-family: 'Archivo', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -2px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.num-m { font-family: 'Archivo', Arial, sans-serif; font-size: 60px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.subtitulo { font-family: 'Archivo', Arial, sans-serif; font-size: 40px; font-weight: 650; line-height: 1.15; color: var(--tinta); }
+.texto { font-size: 30px; line-height: 1.4; color: var(--tinta-2); }
+.legenda { font-size: 24px; line-height: 1.35; color: var(--apagado); }
+.rotulo { font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--tinta); }
+.etiqueta { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: 3px; text-transform: uppercase; color: var(--apagado); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.lista { margin: 0; padding-left: 34px; font-size: 30px; line-height: 1.35; color: var(--tinta-2); }
+.lista li { margin: 0 0 14px; }
+
+/* blocos */
+.dado { display: flex; flex-direction: column; gap: 12px; }
+.lado { width: 500px; flex: none; display: flex; flex-direction: column; gap: 40px; }
+.duas-colunas { display: flex; gap: 64px; align-items: flex-start; }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 6px 24px rgba(20, 35, 58, 0.06); }
+.cartao-escuro { background: var(--marinho-2); border: 1px solid var(--marinho-linha); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+
+/* arquitetura */
+.no { width: 257px; flex: none; box-sizing: border-box; background: var(--cartao); border: 1px solid var(--linha); border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 24px rgba(20, 35, 58, 0.06); }
+.no-nome { font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 650; line-height: 1.15; color: var(--tinta); }
+.grupo { flex: none; box-sizing: border-box; border-top: 3px solid var(--contexto); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.grupo-nome { font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 650; line-height: 1.2; color: var(--tinta); }
+.faixa-fase { height: 72px; flex: none; box-sizing: border-box; border-radius: 10px; display: flex; align-items: center; padding: 0 18px; }
+.faixa-nome { font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--cartao); }
+.medalha { width: 30px; height: 30px; border-radius: 50%; flex: none; }
+.dim { position: absolute; box-sizing: border-box; width: 280px; height: 100px; background: var(--cartao); border: 2px solid var(--azul); border-radius: 14px; padding: 12px 18px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.dim-nome { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--tinta); }
+
+/* comparação dos bancos */
+.cel { box-sizing: border-box; padding: 18px 28px 18px 0; border-top: 1px solid var(--linha); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.cel-topo { box-sizing: border-box; padding: 0 28px 16px 0; display: flex; align-items: center; gap: 14px; }
+.num-p { font-family: 'Archivo', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.medidor { width: 560px; height: 12px; border-radius: 6px; background: var(--trilho); overflow: hidden; }
+a { color: inherit; }
+
+/* gráficos */
+.grafico { display: flex; flex-direction: column; gap: 20px; }
+.legenda-cores { display: flex; gap: 36px; align-items: center; }
+.item-cor { display: flex; gap: 12px; align-items: center; }
+.amostra { width: 26px; height: 26px; border-radius: 6px; }
+.amostra-linha { width: 40px; height: 6px; border-radius: 3px; }
+.linha-barra { display: flex; align-items: center; gap: 20px; }
+.barra-nome { font-size: 30px; line-height: 1.2; color: var(--tinta); }
+.barra { height: 44px; background: var(--contexto); border-radius: 0 8px 8px 0; }
+.barra-valor { font-size: 30px; font-weight: 600; line-height: 1.2; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.coluna { background: var(--contexto); border-radius: 8px 8px 0 0; }
+.valor-coluna { font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--tinta); text-align: center; font-variant-numeric: tabular-nums; }
+.eixo { font-size: 24px; line-height: 1.25; color: var(--apagado); }
+
+/* movimento na chegada do slide */
+@keyframes surge { from { opacity: 0; transform: translateY(18px); } }
+.surge { animation: surge 0.5s ease-out both; }
+.d1 { animation-delay: 0.12s; }
+.d2 { animation-delay: 0.24s; }
+.d3 { animation-delay: 0.36s; }
+.d4 { animation-delay: 0.48s; }
+
+/* cores (no fim para valerem sobre as classes de texto) */
+.c-tinta { color: var(--tinta); }
+.c-apagado { color: var(--apagado); }
+.c-azul { color: var(--azul); }
+.c-laranja { color: var(--laranja); }
+.c-verde { color: var(--verde); }
+.c-bronze { color: var(--bronze); }
+.c-prata { color: var(--prata); }
+.c-ouro { color: var(--ouro); }
+.c-claro { color: var(--no-escuro); }
+.c-claro-2 { color: var(--no-escuro-2); }
+.c-destaque { color: var(--destaque-no-escuro); }
+.bg-azul { background: var(--azul); }
+.bg-laranja { background: var(--laranja); }
+.bg-verde { background: var(--verde); }
+.bg-contexto { background: var(--contexto); }
+.bg-bronze { background: var(--bronze); }
+.bg-prata { background: var(--prata); }
+.bg-ouro { background: var(--ouro); }
+.bg-trilho { background: var(--trilho); }
+
+
+html, body { margin: 0; height: 100%; }
+body { background: #0B1622; overflow: hidden; counter-reset: page; }
+.palco { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.deck { position: relative; width: 1920px; height: 1080px; flex: none; }
+.deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box;
+  overflow: hidden; visibility: hidden; }
+.deck > section.atual { visibility: visible; }
+section h1, section h2, section h3, section p, section ul, section ol { margin: 0; }
+section img, section svg { display: block; }
+section aside { display: none; }
+.deck > section:not(.vivo) .surge { animation: none; }
+.notas { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; padding: 16px 24px;
+  background: rgba(11, 22, 34, 0.94); color: #E6ECF3; font: 18px/1.5 'Public Sans', Arial, sans-serif;
+  border-top: 1px solid #2E4B6B; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  .palco { position: static; display: block; }
+  .deck { width: auto; height: auto; transform: none !important; }
+  .deck > section { position: relative; visibility: visible; break-after: page; page-break-after: always; }
+  .surge { animation: none !important; }
+  .notas { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div class="palco"><div class="deck">
+<section id="capa" class="capa">
+<div style="display:flex; flex-direction:column; gap:24px">
+<p class="secao surge">UTFPR Santa Helena · Introdução a Big Data e Data Analytics</p>
+<h1 class="surge d1" style="font-family:'Archivo', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.04; letter-spacing:-2px; color:var(--no-escuro)">Bolsa Família, Auxílio Brasil<br>e Novo Bolsa Família</h1>
+<p class="surge d2" style="font-size:40px; line-height:1.3; color:var(--no-escuro-2); max-width:1320px">1,65 bilhão de pagamentos de 2019 a 2026, do Portal da Transparência até o painel</p>
+<p class="surge d2" style="font-size:24px; color:var(--no-escuro-2)">Gustavo Conte · dezembro de 2026</p>
+</div>
+<div class="surge d3" style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:24px; color:var(--no-escuro-2)">Famílias que receberam por mês, de jan/2019 a set/2026</p>
+<svg aria-label="Linha das famílias que receberam em cada mês, de 13,8 milhões em janeiro de 2019 a 21,3 milhões em janeiro de 2023 e 18,7 milhões em setembro de 2026, com a cor de cada fase" width="1664" height="200" viewBox="0 0 1664 200">
+<path d="M0 160.9 L18.1 158.1 L36.2 154.3 L54.3 154 L72.3 150 L90.4 155.1 L108.5 159.4 L126.6 159.6 L144.7 165 L162.8 165.6 L180.9 171.6 L199 172 L217 170.9 L235.1 171.1 L253.2 174.1 L271.3 151.3 L289.4 151.1 L307.5 151.1 L325.6 151.1 L343.7 151.1 L361.7 151.3 L379.8 151.3 L397.9 151.3 L416 151.3 L434.1 152.1 L452.2 151.5 L470.3 146.6 L488.3 144.9 L506.4 143.2 L524.5 143.4 L542.6 143.4 L560.7 144 L578.8 144 L596.9 144.2 L615 146.8 L615 200 L0 200 Z" fill="#4F8BE6" fill-opacity="0.12"/>
+<path d="M615 146.8 L633 153 L651.1 93.2 L669.2 94.9 L687.3 85.5 L705.4 94.2 L723.5 95.7 L741.6 92.3 L759.7 96.4 L777.7 55.6 L795.8 42.3 L813.9 43 L832 34.2 L850.1 25.2 L868.2 19 L886.3 25.4 L904.3 35.9 L904.3 200 L615 200 Z" fill="#E57434" fill-opacity="0.12"/>
+<path d="M904.3 35.9 L922.4 41.9 L940.5 38.1 L958.6 30.4 L976.7 41.5 L994.8 41.5 L1012.9 32.5 L1031 32.3 L1049 32.5 L1067.1 28.6 L1085.2 31.8 L1103.3 28.7 L1121.4 37 L1139.5 37.4 L1157.6 37.2 L1175.7 35.5 L1193.7 33.4 L1211.8 34.2 L1229.9 34.2 L1248 34.2 L1266.1 35.3 L1284.2 32.7 L1302.3 36.5 L1320.3 36.3 L1338.4 38 L1356.5 38.3 L1374.6 38.1 L1392.7 47.2 L1410.8 64.3 L1428.9 67.3 L1447 67.3 L1465 76.3 L1483.1 81 L1501.2 72.2 L1519.3 69.7 L1537.4 67.5 L1555.5 70.5 L1573.6 67.1 L1591.7 64.1 L1609.7 59.2 L1627.8 60.7 L1645.9 65.2 L1664 69 L1664 200 L904.3 200 Z" fill="#1FAF8A" fill-opacity="0.12"/>
+<path d="M0 160.9 L18.1 158.1 L36.2 154.3 L54.3 154 L72.3 150 L90.4 155.1 L108.5 159.4 L126.6 159.6 L144.7 165 L162.8 165.6 L180.9 171.6 L199 172 L217 170.9 L235.1 171.1 L253.2 174.1 L271.3 151.3 L289.4 151.1 L307.5 151.1 L325.6 151.1 L343.7 151.1 L361.7 151.3 L379.8 151.3 L397.9 151.3 L416 151.3 L434.1 152.1 L452.2 151.5 L470.3 146.6 L488.3 144.9 L506.4 143.2 L524.5 143.4 L542.6 143.4 L560.7 144 L578.8 144 L596.9 144.2 L615 146.8" fill="none" stroke="#4F8BE6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M615 146.8 L633 153 L651.1 93.2 L669.2 94.9 L687.3 85.5 L705.4 94.2 L723.5 95.7 L741.6 92.3 L759.7 96.4 L777.7 55.6 L795.8 42.3 L813.9 43 L832 34.2 L850.1 25.2 L868.2 19 L886.3 25.4 L904.3 35.9" fill="none" stroke="#E57434" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M904.3 35.9 L922.4 41.9 L940.5 38.1 L958.6 30.4 L976.7 41.5 L994.8 41.5 L1012.9 32.5 L1031 32.3 L1049 32.5 L1067.1 28.6 L1085.2 31.8 L1103.3 28.7 L1121.4 37 L1139.5 37.4 L1157.6 37.2 L1175.7 35.5 L1193.7 33.4 L1211.8 34.2 L1229.9 34.2 L1248 34.2 L1266.1 35.3 L1284.2 32.7 L1302.3 36.5 L1320.3 36.3 L1338.4 38 L1356.5 38.3 L1374.6 38.1 L1392.7 47.2 L1410.8 64.3 L1428.9 67.3 L1447 67.3 L1465 76.3 L1483.1 81 L1501.2 72.2 L1519.3 69.7 L1537.4 67.5 L1555.5 70.5 L1573.6 67.1 L1591.7 64.1 L1609.7 59.2 L1627.8 60.7 L1645.9 65.2 L1664 69" fill="none" stroke="#1FAF8A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<div style="display:flex">
+<div style="width:615px; flex:none; box-sizing:border-box; border-top:4px solid #4F8BE6; padding:14px 16px 0 0; display:flex; flex-direction:column; gap:4px">
+<p style="font-size:30px; font-weight:700; line-height:1.2; color:var(--no-escuro)">Bolsa Família</p>
+<p style="font-size:24px; line-height:1.3; color:var(--no-escuro-2)">jan/2019 a out/2021</p>
+</div>
+<div style="width:289px; flex:none; box-sizing:border-box; border-top:4px solid #E57434; padding:14px 16px 0 0; display:flex; flex-direction:column; gap:4px">
+<p style="font-size:30px; font-weight:700; line-height:1.2; color:var(--no-escuro)">Auxílio Brasil</p>
+<p style="font-size:24px; line-height:1.3; color:var(--no-escuro-2)">nov/2021 a fev/2023</p>
+</div>
+<div style="width:760px; flex:none; box-sizing:border-box; border-top:4px solid #1FAF8A; padding:14px 16px 0 0; display:flex; flex-direction:column; gap:4px">
+<p style="font-size:30px; font-weight:700; line-height:1.2; color:var(--no-escuro)">Novo Bolsa Família</p>
+<p style="font-size:24px; line-height:1.3; color:var(--no-escuro-2)">mar/2023 a set/2026</p>
+</div>
+</div>
+</div>
+<aside>Começo pela pergunta do trabalho: quantas famílias o programa atendeu em cada município e quanto pagou, de 2019 a 2026, passando pelas três fases. A linha embaixo é o número de famílias que receberam em cada mês, com a cor de cada fase. Na Parte 1 fiz isso numa máquina só, e na Parte 2 levei a mesma base para um cluster, montei um data warehouse, publiquei na nuvem e medi quanto custa cada escolha.</aside>
+</section>
+<section id="base" class="claro">
+<div class="topo">
+<p class="secao">A base</p>
+<h2 class="titulo">Quantas famílias o programa atendeu e quanto pagou</h2>
+</div>
+<div style="display:flex; flex-direction:column; justify-content:space-between; flex:1">
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:40px">
+<div class="dado surge"><p class="num c-azul">1,65 bi</p><p class="legenda">pagamentos, uma linha por parcela paga</p></div>
+<div class="dado surge d1"><p class="num">93</p><p class="legenda">meses, de janeiro de 2019 a setembro de 2026</p></div>
+<div class="dado surge d2"><p class="num">5.570</p><p class="legenda">municípios, com população e renda do IBGE</p></div>
+<div class="dado surge d3"><p class="num">183 GB</p><p class="legenda">de CSV, que viraram 15,9 GB em Parquet</p></div>
+</div>
+<div class="surge d3" style="display:flex; flex-direction:column; gap:14px">
+<p class="rotulo">As três fases, na proporção dos meses</p>
+<div style="display:flex; gap:8px">
+<div class="faixa-fase bg-azul" style="width:602px"><p class="faixa-nome">Bolsa Família</p></div>
+<div class="faixa-fase bg-laranja" style="width:284px"><p class="faixa-nome">Auxílio Brasil</p></div>
+<div class="faixa-fase bg-verde" style="width:762px"><p class="faixa-nome">Novo Bolsa Família</p></div>
+</div>
+<div style="display:flex; gap:8px">
+<p class="legenda" style="width:602px; flex:none">jan/2019 a out/2021, 34 meses</p>
+<p class="legenda" style="width:284px; flex:none">nov/2021 a fev/2023, 16 meses</p>
+<p class="legenda" style="width:762px; flex:none">mar/2023 a set/2026, 43 meses</p>
+</div>
+</div>
+<p class="texto surge d4" style="max-width:1320px">Na Parte 1, a coleta, a limpeza e a análise foram feitas numa máquina, com DuckDB. Na Parte 2, a mesma base passou por um cluster Spark, virou um data warehouse e foi para dois bancos na nuvem.</p>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>A base são os pagamentos mensais do Portal da Transparência: cada linha é uma parcela paga a uma família num mês, com o NIS, o município e o valor. São 1,65 bilhão de linhas em 93 meses. A segunda fonte é o IBGE, com população, renda, pobreza e o IPCA para corrigir os valores. O programa mudou de nome duas vezes, e as três fases aparecem nessa barra.</aside>
+</section>
+<section id="caminho" class="claro">
+<div class="topo">
+<p class="secao">Arquitetura</p>
+<h2 class="titulo">O caminho dos dados, da fonte até o painel</h2>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:40px">
+<div style="display:flex; align-items:stretch">
+<div class="no surge"><p class="etiqueta">Fonte</p><p class="no-nome">Portal da Transparência</p><p class="legenda">94 arquivos mensais em CSV, 183 GB</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d1"><p class="etiqueta c-bronze">Bronze</p><p class="no-nome">HDFS</p><p class="legenda">1,65 bi de linhas, conferidas contra a origem</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d1"><p class="etiqueta c-prata">Silver</p><p class="no-nome">PySpark</p><p class="legenda">1,63 bi de linhas limpas, em Parquet por ano e mês</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d2"><p class="etiqueta c-ouro">Gold</p><p class="no-nome">Spark SQL</p><p class="legenda">esquema estrela com 15 tabelas no Hive</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d3"><p class="etiqueta">Serviço</p><p class="no-nome">Supabase e MongoDB</p><p class="legenda">agregados inteiros e um recorte da fato</p></div>
+<svg width="24" height="24" viewBox="0 0 24 24" style="align-self:center; flex:none"><path d="M1 12 H15" stroke="#7F8C9D" stroke-width="3" stroke-linecap="round"/><path d="M13 5 L23 12 L13 19 Z" fill="#7F8C9D"/></svg>
+<div class="no surge d3"><p class="etiqueta">Painel</p><p class="no-nome">Streamlit</p><p class="legenda">lê os dois bancos, com filtros na consulta</p></div>
+</div>
+<div class="surge d4" style="display:flex; gap:24px">
+<div class="grupo" style="width:257px"><p class="legenda">Parte 1: baixado, convertido e limpo com DuckDB</p></div>
+<div class="grupo" style="width:819px"><p class="grupo-nome">Cluster em Docker Compose no PC</p><p class="legenda">HDFS e YARN com 2 workers, Spark 4.0.5 e Hadoop 3.4.3, 4 executores de 2 núcleos e 1 GB. O NIS nunca sai daqui: na gold ele vira o id_familia, um hash com sal.</p></div>
+<div class="grupo" style="width:538px"><p class="grupo-nome">Nuvem, planos grátis</p><p class="legenda">Os dois em São Paulo, e o painel entra com usuários só de leitura.</p></div>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Os dados saem do Portal, entram no HDFS como bronze, sem mudar nada, só com as colunas de origem e data de ingestão. O Spark limpa e grava a silver em Parquet, particionada por ano e mês. A gold é o data warehouse em esquema estrela. Da gold, uma parte vai para o Supabase e o MongoDB, e o painel lê esses bancos. Tudo até a gold roda no cluster em Docker no meu PC.</aside>
+</section>
+<section id="camadas" class="claro">
+<div class="topo">
+<p class="secao">Arquitetura</p>
+<h2 class="titulo">Cada camada foi conferida contra a Parte 1</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:32px">
+<div class="cartao surge" style="gap:22px">
+<div style="display:flex; align-items:center; gap:16px"><div class="medalha bg-bronze"></div><p class="subtitulo">Bronze no HDFS</p></div>
+<div class="dado"><p class="num c-bronze">14 min</p><p class="legenda">tempo da etapa</p></div>
+<ul class="lista"><li>1.647.824.350 linhas conferidas contra a origem</li><li>2 cópias de cada bloco nos dois DataNodes</li><li>fsck sem nenhum bloco faltando</li></ul>
+</div>
+<div class="cartao surge d1" style="gap:22px">
+<div style="display:flex; align-items:center; gap:16px"><div class="medalha bg-prata"></div><p class="subtitulo">Silver em PySpark</p></div>
+<div class="dado"><p class="num c-prata">152 min</p><p class="legenda">tempo da etapa</p></div>
+<ul class="lista"><li>as 16 regras da limpeza da Parte 1</li><li>18 contagens por mês batendo nos 93 meses</li><li>achou um erro da Parte 1 (UNION ALL)</li></ul>
+</div>
+<div class="cartao surge d2" style="gap:22px">
+<div style="display:flex; align-items:center; gap:16px"><div class="medalha bg-ouro"></div><p class="subtitulo">Gold em Spark SQL</p></div>
+<div class="dado"><p class="num c-ouro">196 min</p><p class="legenda">tempo da etapa</p></div>
+<ul class="lista"><li>fato, 5 dimensões e 9 agregados</li><li>agregado de município e mês igual ao da Parte 1</li><li>518.022 linhas sem nenhuma diferença</li></ul>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>A bronze levou 14 minutos para os 94 pares de base e mês, com 4 em paralelo, e cada mês tem a contagem conferida contra o arquivo de origem. A silver reescreve em PySpark as regras de limpeza da Parte 1 e levou 152 minutos em lotes de 3 meses. Comparando as contagens com a Parte 1, achei um erro dela: o UNION ALL do DuckDB junta as colunas pela posição e desfazia a troca dos rótulos em novembro de 2021. A gold levou 196 minutos e o agregado de município e mês bate com o da Parte 1.</aside>
+</section>
+<section id="estrela" class="claro">
+<div class="topo">
+<p class="secao">Data warehouse</p>
+<h2 class="titulo">A gold é um esquema estrela com uma linha por parcela</h2>
+</div>
+<div style="display:flex; gap:64px; align-items:center">
+<!-- dim_tempo 0,0,280,100  dim_faixa_valor 300,0  dim_municipio 600,0  fato 295,200,290,120  dim_programa 0,420  dim_situacao 600,420 -->
+<div class="surge" style="position:relative; width:880px; height:520px; flex:none">
+<svg aria-label="Linhas ligando as cinco dimensões à tabela fato" width="880" height="520" viewBox="0 0 880 520" style="position:absolute; left:0; top:0">
+<path d="M440 100 V200" fill="none" stroke="#9AA7B6" stroke-width="3"/>
+<path d="M140 100 V240 H295" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M140 420 V280 H295" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M740 100 V240 H585" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M740 420 V280 H585" fill="none" stroke="#9AA7B6" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<div class="dim" style="left:0; top:0"><p class="dim-nome">dim_tempo</p><p class="legenda">mês, IPCA e piso</p></div>
+<div class="dim" style="left:300px; top:0"><p class="dim-nome">dim_faixa_valor</p><p class="legenda">9 faixas de valor</p></div>
+<div class="dim" style="left:600px; top:0"><p class="dim-nome">dim_municipio</p><p class="legenda">UF, porte e renda</p></div>
+<div class="dim" style="left:295px; top:200px; width:290px; height:120px; background:var(--marinho); border-color:var(--marinho)"><p class="dim-nome c-claro">fato_pagamento</p><p class="legenda c-claro-2">1,63 bi de parcelas</p></div>
+<div class="dim" style="left:0; top:420px"><p class="dim-nome">dim_programa</p><p class="legenda">as 3 fases</p></div>
+<div class="dim" style="left:600px; top:420px"><p class="dim-nome">dim_situacao</p><p class="legenda">5 marcas da limpeza</p></div>
+</div>
+<div class="cartao surge d2" style="width:720px; flex:none; box-sizing:border-box; gap:24px">
+<p class="subtitulo">10 consultas sobre a gold</p>
+<ul class="lista"><li>famílias por 100 mil habitantes por fase</li><li>ranking das UFs por cobertura</li><li>entradas e saídas de famílias por mês</li><li>cobertura contra pobreza por UF</li><li>Auxílio Brasil contra os totais oficiais</li></ul>
+<p class="texto c-tinta">Nos agregados elas levam de 0,5 a 10 s, e na fato, de 46 s a 4 min.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>O processo de negócio é o pagamento mensal, e o grão é uma parcela paga a uma família num mês. A fato guarda as chaves substitutas das cinco dimensões, o id_familia como dimensão degenerada, o valor e o valor real, que são aditivos, e os meses de atraso, que não são. A dimensão de situação junta as 5 marcas da limpeza em 32 combinações. Em cima disso escrevi 10 consultas, que voltam no Supabase, no MongoDB e nos testes de desempenho.</aside>
+</section>
+<section id="bancos" class="claro">
+<div class="topo">
+<p class="secao">Nuvem</p>
+<h2 class="titulo">Os dois bancos dão o mesmo resultado, mas o Supabase carrega e consulta mais rápido</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:40px">
+<div class="surge" style="display:grid; grid-template-columns:440px 612px 612px">
+<div class="cel-topo"></div>
+<div class="cel-topo"><div class="medalha bg-azul"></div><p class="subtitulo">Supabase</p></div>
+<div class="cel-topo"><div class="medalha bg-verde"></div><p class="subtitulo">MongoDB Atlas</p></div>
+<div class="cel"><p class="rotulo">Modelo</p></div>
+<div class="cel"><p class="legenda c-tinta">PostgreSQL 17, esquema estrela com chaves estrangeiras</p></div>
+<div class="cel"><p class="legenda c-tinta">documentos, com a UF e a região dentro de cada parcela</p></div>
+<div class="cel"><p class="rotulo">Espaço usado no plano grátis</p></div>
+<div class="cel"><p class="num-p">209 de 500 MB</p><div class="medidor"><div class="bg-azul" style="width:234px; height:12px"></div></div></div>
+<div class="cel"><p class="num-p">199 de 512 MB</p><div class="medidor"><div class="bg-verde" style="width:218px; height:12px"></div></div></div>
+<div class="cel"><p class="rotulo">Carga do recorte da fato</p></div>
+<div class="cel"><div style="display:flex; align-items:baseline; gap:14px"><p class="num-p">55 s</p><p class="legenda">com COPY</p></div></div>
+<div class="cel"><div style="display:flex; align-items:baseline; gap:14px"><p class="num-p">5,4 min</p><p class="legenda">com insert_many</p></div></div>
+<div class="cel"><p class="rotulo">Consultas na fato do recorte</p></div>
+<div class="cel"><p class="num-p">0,05 a 0,31 s</p></div>
+<div class="cel"><p class="num-p">0,55 a 0,90 s</p></div>
+</div>
+<p class="texto surge d2" style="max-width:1400px">Na nuvem vão os agregados inteiros e um recorte de 1 família em 3.000 (550 mil parcelas). As 10 consultas dão o mesmo resultado no Spark, no Supabase e no MongoDB, comparadas célula a célula.</p>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Os planos grátis têm 500 MB no Supabase e 512 MB no MongoDB, e a fato inteira tem 17,6 GB, então mandei os agregados inteiros e um recorte sorteado pelo hash da família, o mesmo nos dois bancos. No Supabase a carga com COPY levou 55 segundos, e no MongoDB, com insert_many em lotes de 10 mil, uns 5 minutos, porque o M0 limita a vazão. No MongoDB a fato é desnormalizada, com a UF e a região dentro do documento, porque quase toda consulta agrupa por elas.</aside>
+</section>
+<section id="painel" class="escuro">
+<div class="topo">
+<p class="secao">Painel</p>
+<h2 class="titulo">O painel lê o Supabase ou o MongoDB, com os filtros dentro da consulta</h2>
+</div>
+<div style="display:flex; gap:64px; align-items:flex-start">
+<img class="surge" src="figuras/painel_visao_geral.jpg" alt="Tela da visão geral do painel, com as famílias e o valor médio por mês nas três fases e os filtros de fonte, período, região, UF e programa" style="width:1120px; height:532px; object-fit:contain; border-radius:16px; border:1px solid var(--marinho-linha)">
+<div class="surge d2" style="width:480px; flex:none; display:flex; flex-direction:column; gap:28px">
+<p class="subtitulo c-claro">Demonstração ao vivo</p>
+<ul class="lista" style="color:var(--no-escuro-2)"><li>troco a fonte e os números continuam iguais</li><li>filtro por período, região, UF e programa</li><li>cada gráfico mostra o banco e o tempo da consulta</li></ul>
+<p class="mono c-destaque" style="font-size:24px; font-weight:700; line-height:1.4"><a href="https://bolsa-familia-2019-2026.streamlit.app">bolsa-familia-2019-2026<br>.streamlit.app</a></p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Aqui eu abro o painel e mostro ao vivo, uns 2 ou 3 minutos. Troco a fonte de Supabase para MongoDB, filtro a região Sul e mostro que os números batem, depois abro as análises, com o mapa e o Auxílio Brasil, e a aba de desempenho. Se a internet falhar, uso o mesmo painel rodando no PC pelo ngrok.</aside>
+</section>
+<section id="e1" class="claro">
+<div class="topo">
+<p class="secao">Desempenho</p>
+<h2 class="titulo">Só o Spark no YARN fez a base inteira</h2>
+</div>
+<div class="duas-colunas">
+<div class="grafico" style="width:1100px; flex:none; gap:36px">
+<p class="rotulo">Maior parte da base em que cada ferramenta terminou o mesmo agregado (milhões de linhas)</p>
+<div style="display:flex; flex-direction:column; gap:36px">
+<div class="linha-barra surge" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome">pandas</p><p class="legenda">sem memória em 5%</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-contexto" style="position:absolute; left:0; top:0; width:7px; height:56px"></div>
+<p class="barra-valor" style="position:absolute; left:23px; top:10px; width:400px">14 mi (1%)</p>
+</div>
+</div>
+<div class="linha-barra surge d1" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome">DuckDB</p><p class="legenda">sem memória em 50%</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-contexto" style="position:absolute; left:0; top:0; width:200px; height:56px; border-radius:0 8px 8px 0"></div>
+<p class="barra-valor" style="position:absolute; left:216px; top:10px; width:400px">405 mi (25%)</p>
+</div>
+</div>
+<div class="linha-barra surge d2" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome">Spark local</p><p class="legenda">sem memória em 100%</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-contexto" style="position:absolute; left:0; top:0; width:398px; height:56px; border-radius:0 8px 8px 0"></div>
+<p class="barra-valor" style="position:absolute; left:414px; top:10px; width:370px">807 mi (50%)</p>
+</div>
+</div>
+<div class="linha-barra surge d3" style="gap:24px">
+<div style="width:270px; flex:none; display:flex; flex-direction:column; gap:4px"><p class="barra-nome" style="font-weight:700">Spark no YARN</p><p class="legenda">base inteira</p></div>
+<div class="bg-trilho" style="position:relative; width:806px; height:56px; border-radius:8px; overflow:hidden; flex:none">
+<div class="bg-azul" style="position:absolute; left:0; top:0; width:806px; height:56px"></div>
+<p class="barra-valor" style="position:absolute; left:406px; top:10px; width:380px; text-align:right; color:var(--cartao)">1.634 mi (100%)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lado">
+<div class="dado surge d2"><p class="num c-azul">18 min</p><p class="legenda">para o Spark no YARN agregar a base inteira, 1,63 bilhão de linhas</p></div>
+<div class="dado surge d3"><p class="num">143 s</p><p class="legenda">para o DuckDB com 405 milhões de linhas, o mais rápido até onde coube na memória</p></div>
+<p class="texto c-tinta surge d4">O pandas, o DuckDB e o Spark local pararam por falta de memória.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>É o mesmo agregado (parcelas, valor e famílias distintas por mês e UF) em frações da silver, com 5 execuções por tamanho (3 em 50% e 100%) e a mediana das quentes. Com um mês, o Spark gasta quase tudo só para subir a aplicação, e enquanto o dado cabe na memória o DuckDB é o mais rápido. Contar famílias distintas guarda cada par de mês, UF e família, então o pandas (5 GB), o DuckDB (4 GB) e o Spark local (4 GB de heap para 12 tarefas) ficam sem memória pelo caminho, e o Spark no YARN, que divide o trabalho entre os executores e grava o shuffle no disco, termina a base inteira.</aside>
+</section>
+<section id="tecnicas" class="claro">
+<div class="topo">
+<p class="secao">Desempenho</p>
+<h2 class="titulo">Não refazer trabalho foi o que mais economizou tempo</h2>
+</div>
+<div class="duas-colunas">
+<div class="grafico surge" style="width:1100px; flex:none; gap:28px">
+<p class="rotulo">Quantas vezes mais rápido com a técnica (mediana sem a técnica dividida pela mediana com ela)</p>
+<div style="display:flex; flex-direction:column; gap:18px">
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none; font-weight:700">Agregado pronto na gold (C10)</p><div class="barra bg-azul" style="width:494px; flex:none"></div><p class="barra-valor">71,1×</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Índices no MongoDB (C09)</p><div class="barra" style="width:122px; flex:none"></div><p class="barra-valor">17,5×</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Broadcast join com municípios</p><div class="barra" style="width:58px; flex:none"></div><p class="barra-valor">8,4×</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Índices no Supabase (C07)</p><div class="barra" style="width:22px; flex:none"></div><p class="barra-valor">3,1×</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Schema declarado ao ler CSV</p><div class="barra" style="width:15px; flex:none"></div><p class="barra-valor">2,1×</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Parquet no lugar do CSV</p><div class="barra" style="width:14px; flex:none"></div><p class="barra-valor">2,0×</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Cache numa consulta repetida</p><div class="barra" style="width:8px; flex:none"></div><p class="barra-valor">1,1×</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Partição por mês</p><div class="barra" style="width:7px; flex:none"></div><p class="barra-valor">1,0×</p></div>
+</div>
+</div>
+<div class="lado" style="gap:32px">
+<div class="dado surge d1"><p class="num-m c-apagado">227 s</p><p class="legenda">a consulta C10 no Spark, lendo a fato</p></div>
+<div class="dado surge d2"><p class="num c-azul">3,2 s</p><p class="legenda">a mesma consulta, lendo o agregado pronto</p></div>
+<p class="texto c-tinta surge d3">O cache e a partição por mês quase não mudaram o tempo: o Parquet já pula, pelas estatísticas de cada arquivo, os meses que o filtro não pede.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Cada barra é a mediana sem a técnica dividida pela mediana com ela. As maiores economias vêm de não refazer trabalho, com o agregado pronto (calcular uma vez e consultar muitas), o índice que evita ler a coleção inteira dentro do $lookup e o broadcast, que evita embaralhar a silver. O cache não compensa numa consulta só, e o inferSchema lê os CSV uma vez a mais.</aside>
+</section>
+<section id="consultas" class="claro">
+<div class="topo">
+<p class="secao">Desempenho</p>
+<h2 class="titulo">Nos agregados, os bancos respondem no tempo da rede</h2>
+</div>
+<div class="duas-colunas">
+<div class="grafico surge" style="width:1100px; flex:none; gap:16px">
+<p class="rotulo">Tempo de cada consulta no recorte, visto pelo cliente (segundos, mediana de 4 execuções)</p>
+<div class="legenda-cores">
+<div class="item-cor"><div class="amostra bg-contexto"></div><p class="eixo c-tinta">Spark SQL, no PC</p></div>
+<div class="item-cor"><div class="amostra bg-azul"></div><p class="eixo c-tinta">Supabase</p></div>
+<div class="item-cor"><div class="amostra bg-verde"></div><p class="eixo c-tinta">MongoDB Atlas</p></div>
+</div>
+<div style="display:flex; flex-direction:column">
+<div style="height:420px; display:flex; align-items:flex-end; gap:118px; border-bottom:2px solid var(--linha)">
+<div style="display:flex; align-items:flex-end; gap:12px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">1,23 s</p><div class="coluna bg-contexto" style="width:88px; height:360px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,02 s</p><div class="coluna bg-azul" style="width:88px; height:7px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,02 s</p><div class="coluna bg-verde" style="width:88px; height:7px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:12px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,40 s</p><div class="coluna bg-contexto" style="width:88px; height:118px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,05 s</p><div class="coluna bg-azul" style="width:88px; height:15px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,90 s</p><div class="coluna bg-verde" style="width:88px; height:264px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:12px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,71 s</p><div class="coluna bg-contexto" style="width:88px; height:208px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,31 s</p><div class="coluna bg-azul" style="width:88px; height:89px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:88px">0,56 s</p><div class="coluna bg-verde" style="width:88px; height:163px"></div></div>
+</div>
+</div>
+<div style="display:flex; gap:118px; padding-top:14px">
+<p class="eixo c-tinta" style="width:288px; flex:none; text-align:center">Agregado (C01)</p>
+<p class="eixo c-tinta" style="width:288px; flex:none; text-align:center">Fato, 2 meses (C07)</p>
+<p class="eixo c-tinta" style="width:288px; flex:none; text-align:center">Fato inteira (C10)</p>
+</div>
+</div>
+</div>
+<div class="lado">
+<div class="dado surge d1"><p class="num c-azul">22 ms</p><p class="legenda">uma consulta leve nos dois bancos, praticamente a ida e volta na rede até São Paulo</p></div>
+<div class="dado surge d2"><p class="num-m">55 s e 5,4 min</p><p class="legenda">para carregar o recorte da fato no Supabase e no MongoDB</p></div>
+<p class="texto c-tinta surge d3">O Spark leva quase 1 s em qualquer consulta só para agendar os jobs, então fica para o processamento pesado.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Aqui são as mesmas consultas no recorte, nos três. Numa consulta sobre um agregado, os dois bancos respondem em uns 22 ms, que é praticamente a ida e volta pela rede até São Paulo, e o Spark leva mais de 1 segundo, só para agendar os jobs no YARN. Nas consultas que leem a fato, o Supabase foi o mais rápido. Na carga, o Supabase levou 55 segundos com COPY e o MongoDB mais de 5 minutos com insert_many.</aside>
+</section>
+<section id="valor" class="claro">
+<div class="topo">
+<p class="secao">Resultados</p>
+<h2 class="titulo">Em valor real, o Novo Bolsa Família paga 2,7 vezes o que o Bolsa Família pagava</h2>
+</div>
+<div class="duas-colunas">
+<div class="surge" style="width:1100px; flex:none; display:flex; flex-direction:column; gap:22px">
+<div class="legenda-cores">
+<div class="item-cor"><div class="amostra-linha bg-azul"></div><p class="eixo c-tinta">Bolsa Família</p></div>
+<div class="item-cor"><div class="amostra-linha bg-laranja"></div><p class="eixo c-tinta">Auxílio Brasil</p></div>
+<div class="item-cor"><div class="amostra-linha bg-verde"></div><p class="eixo c-tinta">Novo Bolsa Família</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:10px">
+<p class="rotulo">Famílias que receberam no mês (milhões)</p>
+<div style="position:relative; width:1100px; height:180px">
+<svg aria-label="Famílias por mês: de 13 a 14,7 milhões no Bolsa Família, salto para 17,4 milhões em janeiro de 2022 e 21,3 milhões em janeiro de 2023, e de 20 a 18,7 milhões no Novo Bolsa Família" width="1004" height="180" viewBox="0 0 1004 180" style="position:absolute; left:96px; top:0">
+<path d="M0 118.7 H1004 M0 61.3 H1004 M0 4 H1004" stroke="#DDE2E8" stroke-width="2"/>
+<path d="M0 176 H1004" stroke="#B9C3CE" stroke-width="2"/>
+<path d="M0 122.1 L10.9 120 L21.8 117.1 L32.7 116.8 L43.7 113.8 L54.6 117.7 L65.5 121 L76.4 121.1 L87.3 125.3 L98.2 125.7 L109.1 130.3 L120 130.6 L131 129.7 L141.9 129.8 L152.8 132.1 L163.7 114.8 L174.6 114.7 L185.5 114.7 L196.4 114.7 L207.3 114.7 L218.3 114.8 L229.2 114.8 L240.1 114.8 L251 114.8 L261.9 115.4 L272.8 114.9 L283.7 111.2 L294.7 109.9 L305.6 108.6 L316.5 108.8 L327.4 108.8 L338.3 109.2 L349.2 109.2 L360.1 109.4 L371 111.4" fill="none" stroke="#2463C9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M371 111.4 L382 116.1 L392.9 70.5 L403.8 71.8 L414.7 64.6 L425.6 71.2 L436.5 72.4 L447.4 69.8 L458.3 72.9 L469.3 41.8 L480.2 31.7 L491.1 32.2 L502 25.5 L512.9 18.6 L523.8 13.9 L534.7 18.8 L545.7 26.8" fill="none" stroke="#D9601F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M545.7 26.8 L556.6 31.4 L567.5 28.5 L578.4 22.6 L589.3 31.1 L600.2 31.1 L611.1 24.2 L622 24.1 L633 24.2 L643.9 21.2 L654.8 23.6 L665.7 21.3 L676.6 27.6 L687.5 27.9 L698.4 27.8 L709.3 26.5 L720.3 24.9 L731.2 25.5 L742.1 25.5 L753 25.5 L763.9 26.4 L774.8 24.4 L785.7 27.2 L796.7 27.1 L807.6 28.4 L818.5 28.7 L829.4 28.5 L840.3 35.4 L851.2 48.4 L862.1 50.7 L873 50.7 L884 57.6 L894.9 61.2 L905.8 54.5 L916.7 52.6 L927.6 50.9 L938.5 53.2 L949.4 50.6 L960.3 48.3 L971.3 44.6 L982.2 45.7 L993.1 49.1 L1004 52" fill="none" stroke="#0A8A6E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<p class="eixo" style="position:absolute; left:0; top:161px; width:76px; text-align:right">10</p>
+<p class="eixo" style="position:absolute; left:0; top:104px; width:76px; text-align:right">14</p>
+<p class="eixo" style="position:absolute; left:0; top:46px; width:76px; text-align:right">18</p>
+<p class="eixo" style="position:absolute; left:0; top:-11px; width:76px; text-align:right">22</p>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:10px">
+<p class="rotulo">Valor médio por família no mês, em reais de set/2026</p>
+<div style="position:relative; width:1100px; height:180px">
+<svg aria-label="Valor médio por família: perto de 280 reais no Bolsa Família, de 250 a 490 no Auxílio Brasil e de 790 a 680 reais no Novo Bolsa Família, com um intervalo entre as fases" width="1004" height="180" viewBox="0 0 1004 180" style="position:absolute; left:96px; top:0">
+<path d="M0 118.7 H1004 M0 61.3 H1004 M0 4 H1004" stroke="#DDE2E8" stroke-width="2"/>
+<path d="M0 176 H1004" stroke="#B9C3CE" stroke-width="2"/>
+<path d="M0 122.3 L10.9 122.7 L21.8 123.1 L32.7 123.6 L43.7 123.4 L54.6 123.4 L65.5 123.1 L76.4 123.1 L87.3 122.9 L98.2 122.9 L109.1 122.7 L120 123.3 L131 123.6 L141.9 123.6 L152.8 123.3 L163.7 124.2 L174.6 124 L185.5 124 L196.4 123.4 L207.3 123.4 L218.3 123.8 L229.2 124.2 L240.1 124.8 L251 125.4 L261.9 125.7 L272.8 127.1 L283.7 127.6 L294.7 127.8 L305.6 128.2 L316.5 128.6 L327.4 129 L338.3 129.4 L349.2 129.9 L360.1 130.5" fill="none" stroke="#2463C9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M371 121.7 L382 121.9 L392.9 125.4 L403.8 124.6 L414.7 125.4 L425.6 125.9 L436.5 126.7 L447.4 127.8 L458.3 82.2 L469.3 82.2 L480.2 82 L491.1 82.5 L502 89 L512.9 89.6 L523.8 90 L534.7 90.8" fill="none" stroke="#D9601F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M545.7 32.5 L556.6 33.6 L567.5 33.8 L578.4 25.4 L589.3 31.1 L600.2 30.8 L611.1 30.2 L622 30 L633 33.4 L643.9 34.2 L654.8 33.6 L665.7 34.4 L676.6 36.1 L687.5 36.3 L698.4 36.5 L709.3 36.3 L720.3 38 L731.2 37.8 L742.1 38 L753 39.7 L763.9 35.5 L774.8 35.9 L785.7 37.4 L796.7 39.2 L807.6 40.9 L818.5 41.3 L829.4 41.6 L840.3 41.6 L851.2 41.1 L862.1 41.1 L873 41.6 L884 41.5 L894.9 41.3 L905.8 41.5 L916.7 42.6 L927.6 43.8 L938.5 44.5 L949.4 45.5 L960.3 45.9 L971.3 46 L982.2 45.7 L993.1 45.3 L1004 46.6" fill="none" stroke="#0A8A6E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<p class="eixo" style="position:absolute; left:0; top:161px; width:76px; text-align:right">0</p>
+<p class="eixo" style="position:absolute; left:0; top:104px; width:76px; text-align:right">300</p>
+<p class="eixo" style="position:absolute; left:0; top:46px; width:76px; text-align:right">600</p>
+<p class="eixo" style="position:absolute; left:0; top:-11px; width:76px; text-align:right">900</p>
+</div>
+<div style="display:flex; padding-left:96px">
+<p class="eixo" style="width:131px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2019</p>
+<p class="eixo" style="width:131px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2020</p>
+<p class="eixo" style="width:131px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2021</p>
+<p class="eixo" style="width:131px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2022</p>
+<p class="eixo" style="width:131px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2023</p>
+<p class="eixo" style="width:131px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2024</p>
+<p class="eixo" style="width:131px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2025</p>
+<p class="eixo" style="width:87px; flex:none; box-sizing:border-box; border-left:2px solid var(--linha); padding-left:8px">2026</p>
+</div>
+</div>
+</div>
+<div class="lado">
+<div class="dado surge d1"><p class="num c-verde">R$ 721</p><p class="legenda">por família no Novo Bolsa Família, contra R$ 267 no Bolsa Família (reais de set/2026)</p></div>
+<div class="dado surge d2"><p class="num">9.641</p><p class="legenda">famílias por 100 mil habitantes em 2024, contra 6.559 em 2019</p></div>
+<p class="texto c-tinta surge d3">No Auxílio Brasil a linha fica baixa porque a base do Portal não traz o benefício extraordinário.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>A cobertura subiu com o Auxílio Brasil, que trouxe 3,27 milhões de famílias em janeiro de 2022, e vem caindo devagar desde 2024. Corrigido pelo IPCA, o Novo Bolsa Família paga 2,7 vezes o que o Bolsa Família pagava, e não 3,5 vezes como os valores nominais sugerem. Dentro do Bolsa Família o valor real caiu de uns R$ 280 para uns R$ 240, porque não teve reajuste. A quebra no Auxílio Brasil é da base: o benefício extraordinário não está nela.</aside>
+</section>
+<section id="saidas" class="claro">
+<div class="topo">
+<p class="secao">Resultados</p>
+<h2 class="titulo">1,27 milhão de famílias saíram em julho de 2025</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:36px">
+<div style="display:flex; gap:64px; align-items:flex-start">
+<div class="surge" style="width:1040px; flex:none; display:flex; flex-direction:column; gap:12px">
+<p class="rotulo">Famílias que saíram do programa em cada mês (mil)</p>
+<div style="position:relative; width:1040px; height:270px">
+<svg width="951" height="262" viewBox="0 0 951 262" style="position:absolute; left:89px; top:0"><path d="M0 60 H951 M0 160 H951" stroke="#DDE2E8" stroke-width="2"/><path d="M0 260 H951" stroke="#B9C3CE" stroke-width="2"/></svg>
+<div style="position:absolute; left:89px; top:0; width:951px; height:260px; display:flex; align-items:flex-end; gap:6px">
+<div class="coluna" style="width:23px; height:89.8px; flex:none"></div>
+<div class="coluna" style="width:23px; height:42.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:124px; flex:none"></div>
+<div class="coluna" style="width:23px; height:45px; flex:none"></div>
+<div class="coluna" style="width:23px; height:54.6px; flex:none"></div>
+<div class="coluna" style="width:23px; height:40px; flex:none"></div>
+<div class="coluna" style="width:23px; height:107.8px; flex:none"></div>
+<div class="coluna" style="width:23px; height:27.6px; flex:none"></div>
+<div class="coluna" style="width:23px; height:22.8px; flex:none"></div>
+<div class="coluna" style="width:23px; height:91.2px; flex:none"></div>
+<div class="coluna" style="width:23px; height:39px; flex:none"></div>
+<div class="coluna" style="width:23px; height:19.2px; flex:none"></div>
+<div class="coluna" style="width:23px; height:84px; flex:none"></div>
+<div class="coluna" style="width:23px; height:24px; flex:none"></div>
+<div class="coluna" style="width:23px; height:64.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:13.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:12.8px; flex:none"></div>
+<div class="coluna" style="width:23px; height:103px; flex:none"></div>
+<div class="coluna bg-azul" style="width:23px; height:254.6px; flex:none"></div>
+<div class="coluna" style="width:23px; height:65px; flex:none"></div>
+<div class="coluna" style="width:23px; height:55.2px; flex:none"></div>
+<div class="coluna" style="width:23px; height:131.2px; flex:none"></div>
+<div class="coluna" style="width:23px; height:79.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:41.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:34.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:25.6px; flex:none"></div>
+<div class="coluna" style="width:23px; height:80px; flex:none"></div>
+<div class="coluna" style="width:23px; height:36.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:54px; flex:none"></div>
+<div class="coluna" style="width:23px; height:33.6px; flex:none"></div>
+<div class="coluna" style="width:23px; height:82px; flex:none"></div>
+<div class="coluna" style="width:23px; height:81.4px; flex:none"></div>
+<div class="coluna" style="width:23px; height:102.6px; flex:none"></div>
+</div>
+<p class="eixo" style="position:absolute; left:0; top:45px; width:72px; text-align:right">1.000</p>
+<p class="eixo" style="position:absolute; left:0; top:145px; width:72px; text-align:right">500</p>
+<p class="eixo" style="position:absolute; left:0; top:245px; width:72px; text-align:right">0</p>
+<div style="position:absolute; left:650px; top:0; width:380px; box-sizing:border-box; background:var(--papel); padding:0 8px 6px; display:flex; flex-direction:column; gap:2px">
+<p class="rotulo c-azul">jul/25: 1.273 mil</p>
+<p class="legenda">fim dos 24 meses da Regra de Proteção</p>
+</div>
+</div>
+<div style="display:flex; gap:6px; padding-left:89px">
+<p class="eixo" style="width:342px; flex:none; box-sizing:border-box; border-top:2px solid var(--linha); padding-top:6px; text-align:center">2024</p>
+<p class="eixo" style="width:342px; flex:none; box-sizing:border-box; border-top:2px solid var(--linha); padding-top:6px; text-align:center">2025</p>
+<p class="eixo" style="width:255px; flex:none; box-sizing:border-box; border-top:2px solid var(--linha); padding-top:6px; text-align:center">2026</p>
+</div>
+</div>
+<div class="surge d1" style="width:560px; flex:none; display:flex; flex-direction:column; gap:16px">
+<p class="rotulo">Parte de cada faixa que saiu em jul/2025, pelo valor recebido em junho</p>
+<div class="linha-barra" style="gap:14px"><p class="eixo c-tinta" style="width:210px; flex:none">R$ 200 a 399</p><div class="barra bg-azul" style="width:228px; height:36px; flex:none"></div><p class="valor-coluna">27,4%</p></div>
+<div class="linha-barra" style="gap:14px"><p class="eixo c-tinta" style="width:210px; flex:none">R$ 400 a 599</p><div class="barra bg-azul" style="width:212px; height:36px; flex:none"></div><p class="valor-coluna">25,4%</p></div>
+<div class="linha-barra" style="gap:14px"><p class="eixo c-tinta" style="width:210px; flex:none">R$ 600 a 799</p><div class="barra" style="width:28px; height:36px; flex:none"></div><p class="valor-coluna">3,4%</p></div>
+<div class="linha-barra" style="gap:14px"><p class="eixo c-tinta" style="width:210px; flex:none">R$ 800 a 999</p><div class="barra" style="width:18px; height:36px; flex:none"></div><p class="valor-coluna">2,1%</p></div>
+<div class="linha-barra" style="gap:14px"><p class="eixo c-tinta" style="width:210px; flex:none">R$ 1.000 a 2.999</p><div class="barra" style="width:20px; height:36px; flex:none"></div><p class="valor-coluna">2,4%</p></div>
+</div>
+</div>
+<div class="surge d2" style="background:var(--azul-claro); border-radius:18px; padding:26px 36px; display:flex; flex-direction:column; gap:8px">
+<p class="texto c-tinta"><b>O que aconteceu:</b> 536 mil famílias completaram os 24 meses da Regra de Proteção, que paga metade do benefício a quem melhora a renda, e outras 385 mil passaram de R$ 759 por pessoa. Desde a Portaria MDS nº 1.084, de maio de 2025, quem entra na regra fica no máximo 12 meses.</p>
+<p class="legenda">Fontes: MDS, pela Agência Gov (18/07/2025), e Informe Bolsa Família nº 80 (16/05/2025)</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Seguindo cada família mês a mês com janelas lag e lead, contei 29 milhões de entradas e 24 milhões de saídas desde 2019. Em julho de 2025 saíram 1,27 milhão de uma vez, quando nos outros meses saíam de 60 mil a 540 mil. O MDS explicou o motivo: 536 mil famílias completaram os 24 meses da Regra de Proteção, que mantém metade do benefício para quem melhorou a renda, e 385 mil passaram de meio salário mínimo por pessoa. Por isso a faixa de R$ 200 a 399, que é onde fica quem recebe metade do benefício, perdeu 27,4% das famílias, e a de R$ 600 a 799, só 3,4%. Fontes: nota do MDS na Agência Gov de 18/07/2025 e Informe Bolsa Família nº 80, de 16/05/2025.</aside>
+</section>
+<section id="pobreza" class="claro">
+<div class="topo">
+<p class="secao">Resultados</p>
+<h2 class="titulo">Por pessoa pobre, Nordeste e Sul têm a mesma cobertura</h2>
+</div>
+<div style="display:flex; gap:64px; align-items:flex-start">
+<div class="cartao surge" style="flex-direction:row; align-items:center; gap:28px; padding:24px 28px; flex:none">
+<img src="figuras/slide_mapa_municipios_2025.png" alt="Mapa do Brasil por município, mais escuro no Norte e no Nordeste e mais claro no Sul e no Sudeste" style="width:489px; height:500px; object-fit:contain">
+<div style="width:200px; flex:none; display:flex; flex-direction:column; gap:12px">
+<p class="rotulo" style="margin-bottom:6px">Famílias por 100 mil habitantes em 2025, por município</p>
+<div class="item-cor"><div class="amostra" style="background:#163F7A"></div><p class="eixo">25 a 50 mil</p></div>
+<div class="item-cor"><div class="amostra" style="background:#2A63B0"></div><p class="eixo">20 a 25 mil</p></div>
+<div class="item-cor"><div class="amostra" style="background:#4F8BD3"></div><p class="eixo">15 a 20 mil</p></div>
+<div class="item-cor"><div class="amostra" style="background:#86B1E3"></div><p class="eixo">10 a 15 mil</p></div>
+<div class="item-cor"><div class="amostra" style="background:#BCD3EE"></div><p class="eixo">5 a 10 mil</p></div>
+<div class="item-cor"><div class="amostra" style="background:#E8F0F9; border:1px solid #C9D3DF"></div><p class="eixo">0 a 5 mil</p></div>
+</div>
+</div>
+<div class="surge d1" style="width:827px; flex:none; display:flex; flex-direction:column; gap:24px">
+<p class="rotulo">Famílias atendidas para cada 100 pessoas pobres (2024)</p>
+<div style="display:flex; flex-direction:column; gap:20px">
+<div class="linha-barra"><p class="barra-nome" style="width:220px; flex:none">Norte</p><div class="barra" style="width:389px; flex:none"></div><p class="barra-valor">33,8</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:220px; flex:none; font-weight:700">Nordeste</p><div class="barra bg-azul" style="width:420px; flex:none"></div><p class="barra-valor">36,5</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:220px; flex:none">Centro-Oeste</p><div class="barra" style="width:423px; flex:none"></div><p class="barra-valor">36,8</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:220px; flex:none">Sudeste</p><div class="barra" style="width:427px; flex:none"></div><p class="barra-valor">37,1</p></div>
+<div class="linha-barra"><p class="barra-nome" style="width:220px; flex:none; font-weight:700">Sul</p><div class="barra bg-azul" style="width:419px; flex:none"></div><p class="barra-valor">36,4</p></div>
+</div>
+<p class="texto c-tinta">Por habitante, o Nordeste atende 3,4 vezes mais que o Sul (16.309 contra 4.739 famílias por 100 mil), porque tem 3,4 vezes mais gente abaixo da linha de pobreza (44,7% contra 13,0%).</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>No mapa, quanto mais escuro, mais famílias por habitante: o Norte e o Nordeste se destacam, e o Sul fica claro. Só que, quando a gente divide pelo número de pessoas pobres de cada região, a diferença some: o Nordeste atende 36,5 famílias para cada 100 pessoas pobres e o Sul, 36,4. O Norte é a exceção, com 33,8, puxado por Roraima, Acre e Amapá.</aside>
+</section>
+<section id="auxilio" class="claro">
+<div class="topo">
+<p class="secao">Resultados</p>
+<h2 class="titulo">Falta quase metade do valor do Auxílio Brasil na base</h2>
+</div>
+<div class="duas-colunas">
+<div class="grafico surge" style="width:1100px; flex:none; gap:16px">
+<p class="rotulo">Valor pago no mês, em R$ bilhões: na base do Portal e o total divulgado pelo governo</p>
+<div class="legenda-cores">
+<div class="item-cor"><div class="amostra bg-contexto"></div><p class="eixo c-tinta">na base do Portal</p></div>
+<div class="item-cor"><div class="amostra bg-laranja"></div><p class="eixo c-tinta">divulgado pelo governo</p></div>
+</div>
+<div style="display:flex; flex-direction:column">
+<div style="height:400px; display:flex; align-items:flex-end; gap:43px; border-bottom:2px solid var(--linha)">
+<div style="display:flex; align-items:flex-end; gap:8px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">3,3</p><div class="coluna bg-contexto" style="width:56px; height:88px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">3,3</p><div class="coluna bg-laranja" style="width:56px; height:90px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:8px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">3,7</p><div class="coluna bg-contexto" style="width:56px; height:100px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">7,1</p><div class="coluna bg-laranja" style="width:56px; height:193px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:8px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">3,8</p><div class="coluna bg-contexto" style="width:56px; height:102px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">7,2</p><div class="coluna bg-laranja" style="width:56px; height:195px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:8px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">7,9</p><div class="coluna bg-contexto" style="width:56px; height:214px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">12,1</p><div class="coluna bg-laranja" style="width:56px; height:328px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:8px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">8,2</p><div class="coluna bg-contexto" style="width:56px; height:222px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">12,4</p><div class="coluna bg-laranja" style="width:56px; height:337px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:8px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">8,0</p><div class="coluna bg-contexto" style="width:56px; height:217px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">13,0</p><div class="coluna bg-laranja" style="width:56px; height:353px"></div></div>
+</div>
+<div style="display:flex; align-items:flex-end; gap:8px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">8,3</p><div class="coluna bg-contexto" style="width:56px; height:224px"></div></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><p class="valor-coluna" style="width:56px">13,0</p><div class="coluna bg-laranja" style="width:56px; height:353px"></div></div>
+</div>
+</div>
+<div style="display:flex; gap:43px; padding-top:14px">
+<p class="eixo c-tinta" style="width:120px; flex:none; text-align:center">nov/21</p>
+<p class="eixo c-tinta" style="width:120px; flex:none; text-align:center">jan/22</p>
+<p class="eixo c-tinta" style="width:120px; flex:none; text-align:center">fev/22</p>
+<p class="eixo c-tinta" style="width:120px; flex:none; text-align:center">ago/22</p>
+<p class="eixo c-tinta" style="width:120px; flex:none; text-align:center">set/22</p>
+<p class="eixo c-tinta" style="width:120px; flex:none; text-align:center">dez/22</p>
+<p class="eixo c-tinta" style="width:120px; flex:none; text-align:center">jan/23</p>
+</div>
+</div>
+</div>
+<div class="lado">
+<div class="dado surge d1"><p class="num c-laranja">48,3%</p><p class="legenda">do valor divulgado falta na base em jan e fev/2022</p></div>
+<div class="dado surge d2"><p class="num-m">R$ 3,26 bi</p><p class="legenda">na base em nov/2021, contra R$ 3,3 bi divulgados, antes do benefício extraordinário</p></div>
+<p class="texto c-tinta surge d3">As famílias batem: 17,3 milhões na base contra 18 milhões divulgadas em fev/2022.</p>
+</div>
+</div>
+<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
+<aside>Montei uma tabela com os totais divulgados pelo governo, com a fonte de cada número, para 7 dos 16 meses do Auxílio Brasil. Em novembro de 2021, antes do benefício extraordinário, a base bate com o divulgado. Depois falta quase metade, porque o extraordinário, que completava o valor até o piso de R$ 400 e depois R$ 600, não está na base do Portal na maior parte dos meses. As famílias batem, então o problema é só o valor.</aside>
+</section>
+<section id="fecho" class="capa">
+<div class="topo">
+<p class="secao">Conclusão</p>
+<h2 class="titulo">O que fica</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:32px">
+<div class="cartao-escuro surge"><p class="subtitulo c-claro">Processamento distribuído</p><p class="texto c-claro-2">Vale quando o dado não cabe numa máquina. Só o Spark no YARN fez a base inteira, em 18 minutos.</p></div>
+<div class="cartao-escuro surge d1"><p class="subtitulo c-claro">Armazenamento</p><p class="texto c-claro-2">O relacional serviu melhor: o Supabase carregou o recorte em 55 s e respondeu mais rápido na fato.</p></div>
+<div class="cartao-escuro surge d2"><p class="subtitulo c-claro">O programa</p><p class="texto c-claro-2">O Novo Bolsa Família paga 2,7 vezes o Bolsa Família em valor real, e 1,27 milhão de famílias saíram em jul/2025.</p></div>
+</div>
+<div class="surge d3" style="display:flex; align-items:baseline; gap:40px">
+<p style="font-family:'Archivo', Arial, sans-serif; font-size:60px; font-weight:700; line-height:1.1; color:var(--no-escuro)">Obrigado.</p>
+<p class="texto c-claro-2">O painel fica em</p>
+<p class="mono c-destaque" style="font-size:30px; font-weight:700"><a href="https://bolsa-familia-2019-2026.streamlit.app">bolsa-familia-2019-2026.streamlit.app</a></p>
+</div>
+<aside>Fecho respondendo à pergunta do trabalho. O processamento distribuído vale a pena quando o dado não cabe numa máquina, e neste projeto o modelo relacional serviu melhor ao consumo analítico. E conferi o caminho dos dados em cada camada, da bronze até os bancos.</aside>
+</section>
+</div></div>
+<div class="notas" hidden></div>
+<script>
+
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.deck > section'));
+  var deck = document.querySelector('.deck');
+  var notas = document.querySelector('.notas');
+  var atual = 0;
+  function escala() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    deck.style.transform = 'scale(' + s + ')';
+  }
+  function mostrar(i) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (sl, k) { sl.classList.toggle('atual', k === atual); sl.classList.remove('vivo'); });
+    void slides[atual].offsetWidth;
+    slides[atual].classList.add('vivo');
+    var nota = slides[atual].querySelector('aside');
+    notas.textContent = (atual + 1) + ' / ' + slides.length + '   ' + (nota ? nota.textContent : '');
+    history.replaceState(null, '', '#' + (atual + 1));
+  }
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { mostrar(atual + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { mostrar(atual - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { mostrar(0); }
+    else if (e.key === 'End') { mostrar(slides.length - 1); }
+    else if (e.key === 'n' || e.key === 'N') { notas.hidden = !notas.hidden; }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(function () {}); }
+      else { document.exitFullscreen(); }
+    }
+  });
+  document.querySelector('.palco').addEventListener('click', function (e) {
+    if (e.target.closest('a')) { return; }
+    mostrar(e.clientX < window.innerWidth / 3 ? atual - 1 : atual + 1);
+  });
+  window.addEventListener('resize', escala);
+  escala();
+  var n = parseInt(location.hash.slice(1), 10);
+  mostrar(isNaN(n) ? 0 : n - 1);
+})();
+
+</script>
+</body>
+</html>
