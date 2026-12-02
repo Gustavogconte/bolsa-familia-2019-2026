@@ -74,9 +74,9 @@ fig = px.choropleth(ufs, geojson=malha, locations="uf", featureidkey="properties
                     color="familias_por_100_pobres", hover_name="uf",
                     hover_data={"cobertura": ":,.0f", "pct_pobres": ":.1f", "familias_por_100_pobres": ":.1f"},
                     color_continuous_scale=["#cce3fd", "#6aabf1", "#2370cd", "#0e3d7e"],
-                    labels={"familias_por_100_pobres": "famílias por<br>100 pobres", "cobertura": "famílias por 100 mil hab.",
-                            "pct_pobres": "% abaixo da linha"},
-                    title="Famílias atendidas para cada 100 pessoas pobres, por UF (2024)")
+                    labels={"familias_por_100_pobres": "famílias por 100<br>pessoas na pobreza",
+                            "cobertura": "famílias por 100 mil hab.", "pct_pobres": "% abaixo da linha"},
+                    title="Famílias atendidas para cada 100 pessoas em situação de pobreza, por UF (2024)")
 fig.update_geos(fitbounds="locations", visible=False)
 fig.update_layout(height=520, margin=dict(l=0, r=0, t=50, b=0))
 fig.show()

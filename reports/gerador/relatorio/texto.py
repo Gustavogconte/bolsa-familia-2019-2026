@@ -11,6 +11,10 @@ REFERENCIAS = [
     União**, Brasília, 30 dez. 2021.""",
     """BRASIL. Lei nº 14.601, de 19 de junho de 2023. Institui o Programa Bolsa Família. **Diário Oficial da União**,
     Brasília, 20 jun. 2023.""",
+    """BRASIL. Medida Provisória nº 1.076, de 7 de dezembro de 2021. Institui o Benefício Extraordinário destinado às
+    famílias beneficiárias do Programa Auxílio Brasil. Exposição de motivos. Disponível em:
+    https://www2.camara.leg.br/legin/fed/medpro/2021/medidaprovisoria-1076-7-dezembro-2021-792067-exposicaodemotivos-164359-pe.html.
+    Acesso em: dez. 2026.""",
     """IBGE. **Sistema IBGE de Recuperação Automática (SIDRA)**: tabelas 6579 (estimativas da população), 4709 (Censo
     2022, população residente), 10295 e 10296 (Censo 2022, rendimento domiciliar per capita), 5877 (proporção da
     população abaixo da linha de pobreza nacional) e 1737 (IPCA). Disponível em: https://sidra.ibge.gov.br. Acesso
@@ -267,12 +271,13 @@ def escrever(doc, desempenho=None):
     doc.p("""A cobertura acompanha a pobreza. Entre os 5.570 municípios, a correlação de Spearman entre a cobertura de
     2025 e a fração de moradores com renda per capita de até 1/4 de salário mínimo no Censo 2022 é de 0,86, e com a
     renda per capita média, de −0,90. Por região, o Nordeste atende 3,4 vezes mais famílias por habitante que o Sul
-    (16.309 contra 4.739 por 100 mil em 2024), só que tem também 3,4 vezes mais pessoas pobres (44,7% contra 13,0%
-    abaixo da linha de pobreza nacional da PNAD). Por pobre, as regiões quase se igualam: 36,5 famílias atendidas para
-    cada 100 pessoas pobres no Nordeste, 36,4 no Sul, 37,1 no Sudeste e 36,8 no Centro-Oeste ([[fig:pobreza]], a medida
-    mistura famílias e pessoas de propósito, para comparar o alcance entre regiões). O Norte é a exceção, com 33,8, e
-    Roraima, Acre e Amapá ficam abaixo das UFs do Nordeste com a mesma pobreza. A diferença entre Sul e Nordeste é de
-    quantos pobres cada região tem, e não de quanto o programa alcança os pobres de cada uma.""")
+    (16.309 contra 4.739 por 100 mil em 2024), só que tem também uma parte 3,4 vezes maior da população abaixo da linha
+    de pobreza nacional da PNAD (44,7% contra 13,0%). Considerando a pobreza, as regiões quase se igualam: 36,5
+    famílias atendidas para cada 100 pessoas em situação de pobreza no Nordeste, 36,4 no Sul, 37,1 no Sudeste e 36,8 no
+    Centro-Oeste ([[fig:pobreza]], a medida mistura famílias e pessoas de propósito, para comparar o alcance entre
+    regiões). O Norte é a exceção, com 33,8, e Roraima, Acre e Amapá ficam abaixo das UFs do Nordeste com a mesma
+    pobreza. A diferença entre Sul e Nordeste está em quantas pessoas estão na pobreza em cada região, e não em quanto
+    o programa alcança essas pessoas.""")
     doc.figura("fig13_cobertura_pobreza_uf.png", "Cobertura e pobreza por UF em 2024", FONTE_DADOS, 0.8, rotulo="pobreza")
 
     doc.h2("Auxílio Brasil: a base do Portal e os totais oficiais")
@@ -283,7 +288,11 @@ def escrever(doc, desempenho=None):
     programa e antes do benefício extraordinário, a base tem R$ 3,26 bilhões contra R$ 3,25 bilhões divulgados: bate.
     De dezembro de 2021 a junho de 2022 o valor por família na base fica em torno de R$ 215, contra o piso de R$ 400,
     e em janeiro e fevereiro de 2022 falta 48% do total divulgado (R$ 3,7 bilhões na base contra R$ 7,1 e 7,2 bilhões).
-    Em julho de 2022 o valor por família sobe para R$ 409: nesse mês o extraordinário aparece na base. De agosto de
+    Para conferir que não é erro da coleta, calculei quanto falta para levar cada família da base até o piso. Em
+    dezembro de 2021 são R$ 2,61 bilhões, perto dos R$ 2,67 bilhões que o governo estimou para o extraordinário desse
+    mês (exposição de motivos da MP nº 1.076/2021), e em janeiro de 2022 a base mais esse complemento dá R$ 7,08
+    bilhões, contra R$ 7,1 bilhões divulgados. Em julho de 2022 o valor por família sobe para R$ 409: nesse mês o
+    extraordinário aparece na base. De agosto de
     2022 a janeiro de 2023, com o piso de R$ 600, faltam de 34% a 38% ([[fig:auxilio]]).""")
     doc.figura("fig14_auxilio_brasil_base_x_oficial.png", "Auxílio Brasil: valor por família, piso legal e totais "
                "divulgados", FONTE_DADOS + " Totais oficiais em docs/totais_oficiais_auxilio_brasil.csv.", 0.9,

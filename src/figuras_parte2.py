@@ -206,7 +206,7 @@ def fig13() -> Path:
     ax.set_ylabel("famílias atendidas por 100 mil habitantes (média de 2024)")
     ax.yaxis.set_major_formatter(milhar(0))
     ax.grid(axis="x")
-    texto = "Famílias atendidas para cada 100 pessoas pobres:\n" + "\n".join(
+    texto = "Famílias atendidas para cada 100\npessoas em situação de pobreza:\n" + "\n".join(
         f"{reg}: {br(totais.loc[reg, 'familias_por_100_pobres'], 1)}" for reg in
         ["Nordeste", "Sul", "Norte", "Sudeste", "Centro-Oeste"] if reg in totais.index)
     ax.text(0.98, 0.04, texto, transform=ax.transAxes, ha="right", va="bottom", fontsize=9, color=TINTA,

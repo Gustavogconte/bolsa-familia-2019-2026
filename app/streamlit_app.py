@@ -216,8 +216,9 @@ with aba_analises:
         fig.update_traces(textposition="top center", textfont_color=TINTA_2,
                           marker=dict(line=dict(width=2, color="white")))
         st.plotly_chart(estilo(fig, 460), width="stretch")
-        st.caption("Quanto mais pobre a UF, maior a cobertura. Por pobre, Sul e Nordeste quase se igualam: o Nordeste "
-                   "atende mais famílias porque tem mais pobres, não porque o programa seja mais generoso lá.")
+        st.caption("Quanto maior a pobreza na UF, maior a cobertura. Considerando a pobreza, Sul e Nordeste quase se "
+                   "igualam: o Nordeste atende mais famílias porque tem mais pessoas em situação de pobreza, não porque "
+                   "o programa seja mais generoso lá.")
         legenda_fonte(desc_ufs)
 
     st.subheader("Famílias que entram e saem")

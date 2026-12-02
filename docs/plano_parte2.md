@@ -357,6 +357,16 @@ mesmas do painel. Os arquivos ficam em `reports/gerador/slides/html/`, o `montar
 `reports/apresentacao.html` e o PDF pelo Edge, e o deck também foi publicado no Claude para apresentar pelo navegador.
 O `.pptx` anterior ficou de reserva.
 
+Na revisão, "pessoas pobres" virou "pessoas em situação de pobreza" nos slides, no relatório, na figura 13, no
+notebook 06 e no painel. O título do slide 13 passou a ser "Considerando a pobreza de cada região, Nordeste e Sul têm
+a mesma cobertura" e o do 14, "A base do Portal não traz o benefício extraordinário do Auxílio Brasil". Também
+conferi que a falta no Auxílio Brasil não é erro da coleta (`spark/verifica_extraordinario.py`). O arquivo do Portal
+tem uma coluna só de valor (`VALOR PARCELA`), e em dez/2021 levar cada família da base até R$ 400 custaria R$ 2,61
+bi, contra R$ 2,67 bi estimados para o extraordinário na exposição de motivos da MP nº 1.076/2021. Em jan/2022, a base
+mais esse complemento dá R$ 7,08 bi, contra R$ 7,1 bi divulgados, e em jul/2022, quando o extraordinário aparece na
+base, só 13.968 famílias ficam abaixo do piso. O relatório ganhou essa conferência e a referência da MP, e continua
+com 20 páginas.
+
 ## Para continuar no PC
 
 1. Instalar o Docker Desktop (com WSL 2) e o Git.
