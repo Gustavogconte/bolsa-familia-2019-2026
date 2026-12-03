@@ -18,7 +18,7 @@ docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace 
 ```
 
 Os slides são HTML. Cada slide é um arquivo em `slides/html/slides/`, a ordem está em `slides/html/deck.json` e o
-estilo comum em `slides/html/deck.css`. São os mesmos arquivos do deck publicado no Claude, que abre no navegador e
+estilo comum em `slides/html/deck.css`. São os mesmos arquivos do deck publicado online, que abre no navegador e
 baixa em PDF ou PPTX. O `montar_html.py` junta tudo em `reports/apresentacao.html`, que dá para apresentar direto no
 navegador (setas ou clique para trocar de slide, N mostra as notas e F põe em tela cheia), e imprime o PDF pelo Edge,
 uma página de 1920 x 1080 por slide. Os números e as séries dos gráficos foram tirados do `numeros.json`, então, se os

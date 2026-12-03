@@ -354,7 +354,7 @@ em HTML com o mesmo conteúdo, os mesmos títulos e as mesmas notas, num visual 
 fecho ficaram em azul-marinho, os gráficos são desenhados no próprio HTML com os números de `numeros.json`, o mapa
 ganhou a legenda como texto (`slide_mapa_municipios_2025.png`, sem a barra de cores) e as cores das fases são as
 mesmas do painel. Os arquivos ficam em `reports/gerador/slides/html/`, o `montar_html.py` gera
-`reports/apresentacao.html` e o PDF pelo Edge, e o deck também foi publicado no Claude para apresentar pelo navegador.
+`reports/apresentacao.html` e o PDF pelo Edge, e o deck também foi publicado online para apresentar pelo navegador.
 O `.pptx` anterior ficou de reserva.
 
 Na revisão, "pessoas pobres" virou "pessoas em situação de pobreza" nos slides, no relatório, na figura 13, no

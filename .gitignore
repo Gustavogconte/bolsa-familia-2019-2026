@@ -35,10 +35,6 @@ spark-warehouse/
 metastore_db/
 derby.log
 
-# Configuração local do assistente de código (não faz parte da entrega)
-CLAUDE.md
-.claude/
-
 # Geradores do relatório, dos slides e dos notebooks: dependências e números intermediários
 reports/gerador/slides/node_modules/
 reports/gerador/slides/numeros.json

@@ -4,7 +4,7 @@
     python reports/gerador/slides/montar_html.py --sem-pdf  # só o HTML
 
 Os slides ficam em html/slides/<id>.html, na ordem de html/deck.json, com o estilo comum em html/deck.css. São os
-mesmos arquivos do deck publicado no Claude. Lá as imagens são assets (/_blob/<id>), e aqui viram as figuras de
+mesmos arquivos do deck publicado online. Lá as imagens são assets (/_blob/<id>), e aqui viram as figuras de
 reports/figuras. O PDF sai do Edge (ou do Chrome) sem janela, com uma página de 1920 x 1080 por slide.
 
 Para apresentar pelo arquivo local: setas ou clique para trocar de slide, N mostra as notas e F põe em tela cheia.
