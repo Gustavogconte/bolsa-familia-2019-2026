@@ -412,34 +412,6 @@ section aside { display: none; }
 <div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
 <aside>É o mesmo agregado (parcelas, valor e famílias distintas por mês e UF) em frações da silver, com 5 execuções por tamanho (3 em 50% e 100%) e a mediana das quentes. Com um mês, o Spark gasta quase tudo só para subir a aplicação, e enquanto o dado cabe na memória o DuckDB é o mais rápido. Contar famílias distintas guarda cada par de mês, UF e família, então o pandas (5 GB), o DuckDB (4 GB) e o Spark local (4 GB de heap para 12 tarefas) ficam sem memória pelo caminho, e o Spark no YARN, que divide o trabalho entre os executores e grava o shuffle no disco, termina a base inteira.</aside>
 </section>
-<section id="tecnicas" class="claro">
-<div class="topo">
-<p class="secao">Desempenho</p>
-<h2 class="titulo">Não refazer trabalho foi o que mais economizou tempo</h2>
-</div>
-<div class="duas-colunas">
-<div class="grafico surge" style="width:1100px; flex:none; gap:28px">
-<p class="rotulo">Quantas vezes mais rápido com a técnica (mediana sem a técnica dividida pela mediana com ela)</p>
-<div style="display:flex; flex-direction:column; gap:18px">
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none; font-weight:700">Agregado pronto na gold (C10)</p><div class="barra bg-azul" style="width:494px; flex:none"></div><p class="barra-valor">71,1×</p></div>
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Índices no MongoDB (C09)</p><div class="barra" style="width:122px; flex:none"></div><p class="barra-valor">17,5×</p></div>
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Broadcast join com municípios</p><div class="barra" style="width:58px; flex:none"></div><p class="barra-valor">8,4×</p></div>
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Índices no Supabase (C07)</p><div class="barra" style="width:22px; flex:none"></div><p class="barra-valor">3,1×</p></div>
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Schema declarado ao ler CSV</p><div class="barra" style="width:15px; flex:none"></div><p class="barra-valor">2,1×</p></div>
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Parquet no lugar do CSV</p><div class="barra" style="width:14px; flex:none"></div><p class="barra-valor">2,0×</p></div>
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Cache numa consulta repetida</p><div class="barra" style="width:8px; flex:none"></div><p class="barra-valor">1,1×</p></div>
-<div class="linha-barra"><p class="barra-nome" style="width:470px; flex:none">Partição por mês</p><div class="barra" style="width:7px; flex:none"></div><p class="barra-valor">1,0×</p></div>
-</div>
-</div>
-<div class="lado" style="gap:32px">
-<div class="dado surge d1"><p class="num-m c-apagado">227 s</p><p class="legenda">a consulta C10 no Spark, lendo a fato</p></div>
-<div class="dado surge d2"><p class="num c-azul">3,2 s</p><p class="legenda">a mesma consulta, lendo o agregado pronto</p></div>
-<p class="texto c-tinta surge d3">O cache e a partição por mês quase não mudaram o tempo: o Parquet já pula, pelas estatísticas de cada arquivo, os meses que o filtro não pede.</p>
-</div>
-</div>
-<div class="rodape"><p>Bolsa Família 2019 a 2026 · Gustavo Conte · UTFPR Santa Helena</p><div class="pg"></div></div>
-<aside>Cada barra é a mediana sem a técnica dividida pela mediana com ela. As maiores economias vêm de não refazer trabalho, com o agregado pronto (calcular uma vez e consultar muitas), o índice que evita ler a coleção inteira dentro do $lookup e o broadcast, que evita embaralhar a silver. O cache não compensa numa consulta só, e o inferSchema lê os CSV uma vez a mais.</aside>
-</section>
 <section id="consultas" class="claro">
 <div class="topo">
 <p class="secao">Desempenho</p>
