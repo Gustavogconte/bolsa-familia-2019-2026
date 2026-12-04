@@ -1,5 +1,7 @@
 # Bolsa Família, Auxílio Brasil e Novo Bolsa Família (2019 a 2026) - Portal da Transparência
 
+Aluno: Gustavo Conte (RA 2576635), UTFPR Santa Helena.
+
 Projeto da disciplina Introdução a Big Data e Data Analytics (UTFPR). O recorte são as três fases do programa federal
 de transferência de renda, Bolsa Família, Auxílio Brasil e Novo Bolsa Família, de jan/2019 a set/2026, com 1,65 bilhão
 de pagamentos baixados do Portal da Transparência do Governo Federal (CGU). A Parte 1 (coleta, análise exploratória,

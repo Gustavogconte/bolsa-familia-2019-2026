@@ -12,6 +12,8 @@ code = lambda s: c.append(nbf.v4.new_code_cell(s.strip("\n")))  # noqa: E731
 md("""
 # Hadoop e Spark: cluster, bronze, silver e gold
 
+Aluno: Gustavo Conte (RA 2576635), Introdução a Big Data e Data Analytics, UTFPR Santa Helena.
+
 Nesse notebook está a parte de processamento da Parte 2: o cluster Hadoop (HDFS e YARN) com Spark em Docker Compose,
 a ingestão da bronze no HDFS, a silver reescrita em PySpark e a gold em esquema estrela, registrada no catálogo Hive.
 O trabalho pesado roda nos scripts (`hdfs/ingestao_bronze.py`, `spark/silver.py` e `spark/gold.py`), porque a base

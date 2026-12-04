@@ -12,6 +12,8 @@ code = lambda s: c.append(nbf.v4.new_code_cell(s.strip("\n")))  # noqa: E731
 md("""
 # Camada de serviço: Supabase e MongoDB Atlas
 
+Aluno: Gustavo Conte (RA 2576635), Introdução a Big Data e Data Analytics, UTFPR Santa Helena.
+
 Nesse notebook está a camada de serviço da Parte 2: a gold do data warehouse copiada para dois bancos na nuvem, o
 Supabase (PostgreSQL 17) e o MongoDB Atlas (cluster M0), os dois em São Paulo. Os agregados e as dimensões vão
 inteiros, e da tabela fato vai um recorte de 1 família em 3.000, sorteada pelo hash do `id_familia` (550.294 parcelas

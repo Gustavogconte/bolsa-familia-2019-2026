@@ -8,6 +8,8 @@ from pathlib import Path
 INTRO = """
 # Desempenho e visualizações
 
+Aluno: Gustavo Conte (RA 2576635), Introdução a Big Data e Data Analytics, UTFPR Santa Helena.
+
 Nesse notebook estão os 12 experimentos de desempenho da Parte 2 e as visualizações analíticas novas. Os experimentos
 rodaram com os scripts de `benchmarks/` e gravaram uma linha por execução em `benchmarks/resultados.csv`, e aqui eu leio
 esse arquivo, resumo cada experimento e mostro as figuras (geradas por `src/figuras_parte2.py`, que também salva em
